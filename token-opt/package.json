@@ -12,6 +12,7 @@
     "esbuild": "0.28.2"
   },
   "dependencies": {
-    "bloom-filters": "^3.0.4"
+    "bloom-filters": "^3.0.4",
+    "pure-rand": "^8.4.2"
   }
 }

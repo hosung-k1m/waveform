@@ -1,7 +1,7 @@
 // The driver: runs the release dsh against the mock model for one scenario.
 // node e2e/run.ts --scenario <file> [--patch <extra-patch.yml>] [--out <dir>]
 import { spawn } from 'node:child_process'
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync, cpSync, existsSync, readdirSync, rmSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync, cpSync, existsSync, rmSync } from 'node:fs'
 import { tmpdir, homedir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -173,7 +173,7 @@ export function parseFlags(args: string[]): Record<string, string> {
 if (import.meta.main) {
   const flags = parseFlags(process.argv.slice(2))
   if (!flags.scenario) throw new Error('usage: node e2e/run.ts --scenario <file> [--patch <extra-patch.yml>] [--out <dir>]')
-  const summary = await runScenario({ scenario: flags.scenario, patch: flags.patch, out: flags.out })
+  const summary = await runScenario({ scenario: flags.scenario, ...flags.patch === undefined ? {} : { patch: flags.patch }, ...flags.out === undefined ? {} : { out: flags.out } })
   console.log(JSON.stringify(summary, null, 2))
   process.exitCode = summary.completed ? 0 : 1
 }
