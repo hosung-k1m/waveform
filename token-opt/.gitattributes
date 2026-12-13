@@ -1,0 +1,2 @@
+# Bundles built by build.mjs: generated, so no whitespace rules and no line diffs.
+dist/*.mjs -whitespace -diff linguist-generated
