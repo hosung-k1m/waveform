@@ -166,6 +166,12 @@ export function search(index: Index, texts: readonly string[], k: number): strin
   return exhaustiveTop(index, query, k, new Set()).map(position => index.tools[position]!.name)
 }
 
+/** Top-k tools for a query by LSH candidates ranked by cosine, with no always-include handling: for benchmarking against `search`. */
+export function searchLsh(index: Index, texts: readonly string[], k: number): string[] {
+  const query = embed(tokenize(texts.join(' ')), index.idf, index.config.dim)
+  return lshTop(index, query, k, new Set()).map(position => index.tools[position]!.name)
+}
+
 export function select(index: Index, texts: readonly string[]): Selection {
   const { config } = index
   const start = performance.now()

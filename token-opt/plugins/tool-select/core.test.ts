@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { buildIndex, findToolsDescription, sectionsToDrop, select, ToolSelection, tokenize } from './core.ts'
+import { buildIndex, findToolsDescription, search, searchLsh, sectionsToDrop, select, ToolSelection, tokenize } from './core.ts'
 import type { SelectConfig, ToolInfo } from './core.ts'
 
 // The 17 tool definitions of the headless profile's first request, as the mock model server recorded them.
@@ -57,6 +57,13 @@ describe('select', () => {
     const recalls = queries.map(query => select(buildIndex(catalog, base), [query]).recall!)
     expect(recalls.every(recall => recall >= 0 && recall <= 1)).toBe(true)
     expect(recalls.reduce((sum, recall) => sum + recall, 0) / recalls.length).toBeGreaterThan(0.9)
+  })
+
+  it('searchLsh returns a subset-ranked top-k that is the exhaustive top-k when one table has zero bits of pruning', () => {
+    const index = buildIndex(catalog, { ...base, bits: 1, tables: 64 })
+    const lsh = searchLsh(index, [queries[3]!], 3)
+    expect(lsh.length).toBeLessThanOrEqual(3)
+    expect(lsh).toEqual(search(index, [queries[3]!], 3))
   })
 
   it('more hyperplane bits per table prune more candidates and recall less', () => {

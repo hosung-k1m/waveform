@@ -1,0 +1,730 @@
+{
+  "dedup": {
+    "realRuns": 65,
+    "realResults": 354,
+    "realDistinct": 344,
+    "realChars": {
+      "median": 503,
+      "p95": 3408,
+      "max": 10159
+    },
+    "real": {
+      "map": {
+        "lookups": 354,
+        "duplicates": 1,
+        "bloomFalsePositives": 0,
+        "micros": {
+          "median": 1.25,
+          "p95": 3.708,
+          "mean": 1.678
+        }
+      },
+      "bloom": {
+        "lookups": 354,
+        "duplicates": 1,
+        "bloomFalsePositives": 0,
+        "micros": {
+          "median": 19.834,
+          "p95": 25.25,
+          "mean": 22.135
+        }
+      }
+    },
+    "realMemory": {
+      "map": {
+        "heapBytes": 53896,
+        "bloomBytes": 0
+      },
+      "bloom": {
+        "heapBytes": 72072,
+        "bloomBytes": 11982
+      }
+    },
+    "synthetic": [
+      {
+        "distinct": 1000,
+        "lookups": 1500,
+        "map": {
+          "lookups": 1500,
+          "duplicates": 500,
+          "bloomFalsePositives": 0,
+          "micros": {
+            "median": 2.291,
+            "p95": 2.5,
+            "mean": 2.122
+          },
+          "heapBytes": 174960,
+          "bloomBytes": 0
+        },
+        "bloom": {
+          "lookups": 1500,
+          "duplicates": 500,
+          "bloomFalsePositives": 5,
+          "micros": {
+            "median": 25.25,
+            "p95": 28.75,
+            "mean": 23.219
+          },
+          "heapBytes": 187136,
+          "bloomBytes": 1199
+        }
+      },
+      {
+        "distinct": 10000,
+        "lookups": 15000,
+        "map": {
+          "lookups": 15000,
+          "duplicates": 5000,
+          "bloomFalsePositives": 0,
+          "micros": {
+            "median": 2.333,
+            "p95": 3.667,
+            "mean": 2.557
+          },
+          "heapBytes": 1901672,
+          "bloomBytes": 0
+        },
+        "bloom": {
+          "lookups": 15000,
+          "duplicates": 5000,
+          "bloomFalsePositives": 24,
+          "micros": {
+            "median": 19.5,
+            "p95": 27.125,
+            "mean": 18.977
+          },
+          "heapBytes": 1918320,
+          "bloomBytes": 11982
+        }
+      },
+      {
+        "distinct": 100000,
+        "lookups": 150000,
+        "map": {
+          "lookups": 150000,
+          "duplicates": 50000,
+          "bloomFalsePositives": 0,
+          "micros": {
+            "median": 2,
+            "p95": 3.333,
+            "mean": 2.225
+          },
+          "heapBytes": 18070840,
+          "bloomBytes": 0
+        },
+        "bloom": {
+          "lookups": 150000,
+          "duplicates": 50000,
+          "bloomFalsePositives": 169,
+          "micros": {
+            "median": 19.25,
+            "p95": 21,
+            "mean": 17.553
+          },
+          "heapBytes": 18080072,
+          "bloomBytes": 119814
+        }
+      },
+      {
+        "distinct": 1000000,
+        "lookups": 1500000,
+        "map": {
+          "lookups": 1500000,
+          "duplicates": 500000,
+          "bloomFalsePositives": 0,
+          "micros": {
+            "median": 2.208,
+            "p95": 3.75,
+            "mean": 2.89
+          },
+          "heapBytes": 173360424,
+          "bloomBytes": 0
+        },
+        "bloom": {
+          "lookups": 1500000,
+          "duplicates": 500000,
+          "bloomFalsePositives": 1618,
+          "micros": {
+            "median": 19.292,
+            "p95": 23.25,
+            "mean": 19.805
+          },
+          "heapBytes": 173392688,
+          "bloomBytes": 1198133
+        }
+      }
+    ],
+    "overflow": {
+      "capacity": 10000,
+      "distinct": 100000,
+      "lookups": 100000,
+      "duplicates": 0,
+      "bloomFalsePositives": 64515,
+      "micros": {
+        "median": 20,
+        "p95": 23.167,
+        "mean": 22.899
+      }
+    }
+  },
+  "toolSelect": {
+    "catalogSize": 17,
+    "queries": 65,
+    "real": [
+      {
+        "config": "default (bits=3, tables=16)",
+        "k": 3,
+        "bits": 3,
+        "tables": 16,
+        "queries": 65,
+        "buildMs": 2.8,
+        "recall": 0.9436,
+        "lshMicros": {
+          "median": 35.8,
+          "p95": 70.7,
+          "mean": 37.8
+        },
+        "exhaustiveMicros": {
+          "median": 24.4,
+          "p95": 46.3,
+          "mean": 26.2
+        }
+      },
+      {
+        "config": "default (bits=3, tables=16)",
+        "k": 5,
+        "bits": 3,
+        "tables": 16,
+        "queries": 65,
+        "buildMs": 2.7,
+        "recall": 0.9446,
+        "lshMicros": {
+          "median": 35.3,
+          "p95": 66.5,
+          "mean": 37.7
+        },
+        "exhaustiveMicros": {
+          "median": 25.1,
+          "p95": 46.5,
+          "mean": 25.9
+        }
+      },
+      {
+        "config": "bits=8, tables=16",
+        "k": 3,
+        "bits": 8,
+        "tables": 16,
+        "queries": 65,
+        "buildMs": 7.4,
+        "recall": 0.0974,
+        "lshMicros": {
+          "median": 29.5,
+          "p95": 58.4,
+          "mean": 31.9
+        },
+        "exhaustiveMicros": {
+          "median": 21.9,
+          "p95": 37.4,
+          "mean": 21.9
+        }
+      },
+      {
+        "config": "bits=8, tables=16",
+        "k": 5,
+        "bits": 8,
+        "tables": 16,
+        "queries": 65,
+        "buildMs": 9.2,
+        "recall": 0.0862,
+        "lshMicros": {
+          "median": 29.1,
+          "p95": 57.9,
+          "mean": 30.7
+        },
+        "exhaustiveMicros": {
+          "median": 21.3,
+          "p95": 39.7,
+          "mean": 22.3
+        }
+      },
+      {
+        "config": "bits=12, tables=8",
+        "k": 3,
+        "bits": 12,
+        "tables": 8,
+        "queries": 65,
+        "buildMs": 4.5,
+        "recall": 0.0154,
+        "lshMicros": {
+          "median": 25.7,
+          "p95": 56.3,
+          "mean": 53.7
+        },
+        "exhaustiveMicros": {
+          "median": 22.2,
+          "p95": 40.4,
+          "mean": 22.8
+        }
+      },
+      {
+        "config": "bits=12, tables=8",
+        "k": 5,
+        "bits": 12,
+        "tables": 8,
+        "queries": 65,
+        "buildMs": 4.5,
+        "recall": 0.0092,
+        "lshMicros": {
+          "median": 24.9,
+          "p95": 51.6,
+          "mean": 27.2
+        },
+        "exhaustiveMicros": {
+          "median": 21,
+          "p95": 39.3,
+          "mean": 22.1
+        }
+      }
+    ],
+    "coverage": {
+      "alwaysInclude": [
+        "bash",
+        "skill",
+        "read",
+        "write"
+      ],
+      "baselineToolsExpected": [
+        "bash",
+        "skill",
+        "read",
+        "write",
+        "read_image",
+        "grep",
+        "glob"
+      ],
+      "toolsActuallyUsed": {
+        "bash": {
+          "used": 61,
+          "offeredLsh": 61,
+          "offeredExhaustive": 61
+        },
+        "glob": {
+          "used": 1,
+          "offeredLsh": 0,
+          "offeredExhaustive": 0
+        },
+        "grep": {
+          "used": 1,
+          "offeredLsh": 0,
+          "offeredExhaustive": 0
+        },
+        "read": {
+          "used": 39,
+          "offeredLsh": 39,
+          "offeredExhaustive": 39
+        },
+        "read_image": {
+          "used": 5,
+          "offeredLsh": 2,
+          "offeredExhaustive": 2
+        },
+        "skill": {
+          "used": 65,
+          "offeredLsh": 65,
+          "offeredExhaustive": 65
+        },
+        "write": {
+          "used": 14,
+          "offeredLsh": 14,
+          "offeredExhaustive": 14
+        }
+      },
+      "runsAllUsedToolsOffered": {
+        "lsh": 60,
+        "exhaustive": 60,
+        "of": 65
+      },
+      "offeredAcrossRuns": [
+        "bash",
+        "edit",
+        "read",
+        "read_image",
+        "skill",
+        "todo_write",
+        "write",
+        "get_goal",
+        "glob",
+        "web_fetch",
+        "working_directory",
+        "create_goal",
+        "job_output",
+        "job_list",
+        "job_kill",
+        "grep"
+      ],
+      "meanRecallPlugin": 0.9538
+    },
+    "synthetic": [
+      {
+        "tools": 100,
+        "config": "default (bits=3, tables=16)",
+        "k": 3,
+        "bits": 3,
+        "tables": 16,
+        "queries": 200,
+        "buildMs": 9.1,
+        "recall": 0.9567,
+        "lshMicros": {
+          "median": 63.4,
+          "p95": 82.5,
+          "mean": 72.4
+        },
+        "exhaustiveMicros": {
+          "median": 48.2,
+          "p95": 64.1,
+          "mean": 58.8
+        }
+      },
+      {
+        "tools": 100,
+        "config": "default (bits=3, tables=16)",
+        "k": 10,
+        "bits": 3,
+        "tables": 16,
+        "queries": 200,
+        "buildMs": 8.7,
+        "recall": 0.936,
+        "lshMicros": {
+          "median": 60.5,
+          "p95": 73.4,
+          "mean": 70.5
+        },
+        "exhaustiveMicros": {
+          "median": 46.2,
+          "p95": 54.3,
+          "mean": 46.9
+        }
+      },
+      {
+        "tools": 100,
+        "config": "bits=8, tables=16",
+        "k": 3,
+        "bits": 8,
+        "tables": 16,
+        "queries": 200,
+        "buildMs": 15.8,
+        "recall": 0.225,
+        "lshMicros": {
+          "median": 27.3,
+          "p95": 34.4,
+          "mean": 34.9
+        },
+        "exhaustiveMicros": {
+          "median": 47.6,
+          "p95": 55.3,
+          "mean": 48.1
+        }
+      },
+      {
+        "tools": 100,
+        "config": "bits=8, tables=16",
+        "k": 10,
+        "bits": 8,
+        "tables": 16,
+        "queries": 200,
+        "buildMs": 14.4,
+        "recall": 0.136,
+        "lshMicros": {
+          "median": 27.5,
+          "p95": 34.1,
+          "mean": 28
+        },
+        "exhaustiveMicros": {
+          "median": 48.7,
+          "p95": 55.7,
+          "mean": 55.4
+        }
+      },
+      {
+        "tools": 100,
+        "config": "bits=12, tables=8",
+        "k": 3,
+        "bits": 12,
+        "tables": 8,
+        "queries": 200,
+        "buildMs": 12.7,
+        "recall": 0.0217,
+        "lshMicros": {
+          "median": 21.1,
+          "p95": 25.5,
+          "mean": 28.4
+        },
+        "exhaustiveMicros": {
+          "median": 48.5,
+          "p95": 55.2,
+          "mean": 48.7
+        }
+      },
+      {
+        "tools": 100,
+        "config": "bits=12, tables=8",
+        "k": 10,
+        "bits": 12,
+        "tables": 8,
+        "queries": 200,
+        "buildMs": 12.9,
+        "recall": 0.0095,
+        "lshMicros": {
+          "median": 20.5,
+          "p95": 25.9,
+          "mean": 21
+        },
+        "exhaustiveMicros": {
+          "median": 47.6,
+          "p95": 55.5,
+          "mean": 54.4
+        }
+      },
+      {
+        "tools": 1000,
+        "config": "default (bits=3, tables=16)",
+        "k": 3,
+        "bits": 3,
+        "tables": 16,
+        "queries": 200,
+        "buildMs": 80.7,
+        "recall": 0.975,
+        "lshMicros": {
+          "median": 489.2,
+          "p95": 638.5,
+          "mean": 524.3
+        },
+        "exhaustiveMicros": {
+          "median": 421.2,
+          "p95": 1376.5,
+          "mean": 513.5
+        }
+      },
+      {
+        "tools": 1000,
+        "config": "default (bits=3, tables=16)",
+        "k": 10,
+        "bits": 3,
+        "tables": 16,
+        "queries": 200,
+        "buildMs": 73.8,
+        "recall": 0.965,
+        "lshMicros": {
+          "median": 488.5,
+          "p95": 663.9,
+          "mean": 563.4
+        },
+        "exhaustiveMicros": {
+          "median": 422.6,
+          "p95": 1168.4,
+          "mean": 494.7
+        }
+      },
+      {
+        "tools": 1000,
+        "config": "bits=8, tables=16",
+        "k": 3,
+        "bits": 8,
+        "tables": 16,
+        "queries": 200,
+        "buildMs": 108.6,
+        "recall": 0.235,
+        "lshMicros": {
+          "median": 70,
+          "p95": 121,
+          "mean": 83.6
+        },
+        "exhaustiveMicros": {
+          "median": 436.3,
+          "p95": 568.9,
+          "mean": 467.5
+        }
+      },
+      {
+        "tools": 1000,
+        "config": "bits=8, tables=16",
+        "k": 10,
+        "bits": 8,
+        "tables": 16,
+        "queries": 200,
+        "buildMs": 95.4,
+        "recall": 0.1645,
+        "lshMicros": {
+          "median": 68,
+          "p95": 119.4,
+          "mean": 81.9
+        },
+        "exhaustiveMicros": {
+          "median": 427,
+          "p95": 520.3,
+          "mean": 451.4
+        }
+      },
+      {
+        "tools": 1000,
+        "config": "bits=12, tables=8",
+        "k": 3,
+        "bits": 12,
+        "tables": 8,
+        "queries": 200,
+        "buildMs": 90.1,
+        "recall": 0.02,
+        "lshMicros": {
+          "median": 32.3,
+          "p95": 62,
+          "mean": 36.3
+        },
+        "exhaustiveMicros": {
+          "median": 436,
+          "p95": 1416.5,
+          "mean": 556.8
+        }
+      },
+      {
+        "tools": 1000,
+        "config": "bits=12, tables=8",
+        "k": 10,
+        "bits": 12,
+        "tables": 8,
+        "queries": 200,
+        "buildMs": 85.1,
+        "recall": 0.0105,
+        "lshMicros": {
+          "median": 31.8,
+          "p95": 53.7,
+          "mean": 34
+        },
+        "exhaustiveMicros": {
+          "median": 428.2,
+          "p95": 544,
+          "mean": 513.3
+        }
+      },
+      {
+        "tools": 10000,
+        "config": "default (bits=3, tables=16)",
+        "k": 3,
+        "bits": 3,
+        "tables": 16,
+        "queries": 200,
+        "buildMs": 930.2,
+        "recall": 0.9783,
+        "lshMicros": {
+          "median": 8345,
+          "p95": 11513.4,
+          "mean": 8871.3
+        },
+        "exhaustiveMicros": {
+          "median": 5516.4,
+          "p95": 6722.3,
+          "mean": 5590.8
+        }
+      },
+      {
+        "tools": 10000,
+        "config": "default (bits=3, tables=16)",
+        "k": 10,
+        "bits": 3,
+        "tables": 16,
+        "queries": 200,
+        "buildMs": 755,
+        "recall": 0.9695,
+        "lshMicros": {
+          "median": 8094.7,
+          "p95": 9477.7,
+          "mean": 8126.2
+        },
+        "exhaustiveMicros": {
+          "median": 5500.8,
+          "p95": 6500.3,
+          "mean": 5536.4
+        }
+      },
+      {
+        "tools": 10000,
+        "config": "bits=8, tables=16",
+        "k": 3,
+        "bits": 8,
+        "tables": 16,
+        "queries": 200,
+        "buildMs": 875.2,
+        "recall": 0.2833,
+        "lshMicros": {
+          "median": 755.9,
+          "p95": 946.4,
+          "mean": 757.8
+        },
+        "exhaustiveMicros": {
+          "median": 5611.9,
+          "p95": 6751.6,
+          "mean": 5764.3
+        }
+      },
+      {
+        "tools": 10000,
+        "config": "bits=8, tables=16",
+        "k": 10,
+        "bits": 8,
+        "tables": 16,
+        "queries": 200,
+        "buildMs": 861.2,
+        "recall": 0.199,
+        "lshMicros": {
+          "median": 768.7,
+          "p95": 977.3,
+          "mean": 776.2
+        },
+        "exhaustiveMicros": {
+          "median": 5550.6,
+          "p95": 6761.6,
+          "mean": 5704.8
+        }
+      },
+      {
+        "tools": 10000,
+        "config": "bits=12, tables=8",
+        "k": 3,
+        "bits": 12,
+        "tables": 8,
+        "queries": 200,
+        "buildMs": 785,
+        "recall": 0.0183,
+        "lshMicros": {
+          "median": 102.9,
+          "p95": 142.8,
+          "mean": 103.7
+        },
+        "exhaustiveMicros": {
+          "median": 5673,
+          "p95": 6587.3,
+          "mean": 5677.1
+        }
+      },
+      {
+        "tools": 10000,
+        "config": "bits=12, tables=8",
+        "k": 10,
+        "bits": 12,
+        "tables": 8,
+        "queries": 200,
+        "buildMs": 730,
+        "recall": 0.0125,
+        "lshMicros": {
+          "median": 92.7,
+          "p95": 130.6,
+          "mean": 94.8
+        },
+        "exhaustiveMicros": {
+          "median": 5196.2,
+          "p95": 6108.3,
+          "mean": 5239.8
+        }
+      }
+    ]
+  }
+}

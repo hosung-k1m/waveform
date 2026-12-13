@@ -5,7 +5,7 @@
     "composite": false,
     "incremental": false
   },
-  "include": ["plugins/**/*.ts", "e2e/**/*.ts"],
+  "include": ["plugins/**/*.ts", "e2e/**/*.ts", "bench/**/*.ts"],
   "references": [
     { "path": "../vendor/cosmokit" },
     { "path": "../vendor/cordis" },
