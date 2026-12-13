@@ -5,14 +5,17 @@ import { dirname } from "node:path";
 
 // plugins/skill-preload/core.ts
 function parseConfig(config) {
-  const { maxSkills, statsFile } = config ?? {};
+  const { maxSkills, dropCatalog, statsFile } = config ?? {};
   if (typeof maxSkills !== "number" || !Number.isInteger(maxSkills) || maxSkills < 0) {
     throw new Error(`skill-preload: maxSkills must be a non-negative integer, got ${JSON.stringify(maxSkills)}`);
+  }
+  if (typeof dropCatalog !== "boolean") {
+    throw new Error(`skill-preload: dropCatalog must be a boolean, got ${JSON.stringify(dropCatalog)}`);
   }
   if (typeof statsFile !== "string" || !statsFile.startsWith("/")) {
     throw new Error(`skill-preload: statsFile must be an absolute path, got ${JSON.stringify(statsFile)}`);
   }
-  return { maxSkills, statsFile };
+  return { maxSkills, dropCatalog, statsFile };
 }
 function selectPreload(catalog, maxSkills) {
   const names = catalog.filter((skill) => skill.modelInvocable).map((skill) => skill.name);
@@ -29,6 +32,9 @@ function repeatedSkillCall(call, preloaded) {
   const { name: name2 } = JSON.parse(call.arguments);
   return typeof name2 === "string" && preloaded.has(name2) ? name2 : void 0;
 }
+function withoutCatalog(messages) {
+  return messages.filter((message) => message.source.kind !== "skill-catalog");
+}
 function statsLine(fields) {
   return `${JSON.stringify({ plugin: "skill-preload", ...fields })}
 `;
@@ -42,10 +48,13 @@ function apply(ctx, rawConfig) {
   mkdirSync(dirname(config.statsFile), { recursive: true });
   const record = (fields) => appendFileSync(config.statsFile, statsLine(fields));
   const decided = /* @__PURE__ */ new WeakSet();
+  const catalogDropped = /* @__PURE__ */ new WeakSet();
   const preloaded = /* @__PURE__ */ new Set();
   ctx.on("agent/pre-step", async ({ agent, signal }, next) => {
     const decision = await next();
-    if (decision.kind === "reject" || decided.has(agent)) return decision;
+    if (decision.kind === "reject") return decision;
+    if (catalogDropped.has(agent)) return { ...decision, messages: withoutCatalog(decision.messages) };
+    if (decided.has(agent)) return decision;
     const skillTool = ctx.tools.get("skill", agent);
     if (skillTool === void 0) return decision;
     decided.add(agent);
@@ -73,8 +82,10 @@ function apply(ctx, rawConfig) {
       preloaded.add(skillName);
       injections.push({ id: randomUUID(), ...injectionFor(skillName, block.text) });
     }
-    record({ event: "preloaded", catalog: catalog.length, preloaded: names.length, chars });
-    return { ...decision, messages: withInjections(decision.messages, injections) };
+    record({ event: "preloaded", catalog: catalog.length, preloaded: names.length, chars, dropCatalog: config.dropCatalog });
+    if (config.dropCatalog) catalogDropped.add(agent);
+    const messages = config.dropCatalog ? withoutCatalog(decision.messages) : decision.messages;
+    return { ...decision, messages: withInjections(messages, injections) };
   }, { prepend: true });
   ctx.on("session/event", (_session, event) => {
     if (event.type !== "tool/call") return;

@@ -9,7 +9,7 @@ import type {} from '@deepseek-ai/dsh-working-directory'
 import { randomUUID } from 'node:crypto'
 import { appendFileSync, mkdirSync } from 'node:fs'
 import { dirname } from 'node:path'
-import { injectionFor, parseConfig, repeatedSkillCall, selectPreload, statsLine, withInjections } from './core.ts'
+import { injectionFor, parseConfig, repeatedSkillCall, selectPreload, statsLine, withInjections, withoutCatalog } from './core.ts'
 
 export const name = 'token-opt-skill-preload'
 export const inject = ['agents', 'tools', 'skills', 'workingDirectory']
@@ -19,13 +19,17 @@ export function apply(ctx: Context, rawConfig: unknown): void {
   mkdirSync(dirname(config.statsFile), { recursive: true })
   const record = (fields: Record<string, unknown>): void => appendFileSync(config.statsFile, statsLine(fields))
   const decided = new WeakSet<Agent>()
+  const catalogDropped = new WeakSet<Agent>()
   const preloaded = new Set<string>()
 
   // Prepended, so this runs outside tool-skill's catalog listener and appends after the catalog message. dsh persists
   // what a pre-step returns, so every later request repeats this prefix byte for byte; we decide once per agent.
   ctx.on('agent/pre-step', async ({ agent, signal }, next): Promise<PreStepDecision> => {
     const decision = await next()
-    if (decision.kind === 'reject' || decided.has(agent)) return decision
+    if (decision.kind === 'reject') return decision
+    // tool-skill re-offers the catalog on every step while it was never persisted, so strip it on each one.
+    if (catalogDropped.has(agent)) return { ...decision, messages: withoutCatalog(decision.messages) }
+    if (decided.has(agent)) return decision
     const skillTool = ctx.tools.get('skill', agent)
     if (skillTool === undefined) return decision
     decided.add(agent)
@@ -54,8 +58,10 @@ export function apply(ctx: Context, rawConfig: unknown): void {
       preloaded.add(skillName)
       injections.push({ id: randomUUID(), ...injectionFor(skillName, block.text) } as unknown as UserMessage)
     }
-    record({ event: 'preloaded', catalog: catalog.length, preloaded: names.length, chars })
-    return { ...decision, messages: withInjections(decision.messages, injections) }
+    record({ event: 'preloaded', catalog: catalog.length, preloaded: names.length, chars, dropCatalog: config.dropCatalog })
+    if (config.dropCatalog) catalogDropped.add(agent)
+    const messages = config.dropCatalog ? withoutCatalog(decision.messages) : decision.messages
+    return { ...decision, messages: withInjections(messages, injections) }
   }, { prepend: true })
 
   ctx.on('session/event', (_session, event) => {

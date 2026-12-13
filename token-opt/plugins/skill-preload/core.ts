@@ -15,19 +15,23 @@ export interface SkillInjection {
 
 export interface Config {
   readonly maxSkills: number
+  readonly dropCatalog: boolean
   readonly statsFile: string
 }
 
 /** Validate the plugin's config; throws on a bad value. */
 export function parseConfig(config: unknown): Config {
-  const { maxSkills, statsFile } = (config ?? {}) as Record<string, unknown>
+  const { maxSkills, dropCatalog, statsFile } = (config ?? {}) as Record<string, unknown>
   if (typeof maxSkills !== 'number' || !Number.isInteger(maxSkills) || maxSkills < 0) {
     throw new Error(`skill-preload: maxSkills must be a non-negative integer, got ${JSON.stringify(maxSkills)}`)
+  }
+  if (typeof dropCatalog !== 'boolean') {
+    throw new Error(`skill-preload: dropCatalog must be a boolean, got ${JSON.stringify(dropCatalog)}`)
   }
   if (typeof statsFile !== 'string' || !statsFile.startsWith('/')) {
     throw new Error(`skill-preload: statsFile must be an absolute path, got ${JSON.stringify(statsFile)}`)
   }
-  return { maxSkills, statsFile }
+  return { maxSkills, dropCatalog, statsFile }
 }
 
 /** The names to preload, or undefined when the catalog holds more than maxSkills skills. */
@@ -51,6 +55,11 @@ export function repeatedSkillCall(call: { name: string; arguments: string }, pre
   if (call.name !== 'skill') return undefined
   const { name } = JSON.parse(call.arguments) as { name?: unknown }
   return typeof name === 'string' && preloaded.has(name) ? name : undefined
+}
+
+/** The messages without dsh's skill-catalog messages (source kind `skill-catalog`). */
+export function withoutCatalog<T extends { readonly source: { readonly kind: string } }>(messages: readonly T[]): T[] {
+  return messages.filter(message => message.source.kind !== 'skill-catalog')
 }
 
 /** One JSON line of the stats file. */

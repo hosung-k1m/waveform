@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { injectionFor, parseConfig, repeatedSkillCall, selectPreload, statsLine, withInjections } from './core.ts'
+import { injectionFor, parseConfig, repeatedSkillCall, selectPreload, statsLine, withInjections, withoutCatalog } from './core.ts'
 
 const skill = (name: string, modelInvocable = true) => ({ name, modelInvocable })
 
@@ -42,13 +42,17 @@ describe('withInjections', () => {
 
 describe('parseConfig', () => {
   it('accepts a valid config', () => {
-    expect(parseConfig({ maxSkills: 1, statsFile: '/a/b.jsonl' })).toEqual({ maxSkills: 1, statsFile: '/a/b.jsonl' })
+    expect(parseConfig({ maxSkills: 1, dropCatalog: true, statsFile: '/a/b.jsonl' })).toEqual({ maxSkills: 1, dropCatalog: true, statsFile: '/a/b.jsonl' })
+  })
+  it('rejects a missing or non-boolean dropCatalog', () => {
+    expect(() => parseConfig({ maxSkills: 1, statsFile: '/a' })).toThrow('dropCatalog')
+    expect(() => parseConfig({ maxSkills: 1, dropCatalog: 'yes', statsFile: '/a' })).toThrow('dropCatalog')
   })
   it('rejects a missing maxSkills', () => {
-    expect(() => parseConfig({ statsFile: '/a' })).toThrow('maxSkills')
+    expect(() => parseConfig({ dropCatalog: false, statsFile: '/a' })).toThrow('maxSkills')
   })
   it('rejects a relative statsFile', () => {
-    expect(() => parseConfig({ maxSkills: 1, statsFile: 'a.jsonl' })).toThrow('statsFile')
+    expect(() => parseConfig({ maxSkills: 1, dropCatalog: false, statsFile: 'a.jsonl' })).toThrow('statsFile')
   })
 })
 
@@ -67,5 +71,14 @@ describe('statsLine', () => {
   it('is one JSON line tagged with the plugin', () => {
     expect(JSON.parse(statsLine({ event: 'preloaded', chars: 5 }))).toEqual({ plugin: 'skill-preload', event: 'preloaded', chars: 5 })
     expect(statsLine({}).endsWith('\n')).toBe(true)
+  })
+})
+
+describe('withoutCatalog', () => {
+  it('removes only skill-catalog messages', () => {
+    const task = { source: { kind: 'user' } }
+    const catalog = { source: { kind: 'skill-catalog' } }
+    const injected = { source: { kind: 'skill-invocation' } }
+    expect(withoutCatalog([task, catalog, injected])).toEqual([task, injected])
   })
 })
