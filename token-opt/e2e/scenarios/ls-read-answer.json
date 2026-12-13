@@ -1,0 +1,38 @@
+{
+  "prompt": "Look at the files here and tell me which service compose.yml exposes on port 8080.",
+  "skill": {
+    "name": "sum-data",
+    "description": "Summarize the numbers in data.txt with a script.",
+    "text": "# sum-data\n\nWhen asked about data.txt, run a short python3 script with bash that sums the numbers and report the total.\n"
+  },
+  "files": {
+    "compose.yml": "services:\n  web:\n    image: nginx:1.27\n    ports:\n      - \"8080:80\"\n  db:\n    image: postgres:16\n",
+    "schedule.csv": "day,task\nmon,backup\ntue,deploy\nwed,review\n"
+  },
+  "steps": [
+    {
+      "tools": [
+        {
+          "name": "bash",
+          "arguments": {
+            "description": "List the workspace",
+            "command": "ls -la"
+          }
+        }
+      ]
+    },
+    {
+      "tools": [
+        {
+          "name": "read",
+          "arguments": {
+            "file_path": "compose.yml"
+          }
+        }
+      ]
+    },
+    {
+      "text": "The web service (nginx:1.27) exposes port 8080."
+    }
+  ]
+}
