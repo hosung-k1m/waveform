@@ -68,7 +68,8 @@ export async function startMock(scenario: Scenario, outDir: string, port = 0): P
             if (skipped) events.push({ type: 'skill-skipped', request: n, skill: call.arguments.name })
             return !skipped
           })
-          if (kept.length === 0 && !step.text) {
+          // A step whose only calls were skipped is skipped whole: its narration alone would end the run as an answer.
+          if (kept.length === 0) {
             cursor += 1
             continue
           }
