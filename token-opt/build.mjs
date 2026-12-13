@@ -5,7 +5,8 @@ import { build } from 'esbuild'
 import { readdirSync, readFileSync } from 'node:fs'
 
 const here = new URL('.', import.meta.url).pathname
-const names = readdirSync(`${here}plugins`, { withFileTypes: true }).filter(entry => entry.isDirectory()).map(entry => entry.name)
+// Every plugin, or only those named on the command line.
+const names = process.argv.length > 2 ? process.argv.slice(2) : readdirSync(`${here}plugins`, { withFileTypes: true }).filter(entry => entry.isDirectory()).map(entry => entry.name)
 for (const name of names) {
   const outfile = `${here}dist/${name}.mjs`
   await build({ entryPoints: [`${here}plugins/${name}/index.ts`], outfile, bundle: true, platform: 'node', format: 'esm', target: 'node24', logLevel: 'warning' })

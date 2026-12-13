@@ -1,0 +1,59 @@
+{
+  "prompt": "In config.txt change mode=slow to mode=fast.",
+  "skill": {
+    "name": "sum-data",
+    "description": "Summarize the numbers in data.txt with a script.",
+    "text": "# sum-data\n\nWhen asked about data.txt, run a short python3 script with bash that sums the numbers and report the total.\n"
+  },
+  "files": {
+    "config.txt": "name=demo\nmode=slow\nretries=3\n"
+  },
+  "steps": [
+    {
+      "tools": [
+        {
+          "name": "read",
+          "arguments": {
+            "file_path": "config.txt"
+          }
+        }
+      ]
+    },
+    {
+      "tools": [
+        {
+          "name": "hashline_edit",
+          "arguments": {
+            "file_path": "config.txt",
+            "edits": [
+              {
+                "start": {
+                  "line": 2,
+                  "hash": "26"
+                },
+                "end": {
+                  "line": 2,
+                  "hash": "26"
+                },
+                "new_text": "mode=fast"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tools": [
+        {
+          "name": "read",
+          "arguments": {
+            "file_path": "config.txt"
+          }
+        }
+      ]
+    },
+    {
+      "text": "Changed."
+    }
+  ]
+}
