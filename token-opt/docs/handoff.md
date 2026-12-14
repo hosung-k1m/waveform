@@ -25,15 +25,15 @@ plugins, including probabilistic data structures. This page is what a teammate n
 | --- | --- | --- | --- |
 | Plugins, docs, traces index | `github.com/hosung-k1m/dsh-experiment`, folder `token-opt/` | `token-opt` | Local commits; **not pushed yet** |
 | Plugin development worktree | a second checkout of the same repo | `wp` | `token-opt` is fast-forwarded from it |
-| Benchmark changes: the `dshx` harness, its variants, models | nanoagent (the course repo), `benchmark/` and `harnesses/dshx-*` | `dsh-token-opt` | Local only; **never push to nanoagent's remote** |
+| Benchmark changes: the `dshx` harness, its variants, models | `github.com/hosung-k1m/nanoagent` (Hosung's fork of the course repo), `benchmark/` and `harnesses/dshx-*` | `dsh-token-opt` | To be pushed to the fork; **never push to upstream `RUSH-LAB/nanoagent`** |
 
-The nanoagent changes are about 12 commits on top of the course's `production` branch:
+The nanoagent changes are 12 commits on top of the course's `production` branch:
 - `benchmark/harnesses.py`: the `dshx` runner, and the fix that runs dshx in the outer sandbox like dsh;
 - `benchmark/run.py` and `benchmark/config.yaml`: the Qwen 3.7 flash and Nemotron models;
 - `harnesses/dshx-*/harness.yaml`: one folder per variant.
 
-They are on Hosung's machine only. To share them, export them with `git format-patch production..dsh-token-opt` and
-apply them with `git am`; the team should decide how before anyone pushes anything.
+They are shared as branch `dsh-token-opt` on the fork `hosung-k1m/nanoagent`. Upstream `RUSH-LAB/nanoagent` gets
+nothing from this work except through the course's own pull-request process.
 
 ## Setting up to run it
 
@@ -54,7 +54,8 @@ You need the course's nanoagent set up as its own handoff describes (`bash insta
    `ln -s /path/to/dsh-experiment benchmark/dsh-fork`.
    The fork must have no uncommitted or untracked files. The run's version string names its commit, and the benchmark
    refuses a dirty fork. The ignored `token-opt/traces/` folder is fine.
-4. Apply the nanoagent patches above, so the `dshx` harness and the variant folders exist.
+4. In your nanoagent checkout, get the branch with the `dshx` harness and the variant folders:
+   `git remote add hosung git@github.com:hosung-k1m/nanoagent.git && git fetch hosung && git switch -c dsh-token-opt hosung/dsh-token-opt`.
 5. Run one case, from nanoagent's root, with Node 26 on the PATH:
    ```bash
    ./run.sh run task=pogo-calculate-verifier "case='002'" harness=dshx-final-opt model=deepseek/deepseek-v4.1-flash-1017
@@ -108,5 +109,6 @@ Every plugin rejects unknown keys, so a typo fails at startup.
   `dshx-final-opt` with `minRunChars` raised, or reads of previewed files exempted, at 3 trials (about $1).
 - **Not tested on DeepSeek:** prefix-order. It should raise the cached share there, since the shared prefix grows past
   128-token blocks, but it doesn't cut tokens.
-- **Sharing the work.** Push the fork's `token-opt` branch and share the nanoagent patches, when the team agrees. The
-  run folders (2 GB) are not in git; share the archive separately if the report needs them.
+- **Sharing the work.** The fork's `token-opt` branch (dsh-experiment) and the `dsh-token-opt` branch (nanoagent
+  fork) are pushed together, so a nanoagent checkout always has the plugins it names. The run folders (2 GB) are not in
+  git; share the archive separately if the report needs them.
