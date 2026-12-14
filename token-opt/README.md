@@ -1,5 +1,44 @@
 # token-opt: token-saving plugins for dsh
 
+## How to run
+
+You need Node 26, pnpm and Python 3. A benchmark run also needs nanoagent set up, with `OPENROUTER_API_KEY` in its
+`.env`.
+
+```bash
+# 1. Install and check the plugins (no API calls).
+pnpm install                                   # at the repo root (dsh's workspace: tsc, vitest)
+cd token-opt && pnpm install                   # the plugins' dependencies
+../node_modules/.bin/tsc -p tsconfig.json
+../node_modules/.bin/vitest run --config vitest.config.ts   # unit tests and e2e against the release dsh, mock model
+
+# 2. Rebuild a plugin's bundle after changing it (dist/ is committed), then commit.
+node build.mjs line-dedup table-sketch
+
+# 3. Run on the benchmark, from nanoagent's root, with this repo linked as benchmark/dsh-fork (committed, clean).
+ln -s /path/to/dsh-experiment benchmark/dsh-fork
+./run.sh run task=pogo-calculate-verifier "case='002'" harness=dshx-final-opt model=deepseek/deepseek-v4.1-flash-1017
+./run.sh sweep tasks.yaml 'harnesses=[dsh,dshx-final-opt]' 'models=[deepseek/deepseek-v4.1-flash-1017]' repeats=3
+
+# 4. Compare harnesses from the recorded runs.
+python3 analysis/summarize.py                                   # DeepSeek flash, against dsh
+python3 analysis/summarize.py qwen_qwen3.7-flash dshx-final-wp  # a model, a reference
+```
+
+The best stack is nanoagent's `harnesses/dshx-final-opt`: input −59.4% and cost −17.5% against `dsh`.
+
+Documentation is in [`docs/`](docs/):
+- [handoff.md](docs/handoff.md): setup, workflow, state and open items;
+- [harness-design.md](docs/harness-design.md): dsh's architecture and where each plugin acts;
+- [experiments.md](docs/experiments.md): every plugin tried, its idea and its result;
+- [results.md](docs/results.md): numbers and method;
+- [trace-findings.md](docs/trace-findings.md): what the traces showed;
+- [research.md](docs/research.md): related work.
+
+The runs themselves are under [`traces/`](traces/README.md).
+
+## About
+
 Plugins for the release `@deepseek-ai/dsh` 0.2.2-rc.1 (this branch is based on tag `dsh-v0.2.2-rc.1`). Each one is
 bundled into a single ES module, `dist/<plugin>.mjs`, which dsh loads by path through a `--patch` file:
 
@@ -36,7 +75,7 @@ repository's root.
 
 Every plugin also takes `statsFile`, an absolute path (required). "Required" below means no default.
 
-Status: **shipping** is in the benchmark's `dshx-final-wp` stack; **candidate** has been built and tested but is not in
+Status: **shipping** is in the benchmark's final `dshx-final-opt` stack; **candidate** has been built and tested but is not in
 it; **negative result** was measured and did not pay.
 
 | Plugin | Status | Hook | Config keys (defaults) |
@@ -47,11 +86,11 @@ it; **negative result** was measured and did not pay.
 | `run-hints` | shipping | `agent/pre-step` | `hints` (required: single-line strings) |
 | `workspace-preview` | shipping | `agent/pre-step` | `maxDepth`, `maxEntries`, `maxFileBytes`, `maxTotalBytes` (all required), `relativePaths` (false) |
 | `prefix-order` | candidate | `agent/pre-step` | none |
-| `path-relativize` | candidate | `tools/post-execute` | none |
-| `table-sketch` | candidate | `tools/post-execute` | `minRows` (60), `headRows` (10), `topK` (3), `topErrorRate` (0.001), `topAccuracy` (0.99) |
-| `line-dedup` | candidate | `tools/post-execute` | `capacity` (20000 lines), `errorRate` (1e-6), `countFalsePositives` (true), `minLineChars` (16), `minRunChars` (32) |
+| `path-relativize` | shipping | `tools/post-execute` | none |
+| `table-sketch` | shipping | `tools/post-execute` | `minRows` (60), `headRows` (10), `topK` (3), `topErrorRate` (0.001), `topAccuracy` (0.99) |
+| `line-dedup` | shipping | `tools/post-execute` | `capacity` (20000 lines), `errorRate` (1e-6), `countFalsePositives` (true), `minLineChars` (16), `minRunChars` (32) |
 | `minhash-collapse` | candidate | `tools/post-execute` | `chunkLines` (4), `threshold` (0.9, exact Jaccard), `numHashes` (64), `rows` (4), `seed` (1) |
-| `output-cap` | candidate | `tools/post-execute` | `maxChars` (8000), `headLines` (40), `tailLines` (20), `sampleLines` (20) |
+| `output-cap` | shipping | `tools/post-execute` | `maxChars` (8000), `headLines` (40), `tailLines` (20), `sampleLines` (20) |
 | `dedup-exact` | negative result | `tools/post-execute` | `index` (required: `bloom` or `map`), `minChars` (200), `bloomCapacity` (10000), `bloomErrorRate` (0.01) |
 | `dedup-minhash` | negative result | `tools/post-execute` | `minChars` (200), `minRunLines` (3), `minSavedChars` (100), `numHashes` (64), `rows` (2) |
 | `hashline` | negative result | `tools/post-execute` (on `read`), adds `hashline_edit` | `hashChars` (required: 2 or 3), `hideEdit` (required) |

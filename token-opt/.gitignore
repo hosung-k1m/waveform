@@ -1,0 +1,4 @@
+# The run folders are 2 GB of JSON; only the index and its README are committed.
+traces/*
+!traces/README.md
+!traces/index.csv
