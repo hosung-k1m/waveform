@@ -13,6 +13,9 @@ function parseConfig(config) {
       throw new Error(`workspace-preview: ${key} must be a positive integer, got ${JSON.stringify(value)}`);
     }
   }
+  if (raw.relativePaths !== void 0 && typeof raw.relativePaths !== "boolean") {
+    throw new Error(`workspace-preview: relativePaths must be a boolean, got ${JSON.stringify(raw.relativePaths)}`);
+  }
   if (typeof raw.statsFile !== "string" || !raw.statsFile.startsWith("/")) {
     throw new Error(`workspace-preview: statsFile must be an absolute path, got ${JSON.stringify(raw.statsFile)}`);
   }
@@ -148,7 +151,7 @@ function apply(ctx, rawConfig) {
       const info = await ctx.fs.stat(target(file.entry), signal);
       if (info?.type === "file") ctx.emit("fs/observed", target(file.entry), { kind: "present", version: info.version }, { agent });
     }
-    const text = renderPreview(entries, truncated, inlined, (entry) => ctx.fs.processPath(target(entry)));
+    const text = renderPreview(entries, truncated, inlined, (entry) => config.relativePaths === true ? entry.path : ctx.fs.processPath(target(entry)));
     appendFileSync(config.statsFile, statsLine({
       event: "injected",
       entries: entries.length,

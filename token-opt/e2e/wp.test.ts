@@ -113,3 +113,62 @@ describe('skill-preload dropCatalog', () => {
     console.log(`compose order: ${order.join(' < ')}`)
   }, 120_000)
 })
+
+describe('prefix-order', () => {
+  it('puts hints, then the skill, then the rest in every request, and writes ~ for the home in the skill base directory', async () => {
+    const orderFile = statsFile()
+    const run = await runScenario({
+      scenario,
+      // Listed first on purpose: where the plugin sits in the patch makes no difference.
+      patch: patch([
+        { id: 'token-opt-prefix-order', config: { statsFile: orderFile } },
+        { id: 'token-opt-skill-preload', config: { maxSkills: 5, dropCatalog: true, statsFile: statsFile() } },
+        { id: 'token-opt-run-hints', config: { hints: HINT_LINES, statsFile: statsFile() } },
+        { id: 'token-opt-workspace-preview', config: { maxDepth: 2, maxEntries: 20, maxFileBytes: 4096, maxTotalBytes: 8192, statsFile: statsFile() } },
+      ]),
+    })
+    expect(run.completed, run.stderr).toBe(true)
+    const label = (m: Message): string => text(m).includes(HINT_LINES[0]!) ? 'hints' : text(m).includes('<skill_content') ? 'skill' : text(m).includes('<workspace_preview>') ? 'preview' : text(m).includes('Current runtime context') ? 'context' : m.role
+    const first = conversation(bodies(run)[0]!).map(label)
+    expect(first.slice(0, 2)).toEqual(['hints', 'skill'])
+    expect(first.slice(2)).toEqual(expect.arrayContaining(['user', 'context', 'preview']))
+    // Each later request extends the first request's messages byte for byte.
+    const firstMessages = JSON.stringify(bodies(run)[0]!.messages).slice(0, -1)
+    for (const body of bodies(run).slice(1)) expect(JSON.stringify(body.messages).startsWith(firstMessages)).toBe(true)
+    const skill = text(conversation(bodies(run)[0]!)[1]!)
+    expect(skill).toContain('Base directory for this skill: ~/.agents/skills/sum-data')
+    const lines = stats(orderFile)
+    expect(lines[0]).toMatchObject({ plugin: 'prefix-order', event: 'step', applied: 'ordered', moved: true, baseDirectoriesRewritten: 1 })
+    expect(lines.slice(1).every(line => line.applied === 'persisted')).toBe(true)
+    console.log(`prefix-order: request 1 order ${first.join(' < ')}`)
+  }, 120_000)
+})
+
+describe('path-relativize and workspace-preview relativePaths', () => {
+  const readScenario = resolve(import.meta.dirname, 'scenarios', 'read-twice.json')
+  it('shows relative paths in new read results and in the preview', async () => {
+    const file = statsFile()
+    const run = await runScenario({
+      scenario: readScenario,
+      patch: patch([
+        { id: 'token-opt-workspace-preview', config: { maxDepth: 2, maxEntries: 20, maxFileBytes: 4096, maxTotalBytes: 8192, relativePaths: true, statsFile: statsFile() } },
+        { id: 'token-opt-path-relativize', config: { statsFile: file } },
+      ]),
+    })
+    expect(run.completed, run.stderr).toBe(true)
+    const last = JSON.stringify(bodies(run).at(-1)!.messages)
+    expect(last).not.toMatch(/<path>\//)
+    expect(last).toContain('<path>data.txt</path>')
+    expect(stats(file).filter(line => line.event === 'rewritten')).toHaveLength(2)
+    const [line] = stats(file)
+    expect(line!.charsAfter as number).toBeLessThan(line!.charsBefore as number)
+  }, 120_000)
+})
+
+describe('read with ~', () => {
+  it('expands ~/ to the home directory, which is why a skill base directory can be written with ~', async () => {
+    const run = await runScenario({ scenario: resolve(import.meta.dirname, 'scenarios', 'read-home-tilde.json') })
+    expect(run.completed, run.stderr).toBe(true)
+    expect(JSON.stringify(bodies(run).at(-1)!.messages)).toContain('# sum-data')
+  }, 120_000)
+})

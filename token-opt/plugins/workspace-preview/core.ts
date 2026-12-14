@@ -5,6 +5,8 @@ export interface Config {
   readonly maxEntries: number
   readonly maxFileBytes: number
   readonly maxTotalBytes: number
+  /** Print each inlined file's path relative to the working directory instead of absolute; absent means absolute. */
+  readonly relativePaths?: boolean
   readonly statsFile: string
 }
 
@@ -39,6 +41,9 @@ export function parseConfig(config: unknown): Config {
     if (typeof value !== 'number' || !Number.isInteger(value) || value < 1) {
       throw new Error(`workspace-preview: ${key} must be a positive integer, got ${JSON.stringify(value)}`)
     }
+  }
+  if (raw.relativePaths !== undefined && typeof raw.relativePaths !== 'boolean') {
+    throw new Error(`workspace-preview: relativePaths must be a boolean, got ${JSON.stringify(raw.relativePaths)}`)
   }
   if (typeof raw.statsFile !== 'string' || !raw.statsFile.startsWith('/')) {
     throw new Error(`workspace-preview: statsFile must be an absolute path, got ${JSON.stringify(raw.statsFile)}`)

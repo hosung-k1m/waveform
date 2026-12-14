@@ -61,7 +61,7 @@ export function apply(ctx: Context, rawConfig: unknown): void {
       const info = await ctx.fs.stat(target(file.entry), signal)
       if (info?.type === 'file') ctx.emit('fs/observed', target(file.entry), { kind: 'present', version: info.version }, { agent })
     }
-    const text = renderPreview(entries, truncated, inlined, entry => ctx.fs.processPath(target(entry)))
+    const text = renderPreview(entries, truncated, inlined, entry => config.relativePaths === true ? entry.path : ctx.fs.processPath(target(entry)))
     appendFileSync(config.statsFile, statsLine({
       event: 'injected', entries: entries.length, truncated, files: inlined.files.length, bytes: inlined.bytes,
       skipped: inlined.skipped.length, chars: text.length, micros: Math.round((performance.now() - started) * 1000),

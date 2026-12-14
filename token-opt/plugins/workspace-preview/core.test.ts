@@ -13,6 +13,10 @@ describe('parseConfig', () => {
     expect(() => parseConfig({ ...ok, [key]: undefined })).toThrow(`${key} must be a positive integer`)
     expect(() => parseConfig({ ...ok, [key]: 0 })).toThrow(`${key} must be a positive integer`)
   })
+  it('accepts relativePaths as a boolean and rejects anything else', () => {
+    expect(parseConfig({ ...ok, relativePaths: true })).toEqual({ ...ok, relativePaths: true })
+    expect(() => parseConfig({ ...ok, relativePaths: 'yes' })).toThrow('relativePaths must be a boolean')
+  })
   it('rejects a relative statsFile', () => expect(() => parseConfig({ ...ok, statsFile: 'x' })).toThrow('statsFile must be an absolute path'))
 })
 
