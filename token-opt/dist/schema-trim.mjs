@@ -21,10 +21,18 @@ function trimSchema(schema, dropParams) {
   const trimmed = { ...schema, parameters };
   return { schema: trimmed, dropped, savedChars: JSON.stringify(schema).length - JSON.stringify(trimmed).length };
 }
+var FILL_VALUE = "n/a";
+function fillDropped(args, parameters, dropParams) {
+  if (typeof args !== "object" || args === null || Array.isArray(args)) return void 0;
+  const { properties, required } = parameters;
+  const missing = (required ?? []).filter((name2) => dropParams.includes(name2) && properties?.[name2]?.type === "string" && !Object.hasOwn(args, name2));
+  if (missing.length === 0) return void 0;
+  return { ...args, ...Object.fromEntries(missing.map((name2) => [name2, FILL_VALUE])) };
+}
 
 // plugins/schema-trim/index.ts
 var name = "token-opt-schema-trim";
-var inject = ["systemPrompt", "approval"];
+var inject = ["systemPrompt", "approval", "tools"];
 function apply(ctx, config) {
   if (typeof config?.statsFile !== "string" || !isAbsolute(config.statsFile)) throw new Error(`schema-trim: statsFile must be an absolute path, got ${JSON.stringify(config?.statsFile)}`);
   const dropParams = validateDropParams(config.dropParams);
@@ -50,6 +58,15 @@ function apply(ctx, config) {
   };
   ctx.effect(() => () => {
     systemPrompt.assemble = original;
+  });
+  ctx.on("tools/execute", async (exec, next) => {
+    const session = exec.agent?.session;
+    const parameters = ctx.tools.get(exec.name, exec.agent)?.parameters;
+    if (session !== void 0 && parameters !== void 0 && never(session)) {
+      const filled = fillDropped(exec.arguments, parameters, dropParams);
+      if (filled !== void 0) exec.arguments = Object.freeze(filled);
+    }
+    return next();
   });
 }
 export {

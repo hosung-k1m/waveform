@@ -1,0 +1,36 @@
+{
+  "prompt": "Read data.csv twice and tell me how many rows it has.",
+  "skill": {
+    "name": "sum-data",
+    "description": "Summarize the numbers in data.txt with a script.",
+    "text": "# sum-data\n\nWhen asked about data.txt, run a short python3 script with bash that sums the numbers and report the total.\n"
+  },
+  "files": {
+    "data.csv": "id,name,score\n1,user_number_1,37\n2,user_number_2,74\n3,user_number_3,10\n4,user_number_4,47\n5,user_number_5,84\n6,user_number_6,20\n7,user_number_7,57\n8,user_number_8,94\n9,user_number_9,30\n10,user_number_10,67\n11,user_number_11,3\n12,user_number_12,40\n13,user_number_13,77\n14,user_number_14,13\n15,user_number_15,50\n16,user_number_16,87\n17,user_number_17,23\n18,user_number_18,60\n19,user_number_19,97\n20,user_number_20,33\n21,user_number_21,70\n22,user_number_22,6\n23,user_number_23,43\n24,user_number_24,80\n25,user_number_25,16\n26,user_number_26,53\n27,user_number_27,90\n28,user_number_28,26\n29,user_number_29,63\n30,user_number_30,100\n31,user_number_31,36\n32,user_number_32,73\n33,user_number_33,9\n34,user_number_34,46\n35,user_number_35,83\n36,user_number_36,19\n37,user_number_37,56\n38,user_number_38,93\n39,user_number_39,29\n40,user_number_40,66\n41,user_number_41,2\n42,user_number_42,39\n43,user_number_43,76\n44,user_number_44,12\n45,user_number_45,49\n46,user_number_46,86\n47,user_number_47,22\n48,user_number_48,59\n49,user_number_49,96\n50,user_number_50,32\n51,user_number_51,69\n52,user_number_52,5\n53,user_number_53,42\n54,user_number_54,79\n55,user_number_55,15\n56,user_number_56,52\n57,user_number_57,89\n58,user_number_58,25\n59,user_number_59,62\n60,user_number_60,99\n61,user_number_61,35\n62,user_number_62,72\n63,user_number_63,8\n64,user_number_64,45\n65,user_number_65,82\n66,user_number_66,18\n67,user_number_67,55\n68,user_number_68,92\n69,user_number_69,28\n70,user_number_70,65\n71,user_number_71,1\n72,user_number_72,38\n73,user_number_73,75\n74,user_number_74,11\n75,user_number_75,48\n76,user_number_76,85\n77,user_number_77,21\n78,user_number_78,58\n79,user_number_79,95\n80,user_number_80,31\n"
+  },
+  "steps": [
+    {
+      "tools": [
+        {
+          "name": "read",
+          "arguments": {
+            "file_path": "data.csv"
+          }
+        }
+      ]
+    },
+    {
+      "tools": [
+        {
+          "name": "read",
+          "arguments": {
+            "file_path": "data.csv"
+          }
+        }
+      ]
+    },
+    {
+      "text": "It has 80 rows."
+    }
+  ]
+}

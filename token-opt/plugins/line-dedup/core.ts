@@ -1,5 +1,6 @@
 // line-dedup's logic as pure functions, free of dsh's context. A Bloom filter holds the normalized lines the model has
-// already been sent; a new tool result has each maximal run of already-sent lines replaced by one marker line.
+// already been sent; a new tool result has each maximal run of already-sent lines replaced by one marker line. A line
+// too short to be checked (a brace, a blank line) that sits between two already-sent lines stays inside the run.
 import { BloomFilter } from 'bloom-filters'
 
 export interface Config {
@@ -83,9 +84,10 @@ export class LineDedup {
 
     let bloomPositives = 0
     let falsePositives = 0
-    const seen = region.map((line) => {
+    const short = region.map(line => normalizeLine(line).length < this.config.minLineChars)
+    const seen = region.map((line, i) => {
+      if (short[i]) return false
       const normalized = normalizeLine(line)
-      if (normalized.length < this.config.minLineChars) return false
       const present = this.bloom.has(normalized)
       if (present) {
         bloomPositives++
@@ -101,7 +103,13 @@ export class LineDedup {
     for (let i = 0; i < region.length;) {
       if (!seen[i]) { out.push(region[i] as string); i++; continue }
       let end = i
-      while (end < region.length && seen[end]) end++
+      while (end < region.length) {
+        // Short lines join the run only when an already-sent line follows them; at the run's edge they stay outside.
+        let next = end
+        while (next < region.length && short[next]) next++
+        if (next < region.length && seen[next]) end = next + 1
+        else break
+      }
       const run = region.slice(i, end)
       const normalizedChars = run.reduce((sum, line) => sum + normalizeLine(line).length, 0)
       const first = numbers?.[i]

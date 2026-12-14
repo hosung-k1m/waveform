@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { trimSchema, validateDropParams } from './core.ts'
+import { FILL_VALUE, fillDropped, trimSchema, validateDropParams } from './core.ts'
 import type { SchemaLike } from './core.ts'
 
 const drop = ['sandbox_permissions', 'justification']
@@ -58,5 +58,31 @@ describe('trimSchema', () => {
 describe('validateDropParams', () => {
   it('rejects a missing, empty or non-string list', () => {
     for (const bad of [undefined, [], [''], [1], 'justification']) expect(() => validateDropParams(bad)).toThrow(/dropParams/)
+  })
+})
+
+describe('fillDropped', () => {
+  const parameters = { type: 'object', properties: { description: { type: 'string' }, command: { type: 'string' }, timeoutMs: { type: 'number' } }, required: ['description', 'command', 'timeoutMs'] }
+
+  it('fills a dropped required string parameter the call omits, without mutating the arguments', () => {
+    const args = Object.freeze({ command: 'ls' })
+    expect(fillDropped(args, parameters, ['description'])).toEqual({ command: 'ls', description: FILL_VALUE })
+    expect(args).toEqual({ command: 'ls' })
+  })
+
+  it('leaves a call that passes the parameter, a parameter that was not dropped and a non-string parameter alone', () => {
+    expect(fillDropped({ command: 'ls', description: 'List' }, parameters, ['description'])).toBeUndefined()
+    expect(fillDropped({ description: 'List' }, parameters, ['description'])).toBeUndefined()
+    expect(fillDropped({ command: 'ls' }, parameters, ['sandbox_permissions'])).toBeUndefined()
+    expect(fillDropped({ command: 'ls', description: 'List' }, parameters, ['timeoutMs'])).toBeUndefined()
+  })
+
+  it('leaves a dropped parameter that the schema does not require alone', () => {
+    expect(fillDropped({ command: 'ls' }, { ...parameters, required: ['command'] }, ['description'])).toBeUndefined()
+  })
+
+  it('ignores arguments that are not an object', () => {
+    expect(fillDropped(undefined, parameters, ['description'])).toBeUndefined()
+    expect(fillDropped(['ls'], parameters, ['description'])).toBeUndefined()
   })
 })

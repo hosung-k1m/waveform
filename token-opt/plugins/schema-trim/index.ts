@@ -2,19 +2,27 @@
 // model, but only while the agent's approval policy is `never`, when escalation is impossible. The tools' own input
 // validation is untouched, so a model that still passes them breaks nothing.
 //
+// A parameter the tool's own schema requires (bash's `description`) is a different matter: the tool validates its
+// arguments against its registered schema, not the trimmed one, so a model that never saw the parameter would fail every
+// call. A tools/execute listener therefore fills such a dropped, required string parameter with a fixed value when the
+// call omits it. No hook is meant to change arguments (tools/pre-execute cannot, and tools/execute wrappers may change
+// only the signal), so the listener replaces `exec.arguments` on the live execution object; a dsh change that freezes
+// or copies the object makes the e2e test fail loudly.
+//
 // Seam: the `system-prompt/assemble` waterfall cannot change tools (assemble() restores its own `tools` after the
 // waterfall) and tool providers can only add, so this wraps SystemPrompt.assemble on the service instance and rewrites
 // the returned assembly's tools. The registry's definitions are untouched (assemble already hands out clones).
 import type { Context } from '@deepseek-ai/cordis'
 import type {} from '@deepseek-ai/dsh-agent'
+import type {} from '@deepseek-ai/dsh-tools'
 import type {} from '@deepseek-ai/dsh-system-prompt'
 import type {} from '@deepseek-ai/dsh-user-approval'
 import { appendFileSync, mkdirSync } from 'node:fs'
 import { dirname, isAbsolute } from 'node:path'
-import { trimSchema, validateDropParams } from './core.ts'
+import { fillDropped, trimSchema, validateDropParams } from './core.ts'
 
 export const name = 'token-opt-schema-trim'
-export const inject = ['systemPrompt', 'approval']
+export const inject = ['systemPrompt', 'approval', 'tools']
 
 export interface PluginConfig {
   /** Parameter names to remove from every tool schema. */
@@ -50,4 +58,14 @@ export function apply(ctx: Context, config: PluginConfig): void {
     return { ...assembly, tools }
   }
   ctx.effect(() => () => { systemPrompt.assemble = original })
+
+  ctx.on('tools/execute', async (exec, next) => {
+    const session = exec.agent?.session
+    const parameters = ctx.tools.get(exec.name, exec.agent)?.parameters
+    if (session !== undefined && parameters !== undefined && never(session)) {
+      const filled = fillDropped(exec.arguments, parameters, dropParams)
+      if (filled !== undefined) (exec as { arguments: unknown }).arguments = Object.freeze(filled)
+    }
+    return next()
+  })
 }

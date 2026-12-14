@@ -65,12 +65,40 @@ describe('LineDedup.collapse', () => {
     expect(dedup.collapse(text).text).toBe(text)
   })
 
-  it('never checks or remembers lines shorter than minLineChars, and they split runs', () => {
+  it('never checks or remembers lines shorter than minLineChars', () => {
     const dedup = make()
-    dedup.seed(`${sentence(1)}\nshort\n${sentence(2)}`)
-    const result = dedup.collapse(`${sentence(1)}\nshort\n${sentence(2)}`)
-    expect(result.collapsedLines).toBe(0)
-    expect(result.bloomPositives).toBe(2)
+    dedup.seed('short')
+    const result = dedup.collapse(`short\n${sentence(1)}`)
+    expect(result).toMatchObject({ collapsedLines: 0, bloomPositives: 0 })
+  })
+
+  it('bridges short lines that sit between two seen lines into one run', () => {
+    const dedup = make()
+    dedup.seed(`${sentence(1)}\n${sentence(2)}`)
+    const result = dedup.collapse(`${sentence(1)}\n}\n\n${sentence(2)}\nbrand new line number three`)
+    expect(result.text).toBe('[4 lines already shown earlier in this conversation]\nbrand new line number three')
+    expect(result).toMatchObject({ collapsedLines: 4, bloomPositives: 2 })
+  })
+
+  it('leaves short lines at the edges of a run outside it', () => {
+    const dedup = make()
+    dedup.seed(`${sentence(1)}\n${sentence(2)}`)
+    const result = dedup.collapse(`{\n${sentence(1)}\n${sentence(2)}\n}`)
+    expect(result.text).toBe('{\n[2 lines already shown earlier in this conversation]\n}')
+  })
+
+  it('does not bridge a short line between a seen and a new line', () => {
+    const dedup = make()
+    dedup.seed(sentence(1))
+    const text = `${sentence(1)}\n}\nbrand new line number three`
+    expect(dedup.collapse(text)).toMatchObject({ text, collapsedLines: 0 })
+  })
+
+  it('names the line range of a bridged run in a read result', () => {
+    const dedup = make()
+    dedup.seed(`${sentence(1)}\n${sentence(2)}`)
+    const result = dedup.collapse(read(5, [sentence(1), '', sentence(2)]))
+    expect(result.text).toContain('\n[lines 5-7 already shown earlier in this conversation]\n')
   })
 
   it('counts a repeat inside the same result as seen', () => {

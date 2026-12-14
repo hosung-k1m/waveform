@@ -9785,9 +9785,10 @@ var LineDedup = class {
     const numbers = envelope === null ? void 0 : region.map((line) => Number.parseInt(line, 10));
     let bloomPositives = 0;
     let falsePositives = 0;
-    const seen = region.map((line) => {
+    const short = region.map((line) => normalizeLine(line).length < this.config.minLineChars);
+    const seen = region.map((line, i) => {
+      if (short[i]) return false;
       const normalized = normalizeLine(line);
-      if (normalized.length < this.config.minLineChars) return false;
       const present = this.bloom.has(normalized);
       if (present) {
         bloomPositives++;
@@ -9806,7 +9807,12 @@ var LineDedup = class {
         continue;
       }
       let end = i;
-      while (end < region.length && seen[end]) end++;
+      while (end < region.length) {
+        let next = end;
+        while (next < region.length && short[next]) next++;
+        if (next < region.length && seen[next]) end = next + 1;
+        else break;
+      }
       const run = region.slice(i, end);
       const normalizedChars = run.reduce((sum, line) => sum + normalizeLine(line).length, 0);
       const first = numbers?.[i];
@@ -9844,12 +9850,12 @@ function statsLine(fields) {
 
 // plugins/line-dedup/index.ts
 var name = "token-opt-line-dedup";
-var inject = ["tools"];
+var inject = ["tools", "agents"];
 function apply(ctx, rawConfig) {
   const config = parseConfig(rawConfig);
   mkdirSync(dirname(config.statsFile), { recursive: true });
   const sessions = /* @__PURE__ */ new Map();
-  ctx.on("tools/post-execute", async (exec, result, next) => {
+  const postExecute = async (exec, result, next) => {
     const decision = await next();
     if (decision.kind !== "accept" || Object.hasOwn(decision, "value") || exec.parent !== void 0 || result.isError) return decision;
     const content = decision.content ?? result.content;
@@ -9882,6 +9888,12 @@ function apply(ctx, rawConfig) {
     }));
     if (collapsed.collapsedLines === 0) return decision;
     return { kind: "accept", content: [{ type: "text", text: collapsed.text }], ...decision.additionalContexts === void 0 ? {} : { additionalContexts: decision.additionalContexts } };
+  };
+  let registered = false;
+  ctx.on("agent/inbox/inserted", () => {
+    if (registered) return;
+    registered = true;
+    ctx.on("tools/post-execute", postExecute, { prepend: true });
   });
 }
 export {

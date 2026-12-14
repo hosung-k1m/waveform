@@ -1,0 +1,24 @@
+{
+  "prompt": "Echo a line.",
+  "skill": {
+    "name": "sum-data",
+    "description": "Summarize the numbers in data.txt with a script.",
+    "text": "# sum-data\n\nWhen asked about data.txt, run a short python3 script with bash that sums the numbers and report the total.\n"
+  },
+  "files": {},
+  "steps": [
+    {
+      "tools": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "echo no-description-given"
+          }
+        }
+      ]
+    },
+    {
+      "text": "Done."
+    }
+  ]
+}

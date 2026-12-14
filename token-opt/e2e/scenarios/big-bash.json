@@ -1,0 +1,36 @@
+{
+  "prompt": "Print the long log, then count the lines saved from it.",
+  "skill": {
+    "name": "sum-data",
+    "description": "Summarize the numbers in data.txt with a script.",
+    "text": "# sum-data\n\nWhen asked about data.txt, run a short python3 script with bash that sums the numbers and report the total.\n"
+  },
+  "files": {},
+  "steps": [
+    {
+      "tools": [
+        {
+          "name": "bash",
+          "arguments": {
+            "description": "Print a long log",
+            "command": "for i in $(seq 1 300); do echo \"log line $i with some padding text\"; done"
+          }
+        }
+      ]
+    },
+    {
+      "tools": [
+        {
+          "name": "bash",
+          "arguments": {
+            "description": "Count the saved lines",
+            "command": "cat .output-cap/*.txt | wc -l"
+          }
+        }
+      ]
+    },
+    {
+      "text": "Done."
+    }
+  ]
+}

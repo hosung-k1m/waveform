@@ -34,3 +34,18 @@ export function trimSchema<T extends SchemaLike>(schema: T, dropParams: readonly
   const trimmed = { ...schema, parameters }
   return { schema: trimmed, dropped, savedChars: JSON.stringify(schema).length - JSON.stringify(trimmed).length }
 }
+
+/** What a model's missing required parameter is filled with at execution once the schema no longer shows it. */
+export const FILL_VALUE = 'n/a'
+
+/**
+ * The arguments with every required string parameter that `dropParams` names, and the model therefore never saw, set to
+ * {@link FILL_VALUE} when absent; undefined when nothing needed filling. The input is never mutated.
+ */
+export function fillDropped(args: unknown, parameters: Record<string, unknown>, dropParams: readonly string[]): Record<string, unknown> | undefined {
+  if (typeof args !== 'object' || args === null || Array.isArray(args)) return undefined
+  const { properties, required } = parameters as { properties?: Record<string, { type?: unknown }>; required?: string[] }
+  const missing = (required ?? []).filter(name => dropParams.includes(name) && properties?.[name]?.type === 'string' && !Object.hasOwn(args, name))
+  if (missing.length === 0) return undefined
+  return { ...args, ...Object.fromEntries(missing.map(name => [name, FILL_VALUE])) }
+}

@@ -1,0 +1,36 @@
+{
+  "prompt": "Run the job twice.",
+  "skill": {
+    "name": "sum-data",
+    "description": "Summarize the numbers in data.txt with a script.",
+    "text": "# sum-data\n\nWhen asked about data.txt, run a short python3 script with bash that sums the numbers and report the total.\n"
+  },
+  "files": {},
+  "steps": [
+    {
+      "tools": [
+        {
+          "name": "bash",
+          "arguments": {
+            "description": "Run the job",
+            "command": "python3 -c \"for i in range(40): print(' '.join('w%d_%d' % (i, j) for j in range(20)) + (' RUNONE_%d' % i if i % 4 == 0 else ''))\""
+          }
+        }
+      ]
+    },
+    {
+      "tools": [
+        {
+          "name": "bash",
+          "arguments": {
+            "description": "Run the job",
+            "command": "python3 -c \"for i in range(40): print(' '.join('w%d_%d' % (i, j) for j in range(20)) + (' RUNTWO_%d' % i if i % 4 == 0 else ''))\""
+          }
+        }
+      ]
+    },
+    {
+      "text": "Both runs finished."
+    }
+  ]
+}
