@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isSketchableRead, parseConfig, sketchTable, statsLine } from './core.ts'
+import { isSketchableRead, parseConfig, sketchTable } from './core.ts'
 import type { Config } from './core.ts'
 
 const config: Config = { statsFile: '/tmp/x.jsonl', minRows: 60, headRows: 10, topK: 3, topErrorRate: 0.001, topAccuracy: 0.99 }
@@ -97,11 +97,5 @@ describe('sketchTable', () => {
     const result = sketchTable(read(csvLines(100), '(Showing lines 1-101 of 5000. Use offset=102 to continue.)'), config)
     expect(result!.text).toContain('[Summary of the 100 data rows in this read, 3 columns; counts are approximate]')
     expect(result!.text.endsWith('\n\n(Showing lines 1-101 of 5000. Use offset=102 to continue.)\n</content>')).toBe(true)
-  })
-})
-
-describe('statsLine', () => {
-  it('is one JSON line that names the plugin', () => {
-    expect(statsLine({ callId: 'c' })).toBe('{"plugin":"table-sketch","callId":"c"}\n')
   })
 })

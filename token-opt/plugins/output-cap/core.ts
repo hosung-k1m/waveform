@@ -4,6 +4,7 @@
 import { createHash } from 'node:crypto'
 import { uniformInt } from 'pure-rand/distribution/uniformInt'
 import { mersenne } from 'pure-rand/generator/mersenne'
+import { absolutePath, positiveInt, readConfig } from '../../shared/config.ts'
 
 export interface Config {
   readonly statsFile: string
@@ -15,19 +16,15 @@ export interface Config {
   readonly sampleLines: number
 }
 
-const KEYS = ['statsFile', 'maxChars', 'headLines', 'tailLines', 'sampleLines']
-
 /** Validate the plugin's config and apply defaults; throws on a bad value. */
 export function parseConfig(config: unknown): Config {
-  const record = (config ?? {}) as Record<string, unknown>
-  const unknown = Object.keys(record).filter(key => !KEYS.includes(key))
-  if (unknown.length > 0) throw new Error(`output-cap: unknown config keys ${JSON.stringify(unknown)}`)
-  const { statsFile, maxChars = 8000, headLines = 40, tailLines = 20, sampleLines = 20 } = record
-  if (typeof statsFile !== 'string' || !statsFile.startsWith('/')) throw new Error(`output-cap: statsFile must be an absolute path (got ${JSON.stringify(statsFile)})`)
-  for (const [key, value] of Object.entries({ maxChars, headLines, tailLines, sampleLines })) {
-    if (!Number.isInteger(value) || (value as number) < 1) throw new Error(`output-cap: ${key} must be a positive integer (got ${JSON.stringify(value)})`)
-  }
-  return { statsFile, maxChars: maxChars as number, headLines: headLines as number, tailLines: tailLines as number, sampleLines: sampleLines as number }
+  return readConfig<Config>('output-cap', config, {
+    statsFile: absolutePath(),
+    maxChars: positiveInt(8000),
+    headLines: positiveInt(40),
+    tailLines: positiveInt(20),
+    sampleLines: positiveInt(20),
+  })
 }
 
 /** The line bash appends when the full output went to a spill file: `[output truncated; full output: <path>]`. */
@@ -77,9 +74,4 @@ export function capOutput(text: string, config: Config): CapResult | undefined {
   }
   const hasFullOutput = notes.some(index => (SPILL_NOTE.exec(lines[index] as string) as RegExpExecArray)[1] !== '(unavailable)')
   return { text: out.join('\n'), lines: lines.length, keptLines: kept.length, hasFullOutput }
-}
-
-/** One JSON line of the stats file. */
-export function statsLine(fields: Record<string, unknown>): string {
-  return `${JSON.stringify({ plugin: 'output-cap', ...fields })}\n`
 }

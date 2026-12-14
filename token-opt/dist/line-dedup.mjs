@@ -3244,8 +3244,8 @@ var require_exportable = __commonJS({
       }
       return function(obj) {
         var json = { type };
-        fields.forEach(function(field) {
-          json[field] = cloneField(obj[field]);
+        fields.forEach(function(field2) {
+          json[field2] = cloneField(obj[field2]);
         });
         return json;
       };
@@ -3319,11 +3319,11 @@ var require_exportable = __commonJS({
             type: Reflect.getMetadata(METADATA_CLASSNAME, target.prototype)
           };
           var fields = Reflect.getMetadata(METADATA_FIELDS, target.prototype);
-          fields.forEach(function(field) {
-            json[field.name] = field.exporter(_this[field.name]);
+          fields.forEach(function(field2) {
+            json[field2.name] = field2.exporter(_this[field2.name]);
           });
-          otherFields.forEach(function(field) {
-            json[field] = cloneField(_this[field]);
+          otherFields.forEach(function(field2) {
+            json[field2] = cloneField(_this[field2]);
           });
           return json;
         };
@@ -3343,19 +3343,19 @@ var require_exportable = __commonJS({
             return { name: name2, importer: function(v) {
               return v;
             } };
-          }).concat(fields).forEach(function(field) {
-            if (!(field.name in json)) {
+          }).concat(fields).forEach(function(field2) {
+            if (!(field2.name in json)) {
               throw new Error(
-                'Invalid import: required field "'.concat(field, '" not found in JSON export "').concat(json, '"')
+                'Invalid import: required field "'.concat(field2, '" not found in JSON export "').concat(json, '"')
                 // eslint-disable-line @typescript-eslint/restrict-template-expressions
               );
             }
-            if (parameters.has(field.name)) {
-              constructorArgs[parameters.get(field.name)] = field.importer(json[field.name]);
+            if (parameters.has(field2.name)) {
+              constructorArgs[parameters.get(field2.name)] = field2.importer(json[field2.name]);
             } else {
               copyFields.push({
-                name: field.name,
-                value: field.importer(json[field.name])
+                name: field2.name,
+                value: field2.importer(json[field2.name])
               });
             }
           });
@@ -9732,57 +9732,127 @@ var require_api = __commonJS({
   }
 });
 
-// plugins/line-dedup/index.ts
+// shared/result.ts
+function isModelFacing(exec, result, decision) {
+  return decision.kind === "accept" && !Object.hasOwn(decision, "value") && exec.parent === void 0 && !result.isError;
+}
+function resultText(result, decision) {
+  const content = decision.content ?? result.content;
+  if (content.length === 0 || !content.every((block) => block.type === "text")) return void 0;
+  return content.map((block) => block.type === "text" ? block.text : "").join("");
+}
+function withText(decision, text) {
+  return { kind: "accept", content: [{ type: "text", text }], ...decision.additionalContexts === void 0 ? {} : { additionalContexts: decision.additionalContexts } };
+}
+function perSession(plugin, make) {
+  const states = /* @__PURE__ */ new WeakMap();
+  return (exec) => {
+    const session = exec.agent?.session;
+    if (session === void 0) throw new Error(`${plugin}: no session for ${exec.name} ${exec.callId}`);
+    let state = states.get(session);
+    if (state === void 0) {
+      state = make(session);
+      states.set(session, state);
+    }
+    return state;
+  };
+}
+
+// shared/stats.ts
 import { appendFileSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
+function statsWriter(plugin, statsFile) {
+  mkdirSync(dirname(statsFile), { recursive: true });
+  return (fields) => appendFileSync(statsFile, `${JSON.stringify({ plugin, ...fields })}
+`);
+}
 
 // plugins/line-dedup/core.ts
 var import_bloom_filters = __toESM(require_api(), 1);
-var KEYS = ["statsFile", "bloomBits", "hashes", "minLineChars", "minRunChars"];
-function parseConfig(config) {
-  const record = config ?? {};
-  const unknown = Object.keys(record).filter((key) => !KEYS.includes(key));
-  if (unknown.length > 0) throw new Error(`line-dedup: unknown config keys ${JSON.stringify(unknown)}`);
-  const { statsFile, bloomBits = 65536, hashes = 7, minLineChars = 16, minRunChars = 32 } = record;
-  if (typeof statsFile !== "string" || !statsFile.startsWith("/")) throw new Error(`line-dedup: statsFile must be an absolute path (got ${JSON.stringify(statsFile)})`);
-  for (const [key, value] of Object.entries({ bloomBits, hashes, minLineChars, minRunChars })) {
-    if (!Number.isInteger(value) || value < 1) throw new Error(`line-dedup: ${key} must be a positive integer (got ${JSON.stringify(value)})`);
-  }
-  return { statsFile, bloomBits, hashes, minLineChars, minRunChars };
+
+// shared/config.ts
+function field(check, def) {
+  return def.length === 0 ? { check } : { check, default: def[0] };
 }
+function reject(plugin, key, expected, value) {
+  throw new Error(`${plugin}: ${key} must be ${expected}, got ${JSON.stringify(value)}`);
+}
+var absolutePath = () => field((plugin, key, value) => typeof value === "string" && value.startsWith("/") ? value : reject(plugin, key, "an absolute path", value), []);
+var positiveInt = (...def) => field((plugin, key, value) => Number.isInteger(value) && value >= 1 ? value : reject(plugin, key, "a positive integer", value), def);
+var bool = (...def) => field((plugin, key, value) => typeof value === "boolean" ? value : reject(plugin, key, "a boolean", value), def);
+var fraction = (options, ...def) => field((plugin, key, value) => typeof value === "number" && value > 0 && (options.closed === true ? value <= 1 : value < 1) ? value : reject(plugin, key, options.closed === true ? "in (0, 1]" : "in (0, 1)", value), def);
+function readConfig(plugin, raw, spec) {
+  if (raw !== void 0 && (typeof raw !== "object" || raw === null || Array.isArray(raw))) throw new Error(`${plugin}: config must be an object, got ${JSON.stringify(raw)}`);
+  const record = raw ?? {};
+  const unknown = Object.keys(record).filter((key) => !Object.hasOwn(spec, key));
+  if (unknown.length > 0) throw new Error(`${plugin}: unknown config keys ${JSON.stringify(unknown)}`);
+  const config = {};
+  for (const [key, entry] of Object.entries(spec)) {
+    const value = record[key];
+    config[key] = value === void 0 && "default" in entry ? entry.default : entry.check(plugin, key, value);
+  }
+  return config;
+}
+
+// shared/read-format.ts
 var LINE_NUMBER_PREFIX = /^\d+: /;
+var READ_ENVELOPE = /^(<path>[^\n]*<\/path>\n<type>file<\/type>\n<content>\n)([\s\S]*?)(\n<\/content>)$/;
+function splitRead(text) {
+  const envelope = READ_ENVELOPE.exec(text);
+  if (envelope === null) return { head: "", lines: text.split("\n"), rest: [], tail: "", isRead: false };
+  const [, head, body, tail] = envelope;
+  const bodyLines = body.split("\n");
+  let count = 0;
+  while (count < bodyLines.length && LINE_NUMBER_PREFIX.test(bodyLines[count])) count++;
+  return { head, lines: bodyLines.slice(0, count), rest: bodyLines.slice(count), tail, isRead: true };
+}
+
+// plugins/line-dedup/core.ts
+function parseConfig(config) {
+  return readConfig("line-dedup", config, {
+    statsFile: absolutePath(),
+    capacity: positiveInt(2e4),
+    errorRate: fraction({}, 1e-6),
+    countFalsePositives: bool(true),
+    minLineChars: positiveInt(16),
+    minRunChars: positiveInt(32)
+  });
+}
 function normalizeLine(line) {
   return line.replace(LINE_NUMBER_PREFIX, "").trim();
 }
-var READ_ENVELOPE = /^(<path>[^\n]*<\/path>\n<type>file<\/type>\n<content>\n)([\s\S]*?)(\n<\/content>)$/;
 var LineDedup = class {
-  constructor(config) {
-    this.config = config;
-    this.bloom = new import_bloom_filters.BloomFilter(config.bloomBits, config.hashes);
-  }
   config;
   bloom;
   // Shadow of the Bloom filter, used only to tell its false positives from real repeats.
-  exact = /* @__PURE__ */ new Set();
+  exact;
+  remembered = 0;
+  constructor(config) {
+    this.config = config;
+    this.bloom = import_bloom_filters.BloomFilter.create(config.capacity, config.errorRate);
+    this.exact = config.countFalsePositives ? /* @__PURE__ */ new Set() : void 0;
+  }
   /** Remember the lines of text the model has been sent. Idempotent. */
   seed(text) {
     for (const line of text.split("\n")) {
       const normalized = normalizeLine(line);
-      if (normalized.length < this.config.minLineChars) continue;
-      this.bloom.add(normalized);
-      this.exact.add(normalized);
+      if (normalized.length >= this.config.minLineChars) this.remember(normalized);
     }
+  }
+  /** Add a line to the filter; throws when that would be more distinct lines than the filter is sized for. */
+  remember(normalized) {
+    if (!this.bloom.has(normalized)) {
+      if (++this.remembered > this.config.capacity) {
+        throw new Error(`line-dedup: more than ${this.config.capacity} distinct lines to remember; raise capacity (the filter holds that many at error rate ${this.config.errorRate})`);
+      }
+      this.bloom.add(normalized);
+    }
+    this.exact?.add(normalized);
   }
   /** Collapse the runs of already-sent lines in a new tool result, remembering its lines. */
   collapse(text) {
-    const envelope = READ_ENVELOPE.exec(text);
-    const [head, body, tail] = envelope === null ? ["", text, ""] : envelope.slice(1);
-    const bodyLines = body.split("\n");
-    let count = 0;
-    if (envelope !== null) while (count < bodyLines.length && LINE_NUMBER_PREFIX.test(bodyLines[count])) count++;
-    const region = envelope === null ? bodyLines : bodyLines.slice(0, count);
-    const rest = envelope === null ? [] : bodyLines.slice(count);
-    const numbers = envelope === null ? void 0 : region.map((line) => Number.parseInt(line, 10));
+    const { head, lines: region, rest, tail, isRead } = splitRead(text);
+    const numbers = isRead ? region.map((line) => Number.parseInt(line, 10)) : void 0;
     let bloomPositives = 0;
     let falsePositives = 0;
     const short = region.map((line) => normalizeLine(line).length < this.config.minLineChars);
@@ -9792,10 +9862,9 @@ var LineDedup = class {
       const present = this.bloom.has(normalized);
       if (present) {
         bloomPositives++;
-        if (!this.exact.has(normalized)) falsePositives++;
+        if (this.exact !== void 0 && !this.exact.has(normalized)) falsePositives++;
       }
-      this.bloom.add(normalized);
-      this.exact.add(normalized);
+      this.remember(normalized);
       return present;
     });
     const out = [];
@@ -9825,7 +9894,7 @@ var LineDedup = class {
       i = end;
     }
     const result = collapsedLines === 0 ? text : head + [...out, ...rest].join("\n") + tail;
-    return { text: result, newChars: result.length, collapsedLines, bloomPositives, falsePositives };
+    return { text: result, newChars: result.length, collapsedLines, bloomPositives, falsePositives: this.exact === void 0 ? void 0 : falsePositives };
   }
 };
 function blockTexts(block) {
@@ -9843,40 +9912,30 @@ function stringLeaves(value) {
   if (typeof value === "object" && value !== null) return Object.values(value).flatMap(stringLeaves);
   return [];
 }
-function statsLine(fields) {
-  return `${JSON.stringify({ plugin: "line-dedup", ...fields })}
-`;
-}
 
 // plugins/line-dedup/index.ts
 var name = "token-opt-line-dedup";
 var inject = ["tools", "agents"];
 function apply(ctx, rawConfig) {
   const config = parseConfig(rawConfig);
-  mkdirSync(dirname(config.statsFile), { recursive: true });
-  const sessions = /* @__PURE__ */ new Map();
+  const stat = statsWriter("line-dedup", config.statsFile);
+  const stateOf = perSession("line-dedup", (session) => ({ session, dedup: new LineDedup(config), seeded: /* @__PURE__ */ new Set() }));
   const postExecute = async (exec, result, next) => {
     const decision = await next();
-    if (decision.kind !== "accept" || Object.hasOwn(decision, "value") || exec.parent !== void 0 || result.isError) return decision;
-    const content = decision.content ?? result.content;
-    if (content.length === 0 || !content.every((block) => block.type === "text")) return decision;
-    const text = content.map((block) => block.type === "text" ? block.text : "").join("");
-    const session = exec.agent?.session;
-    if (session === void 0) throw new Error(`line-dedup: no session for ${exec.name} ${exec.callId}`);
-    let state = sessions.get(session.header.id);
-    if (state === void 0) {
-      state = { dedup: new LineDedup(config), seeded: /* @__PURE__ */ new Set() };
-      sessions.set(session.header.id, state);
-    }
+    if (!isModelFacing(exec, result, decision)) return decision;
+    const text = resultText(result, decision);
+    if (text === void 0) return decision;
+    const state = stateOf(exec);
     const start = performance.now();
-    for (const message of session.deriveMessages()) {
+    for (const message of state.session.deriveMessages()) {
       if (state.seeded.has(message.id)) continue;
       state.seeded.add(message.id);
       for (const block of message.content) for (const blockText of blockTexts(block)) state.dedup.seed(blockText);
     }
     const collapsed = state.dedup.collapse(text);
     const micros = Math.round((performance.now() - start) * 1e3);
-    appendFileSync(config.statsFile, statsLine({
+    stat({
+      event: collapsed.collapsedLines === 0 ? "kept" : "collapsed",
       callId: exec.callId,
       tool: exec.name,
       chars: text.length,
@@ -9885,14 +9944,10 @@ function apply(ctx, rawConfig) {
       bloomPositives: collapsed.bloomPositives,
       falsePositives: collapsed.falsePositives,
       micros
-    }));
-    if (collapsed.collapsedLines === 0) return decision;
-    return { kind: "accept", content: [{ type: "text", text: collapsed.text }], ...decision.additionalContexts === void 0 ? {} : { additionalContexts: decision.additionalContexts } };
+    });
+    return collapsed.collapsedLines === 0 ? decision : withText(decision, collapsed.text);
   };
-  let registered = false;
-  ctx.on("agent/inbox/inserted", () => {
-    if (registered) return;
-    registered = true;
+  ctx.once("agent/inbox/inserted", () => {
     ctx.on("tools/post-execute", postExecute, { prepend: true });
   });
 }

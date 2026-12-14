@@ -1,21 +1,25 @@
 import { describe, expect, it } from 'vitest'
-import { MinHashCollapse, parseConfig, statsLine } from './core.ts'
+import { MinHashCollapse, parseConfig } from './core.ts'
 import type { Config } from './core.ts'
 
-const config: Config = { statsFile: '/tmp/x.jsonl', chunkLines: 4, threshold: 0.9, numHashes: 64, rows: 4 }
+const config: Config = { statsFile: '/tmp/x.jsonl', chunkLines: 4, threshold: 0.9, numHashes: 64, rows: 4, seed: 1 }
 const make = (overrides: Partial<Config> = {}) => new MinHashCollapse({ ...config, ...overrides })
 const MARKER = (n: number) => `[${n} lines nearly identical to earlier output; differences omitted]`
-// A chunk of four lines with 60 distinct words each, which differs between `id`s in one word. About 240 shingles, 3 of
-// them differing, so its true similarity to another id is about 0.98; MinHashFactory draws its hash functions from
-// Math.random, so tests keep well clear of the 0.9 threshold.
+// A chunk of four lines with 60 distinct words each, which differs between `id`s in one word. 238 shingles, 3 of them
+// differing on each side, so its exact Jaccard similarity to another id is 235/241, about 0.975.
 const chunk = (topic: string, id: number): string[] => Array.from({ length: 4 }, (_, i) =>
   Array.from({ length: 60 }, (_, j) => i === 0 && j === 30 ? `id${id}` : `${topic}${i}x${j}`).join(' '))
+// The topic's chunk with `changed` words of its first line replaced, five words apart: each replaced word changes 3
+// shingles on each side, so the exact Jaccard similarity to the unchanged chunk is (238 - 3 * changed) / (238 + 3 * changed);
+// 8 words give 214/262, about 0.82. Against chunk(topic, id) there is one more differing word.
+const variant = (topic: string, changed: number): string[] => Array.from({ length: 4 }, (_, i) =>
+  Array.from({ length: 60 }, (_, j) => i === 0 && j % 5 === 2 && j < changed * 5 ? `v${changed}x${j}` : `${topic}${i}x${j}`).join(' '))
 const read = (lines: string[], footer = '(End of file - total 99 lines)') =>
   `<path>/w/a.txt</path>\n<type>file</type>\n<content>\n${lines.map((line, i) => `${i + 1}: ${line}`).join('\n')}\n\n${footer}\n</content>`
 
 describe('parseConfig', () => {
   it('applies the defaults', () => {
-    expect(parseConfig({ statsFile: '/s.jsonl' })).toEqual({ statsFile: '/s.jsonl', chunkLines: 4, threshold: 0.9, numHashes: 64, rows: 4 })
+    expect(parseConfig({ statsFile: '/s.jsonl' })).toEqual({ statsFile: '/s.jsonl', chunkLines: 4, threshold: 0.9, numHashes: 64, rows: 4, seed: 1 })
   })
   it('rejects a relative statsFile, an unknown key, a non-positive integer, a threshold outside (0, 1] and a bad band shape', () => {
     expect(() => parseConfig({ statsFile: 's.jsonl' })).toThrow('statsFile must be an absolute path')
@@ -24,6 +28,7 @@ describe('parseConfig', () => {
     expect(() => parseConfig({ statsFile: '/s', threshold: 0 })).toThrow('threshold must be in (0, 1]')
     expect(() => parseConfig({ statsFile: '/s', threshold: 1.5 })).toThrow('threshold must be in (0, 1]')
     expect(() => parseConfig({ statsFile: '/s', rows: 5 })).toThrow('numHashes 64 must be a multiple of rows 5')
+    expect(() => parseConfig({ statsFile: '/s', seed: -1 })).toThrow('seed must be a non-negative integer')
   })
 })
 
@@ -96,8 +101,36 @@ describe('MinHashCollapse.collapse', () => {
   })
 })
 
-describe('statsLine', () => {
-  it('is one JSON line that names the plugin', () => {
-    expect(statsLine({ callId: 'c' })).toBe('{"plugin":"minhash-collapse","callId":"c"}\n')
+describe('determinism', () => {
+  const session = [
+    chunk('alpha', 1).join('\n'),
+    [...chunk('alpha', 2), ...variant('alpha', 8), ...chunk('beta', 1), ...chunk('beta', 2)].join('\n'),
+    [...variant('alpha', 3), ...chunk('gamma', 1)].join('\n'),
+  ]
+  const run = (overrides: Partial<Config> = {}) => {
+    const collapse = make(overrides)
+    return session.map(text => collapse.collapse(text))
+  }
+
+  it('collapses the same input the same way in two fresh instances with the same seed', () => {
+    const first = run()
+    expect(run()).toEqual(first)
+    expect(first.map(result => result.collapsedChunks)).toEqual([0, 2, 1])
+  })
+
+  it('decides on the exact Jaccard similarity, so any seed reaches the same decisions', () => {
+    const expected = run().map(result => result.text)
+    for (const seed of [0, 2, 3, 7, 12345]) expect(run({ seed }).map(result => result.text)).toEqual(expected)
+  })
+
+  it('keeps a candidate whose exact similarity is under the threshold and collapses one over it', () => {
+    for (const seed of [1, 2, 3]) {
+      const collapse = make({ seed })
+      collapse.collapse(chunk('alpha', 0).join('\n'))
+      // 0.82 < 0.9: found as an LSH candidate (or not), never collapsed.
+      expect(collapse.collapse(variant('alpha', 8).join('\n')).collapsedChunks).toBe(0)
+      // 0.975 >= 0.9
+      expect(collapse.collapse(variant('alpha', 1).join('\n')).collapsedChunks).toBe(1)
+    }
   })
 })

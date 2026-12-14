@@ -3,6 +3,8 @@
 // sketch). bloom-filters 3.0.4's HyperLogLog has no small-range correction and undercounts a column with few distinct
 // values by 2-3x, so the summary gives no distinct counts.
 import { TopK } from 'bloom-filters'
+import { absolutePath, fraction, positiveInt, readConfig } from '../../shared/config.ts'
+import { READ_ENVELOPE } from '../../shared/read-format.ts'
 
 export interface Config {
   readonly statsFile: string
@@ -18,26 +20,18 @@ export interface Config {
   readonly topAccuracy: number
 }
 
-const KEYS = ['statsFile', 'minRows', 'headRows', 'topK', 'topErrorRate', 'topAccuracy']
-
 /** Validate the plugin's config and apply defaults; throws on a bad value. */
 export function parseConfig(config: unknown): Config {
-  const record = (config ?? {}) as Record<string, unknown>
-  const unknown = Object.keys(record).filter(key => !KEYS.includes(key))
-  if (unknown.length > 0) throw new Error(`table-sketch: unknown config keys ${JSON.stringify(unknown)}`)
-  const { statsFile, minRows = 60, headRows = 10, topK = 3, topErrorRate = 0.001, topAccuracy = 0.99 } = record
-  if (typeof statsFile !== 'string' || !statsFile.startsWith('/')) throw new Error(`table-sketch: statsFile must be an absolute path (got ${JSON.stringify(statsFile)})`)
-  for (const [key, value] of Object.entries({ minRows, headRows, topK })) {
-    if (!Number.isInteger(value) || (value as number) < 1) throw new Error(`table-sketch: ${key} must be a positive integer (got ${JSON.stringify(value)})`)
-  }
-  if ((headRows as number) >= (minRows as number)) throw new Error(`table-sketch: headRows must be less than minRows (got ${String(headRows)} and ${String(minRows)})`)
-  for (const [key, value] of Object.entries({ topErrorRate, topAccuracy })) {
-    if (typeof value !== 'number' || !(value > 0 && value < 1)) throw new Error(`table-sketch: ${key} must be in (0, 1) (got ${JSON.stringify(value)})`)
-  }
-  return {
-    statsFile, minRows: minRows as number, headRows: headRows as number,
-    topK: topK as number, topErrorRate: topErrorRate as number, topAccuracy: topAccuracy as number,
-  }
+  const parsed = readConfig<Config>('table-sketch', config, {
+    statsFile: absolutePath(),
+    minRows: positiveInt(60),
+    headRows: positiveInt(10),
+    topK: positiveInt(3),
+    topErrorRate: fraction({}, 0.001),
+    topAccuracy: fraction({}, 0.99),
+  })
+  if (parsed.headRows >= parsed.minRows) throw new Error(`table-sketch: headRows must be less than minRows (got ${parsed.headRows} and ${parsed.minRows})`)
+  return parsed
 }
 
 /**
@@ -56,7 +50,6 @@ export interface SketchResult {
   columns: number
 }
 
-const READ_ENVELOPE = /^(<path>[^\n]*<\/path>\n<type>file<\/type>\n<content>\n)([\s\S]*?)(\n<\/content>)$/
 const READ_FOOTER = /(?:^|\n\n)\((?:Output capped|Showing lines|End of file)[^\n]*\)$/
 const NUMBERED_LINE = /^(\d+): ([\s\S]*)$/
 const TRUNCATED_LINE = /\.\.\. \(line truncated to \d+ chars\)$/
@@ -117,9 +110,4 @@ export function sketchTable(output: string, config: Config): SketchResult | unde
   const footerText = wholeFile ? '' : `\n\n${footer[0].replace(/^\n\n/, '')}`
   const text = `${head}${[...kept.map(line => line.line), '', ...summary, notShown].join('\n')}${footerText}${tail}`
   return { text, rows: rows.length, columns: names.length }
-}
-
-/** One JSON line of the stats file. */
-export function statsLine(fields: Record<string, unknown>): string {
-  return `${JSON.stringify({ plugin: 'table-sketch', ...fields })}\n`
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseConfig, relativePath, relativizeText, statsLine } from './core.ts'
+import { parseConfig, relativePath, relativizeText } from './core.ts'
 
 const root = '/Users/u/run/workspace'
 
@@ -54,11 +54,5 @@ describe('relativizeText', () => {
   it('shrinks the text by the root and the slash', () => {
     const text = `<path>${root}/a.csv</path>${body}`
     expect(text.length - relativizeText('read', text, root).length).toBe(root.length + 1)
-  })
-})
-
-describe('statsLine', () => {
-  it('is one JSON line tagged with the plugin', () => {
-    expect(statsLine({ tool: 'read' })).toBe('{"plugin":"path-relativize","tool":"read"}\n')
   })
 })

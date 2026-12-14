@@ -1,5 +1,5 @@
 // tool-allowlist's logic as pure functions, free of dsh's context.
-import { sectionsToDrop } from '../tool-select/core.ts'
+import { absolutePath, readConfig, stringList } from '../../shared/config.ts'
 
 export interface Config {
   readonly allow: readonly string[]
@@ -14,18 +14,9 @@ export interface Plan {
 
 /** Validate the plugin's config; throws on a bad value. */
 export function parseConfig(config: unknown): Config {
-  const record = (config ?? {}) as Record<string, unknown>
-  const unknown = Object.keys(record).filter(key => key !== 'allow' && key !== 'statsFile')
-  if (unknown.length > 0) throw new Error(`tool-allowlist: unknown config keys ${JSON.stringify(unknown)}`)
-  const { allow, statsFile } = record
-  if (!Array.isArray(allow) || allow.length === 0 || allow.some(name => typeof name !== 'string' || name === '')) {
-    throw new Error(`tool-allowlist: allow must be a non-empty array of tool names, got ${JSON.stringify(allow)}`)
-  }
-  if (new Set(allow).size !== allow.length) throw new Error(`tool-allowlist: allow has duplicate names: ${JSON.stringify(allow)}`)
-  if (typeof statsFile !== 'string' || !statsFile.startsWith('/')) {
-    throw new Error(`tool-allowlist: statsFile must be an absolute path, got ${JSON.stringify(statsFile)}`)
-  }
-  return { allow: allow as string[], statsFile }
+  const parsed = readConfig<Config>('tool-allowlist', config, { allow: stringList('tool names'), statsFile: absolutePath() })
+  if (new Set(parsed.allow).size !== parsed.allow.length) throw new Error(`tool-allowlist: allow has duplicate names: ${JSON.stringify(parsed.allow)}`)
+  return parsed
 }
 
 /** What to allow, deny and drop given the registered tools; throws when an allowed name is not registered. */
@@ -39,4 +30,25 @@ export function plan(registered: readonly string[], allow: readonly string[]): P
     denied: registered.filter(name => !allowed.has(name)),
     droppedSections: sectionsToDrop(known, allowed),
   }
+}
+
+/** Guidance sections that belong to a group of tools, keyed by the section name the tool plugin registers. */
+export const SECTION_TOOLS: Readonly<Record<string, readonly string[]>> = {
+  'tool:jobs': ['job_list', 'job_output', 'job_kill'],
+  'tool:goal': ['create_goal', 'update_goal', 'get_goal'],
+  'tool:web_fetch': ['web_fetch'],
+  'tool:web_search': ['web_search'],
+  'tool:grep': ['grep'],
+  'tool:glob': ['glob'],
+  'tool:read': ['read'],
+  'tool:write': ['write'],
+  'tool:edit': ['edit'],
+  'tool:bash': ['bash'],
+}
+
+/** Sections to drop: those with registered tools of which none is offered. */
+export function sectionsToDrop(registered: ReadonlySet<string>, offered: ReadonlySet<string>): string[] {
+  return Object.entries(SECTION_TOOLS)
+    .filter(([, tools]) => tools.some(tool => registered.has(tool)) && !tools.some(tool => offered.has(tool)))
+    .map(([section]) => section)
 }

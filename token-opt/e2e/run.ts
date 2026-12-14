@@ -32,6 +32,9 @@ export interface RunSummary {
   events: MockEvent[]
   out: string
   stderr: string
+  /** The run's temporary root (with `workspace`, `home` and `dsh-home` inside); kept only with `keepTemp`, which makes the caller delete it. */
+  root: string
+  workspace: string
 }
 
 function basePatch(baseURL: string): string {
@@ -154,6 +157,8 @@ export async function runScenario(opts: { scenario: string; patch?: string; out?
     events: mock.events,
     out,
     stderr: stderr.slice(-2000),
+    root,
+    workspace,
   }
   writeFileSync(join(out, 'summary.json'), JSON.stringify(summary, null, 2))
   if (!opts.keepTemp) rmSync(root, { recursive: true, force: true })

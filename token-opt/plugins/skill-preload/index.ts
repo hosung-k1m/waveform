@@ -7,20 +7,18 @@ import type {} from '@deepseek-ai/dsh-skill'
 import type {} from '@deepseek-ai/dsh-tools'
 import type {} from '@deepseek-ai/dsh-working-directory'
 import { randomUUID } from 'node:crypto'
-import { appendFileSync, mkdirSync } from 'node:fs'
-import { dirname } from 'node:path'
-import { injectionFor, parseConfig, repeatedSkillCall, selectPreload, statsLine, withInjections, withoutCatalog } from './core.ts'
+import { statsWriter } from '../../shared/stats.ts'
+import { injectionFor, parseConfig, repeatedSkillCall, selectPreload, withInjections, withoutCatalog } from './core.ts'
 
 export const name = 'token-opt-skill-preload'
 export const inject = ['agents', 'tools', 'skills', 'workingDirectory']
 
 export function apply(ctx: Context, rawConfig: unknown): void {
   const config = parseConfig(rawConfig)
-  mkdirSync(dirname(config.statsFile), { recursive: true })
-  const record = (fields: Record<string, unknown>): void => appendFileSync(config.statsFile, statsLine(fields))
+  const stat = statsWriter('skill-preload', config.statsFile)
   const decided = new WeakSet<Agent>()
   const catalogDropped = new WeakSet<Agent>()
-  const preloaded = new Set<string>()
+  const preloaded = new WeakMap<Agent['session'], Set<string>>()
 
   // Prepended, so this runs outside tool-skill's catalog listener and appends after the catalog message. dsh persists
   // what a pre-step returns, so every later request repeats this prefix byte for byte; we decide once per agent.
@@ -38,10 +36,11 @@ export function apply(ctx: Context, rawConfig: unknown): void {
     const catalog = (await ctx.skills.list(lookup)).map(skill => ({ name: skill.name, modelInvocable: skill.invocation.modelInvocable }))
     const names = selectPreload(catalog, config.maxSkills)
     if (names === undefined) {
-      record({ event: 'skipped', catalog: catalog.length, preloaded: 0, chars: 0, maxSkills: config.maxSkills })
+      stat({ event: 'skipped', catalog: catalog.length, preloaded: 0, chars: 0, maxSkills: config.maxSkills })
       return decision
     }
     const injections: UserMessage[] = []
+    const preloadedNames = new Set<string>()
     let chars = 0
     for (const skillName of names) {
       const skill = await ctx.skills.get(skillName, lookup)
@@ -55,18 +54,19 @@ export function apply(ctx: Context, rawConfig: unknown): void {
       })
       if (block?.type !== 'text' || rest.length > 0) throw new Error('skill-preload: the skill tool rendered something other than one text block')
       chars += block.text.length
-      preloaded.add(skillName)
+      preloadedNames.add(skillName)
       injections.push({ id: randomUUID(), ...injectionFor(skillName, block.text) } as unknown as UserMessage)
     }
-    record({ event: 'preloaded', catalog: catalog.length, preloaded: names.length, chars, dropCatalog: config.dropCatalog })
+    preloaded.set(agent.session, preloadedNames)
+    stat({ event: 'preloaded', catalog: catalog.length, preloaded: names.length, chars, dropCatalog: config.dropCatalog })
     if (config.dropCatalog) catalogDropped.add(agent)
     const messages = config.dropCatalog ? withoutCatalog(decision.messages) : decision.messages
     return { ...decision, messages: withInjections(messages, injections) }
   }, { prepend: true })
 
-  ctx.on('session/event', (_session, event) => {
+  ctx.on('session/event', (session, event) => {
     if (event.type !== 'tool/call') return
-    const repeated = repeatedSkillCall(event.data, preloaded)
-    if (repeated !== undefined) record({ event: 'repeat-skill-call', skill: repeated })
+    const repeated = repeatedSkillCall(event.data, preloaded.get(session) ?? new Set())
+    if (repeated !== undefined) stat({ event: 'repeat-skill-call', skill: repeated })
   })
 }

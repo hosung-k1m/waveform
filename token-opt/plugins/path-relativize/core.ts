@@ -2,6 +2,7 @@
 // a `read`, `write`, `read_image` or `edit` touched into the result. A run's working directory is different in every
 // run, so those characters are never cache-shared; the tools resolve a relative path against the working directory,
 // so the relative path says the same.
+import { absolutePath, readConfig } from '../../shared/config.ts'
 
 export interface Config {
   readonly statsFile: string
@@ -12,14 +13,7 @@ export const TOOLS = ['read', 'write', 'read_image', 'edit'] as const
 
 /** Validate the plugin's config; throws on a bad value. */
 export function parseConfig(config: unknown): Config {
-  const record = (config ?? {}) as Record<string, unknown>
-  const unknown = Object.keys(record).filter(key => key !== 'statsFile')
-  if (unknown.length > 0) throw new Error(`path-relativize: unknown config keys ${JSON.stringify(unknown)}`)
-  const { statsFile } = record
-  if (typeof statsFile !== 'string' || !statsFile.startsWith('/')) {
-    throw new Error(`path-relativize: statsFile must be an absolute path, got ${JSON.stringify(statsFile)}`)
-  }
-  return { statsFile }
+  return readConfig<Config>('path-relativize', config, { statsFile: absolutePath() })
 }
 
 /** The path relative to `root` when it is inside it; otherwise the path itself. */
@@ -40,9 +34,4 @@ export function relativizeText(tool: string, text: string, root: string): string
     return text.replace(ENVELOPE_PATH, (_whole, path: string) => `<path>${relativePath(path, root)}</path>`)
   }
   return text
-}
-
-/** One JSON line of the stats file. */
-export function statsLine(fields: Record<string, unknown>): string {
-  return `${JSON.stringify({ plugin: 'path-relativize', ...fields })}\n`
 }

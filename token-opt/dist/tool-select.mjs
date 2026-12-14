@@ -2,11 +2,28 @@
 import { appendFileSync, mkdirSync } from "node:fs";
 import { dirname, isAbsolute } from "node:path";
 
+// plugins/tool-allowlist/core.ts
+var SECTION_TOOLS = {
+  "tool:jobs": ["job_list", "job_output", "job_kill"],
+  "tool:goal": ["create_goal", "update_goal", "get_goal"],
+  "tool:web_fetch": ["web_fetch"],
+  "tool:web_search": ["web_search"],
+  "tool:grep": ["grep"],
+  "tool:glob": ["glob"],
+  "tool:read": ["read"],
+  "tool:write": ["write"],
+  "tool:edit": ["edit"],
+  "tool:bash": ["bash"]
+};
+function sectionsToDrop(registered, offered) {
+  return Object.entries(SECTION_TOOLS).filter(([, tools]) => tools.some((tool) => registered.has(tool)) && !tools.some((tool) => offered.has(tool))).map(([section]) => section);
+}
+
 // plugins/tool-select/core.ts
 import { createHash } from "node:crypto";
 import { performance as performance2 } from "node:perf_hooks";
 
-// node_modules/.pnpm/pure-rand@8.4.2/node_modules/pure-rand/lib/esm/generator/mersenne.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/pure-rand@8.4.2/node_modules/pure-rand/lib/esm/generator/mersenne.js
 var N = 624;
 var M = 397;
 var A = 2567483615;
@@ -91,7 +108,7 @@ function mersenne(seed) {
   return new MersenneTwister(out, 0);
 }
 
-// node_modules/.pnpm/pure-rand@8.4.2/node_modules/pure-rand/lib/esm/distribution/uniformInt.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/pure-rand@8.4.2/node_modules/pure-rand/lib/esm/distribution/uniformInt.js
 function uniformIntInternal(rng, rangeSize) {
   const MaxAllowed = rangeSize > 2 ? ~~(4294967296 / rangeSize) * rangeSize : 4294967296;
   let deltaV = rng.next() + 2147483648;
@@ -330,21 +347,6 @@ var ToolSelection = class {
 function findToolsDescription(omitted) {
   return omitted.length === 0 ? "Enable omitted tools. None are omitted now." : `Some tools are not offered. Omitted: ${omitted.join(", ")}. Call find_tools with names and/or a query to enable them from your next step.`;
 }
-var SECTION_TOOLS = {
-  "tool:jobs": ["job_list", "job_output", "job_kill"],
-  "tool:goal": ["create_goal", "update_goal", "get_goal"],
-  "tool:web_fetch": ["web_fetch"],
-  "tool:web_search": ["web_search"],
-  "tool:grep": ["grep"],
-  "tool:glob": ["glob"],
-  "tool:read": ["read"],
-  "tool:write": ["write"],
-  "tool:edit": ["edit"],
-  "tool:bash": ["bash"]
-};
-function sectionsToDrop(registered, offered) {
-  return Object.entries(SECTION_TOOLS).filter(([, tools]) => tools.some((tool) => registered.has(tool)) && !tools.some((tool) => offered.has(tool))).map(([section]) => section);
-}
 
 // plugins/tool-select/index.ts
 var name = "token-opt-tool-select";
@@ -359,7 +361,7 @@ function apply(ctx, config) {
   mkdirSync(dirname(statsFile), { recursive: true });
   const stat = (record) => appendFileSync(statsFile, `${JSON.stringify({ plugin: "tool-select", ...record })}
 `);
-  const states = /* @__PURE__ */ new Map();
+  const states = /* @__PURE__ */ new WeakMap();
   let findToolsRegistered = false;
   const restrictOmitted = (agent, state) => {
     state.lift();

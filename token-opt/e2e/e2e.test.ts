@@ -1,6 +1,5 @@
 // Integration tests: the release dsh against the mock model, no API credits.
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { runScenario, type RunSummary } from './run.ts'
@@ -31,13 +30,4 @@ describe('release dsh against the mock model', () => {
       c.expect(toolResults(summary))
     }, 60_000)
   }
-
-  it('loads dist/probe.mjs through an extra patch', async () => {
-    const marker = join(mkdtempSync(join(tmpdir(), 'dsh-e2e-probe-')), 'marker')
-    const patch = join(mkdtempSync(join(tmpdir(), 'dsh-e2e-patch-')), 'probe.yml')
-    writeFileSync(patch, `- insert:\n    - id: token-opt-probe\n      name: '$DSH_FORK/token-opt/dist/probe.mjs'\n      config: { marker: ${JSON.stringify(marker)} }\n`)
-    const summary = await runScenario({ scenario: scenario('skill-bash-answer'), patch })
-    expect(summary.completed, summary.stderr).toBe(true)
-    expect(readFileSync(marker, 'utf8')).toBe('tools service: object')
-  }, 60_000)
 })

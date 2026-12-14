@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { classify, orderMessages, parseConfig, stabilizeBaseDirectory, stabilizeMessage, statsLine } from './core.ts'
+import { classify, orderMessages, parseConfig, stabilizeBaseDirectory, stabilizeMessage } from './core.ts'
 import type { Message } from './core.ts'
 
 const msg = (kind: string, text: string, name?: string): Message => ({ source: name === undefined ? { kind } : { kind, name }, content: [{ type: 'text', text }] })
@@ -7,7 +7,7 @@ const task = msg('user-input', 'task')
 const context = msg('runtime-context', 'cwd')
 const hints = msg('run-hints', 'hints')
 const skill = msg('skill-invocation', 'skill', 'evaluate-access')
-const preview = msg('skill-invocation', 'preview', 'workspace-preview')
+const preview = msg('workspace-preview', 'preview')
 
 describe('parseConfig', () => {
   it('accepts an absolute statsFile', () => {
@@ -86,11 +86,5 @@ describe('stabilizeMessage', () => {
   })
   it('returns the same object when nothing changes', () => {
     expect(stabilizeMessage(skill, '/h').message).toBe(skill)
-  })
-})
-
-describe('statsLine', () => {
-  it('is one JSON line tagged with the plugin', () => {
-    expect(statsLine({ step: 1 })).toBe('{"plugin":"prefix-order","step":1}\n')
   })
 })

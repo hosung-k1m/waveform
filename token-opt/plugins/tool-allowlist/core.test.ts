@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseConfig, plan } from './core.ts'
+import { parseConfig, plan, sectionsToDrop } from './core.ts'
 
 const ok = { allow: ['bash', 'read'], statsFile: '/x/stats.jsonl' }
 
@@ -32,5 +32,13 @@ describe('plan', () => {
   })
   it('throws on an allowed name that is not registered', () => {
     expect(() => plan(registered, ['bash', 'nope'])).toThrow(/not registered.*nope/)
+  })
+})
+
+describe('sectionsToDrop', () => {
+  const registered = new Set(['bash', 'read', 'job_list', 'job_output', 'job_kill', 'get_goal', 'web_fetch'])
+  it('drops a section only when none of its registered tools is offered', () => {
+    expect(sectionsToDrop(registered, new Set(['bash', 'job_list']))).toEqual(['tool:goal', 'tool:web_fetch', 'tool:read'])
+    expect(sectionsToDrop(registered, registered)).toEqual([])
   })
 })

@@ -2,8 +2,8 @@
 // reference, keeping every other line. Hooks tools/post-execute.
 import type { Context } from '@deepseek-ai/cordis'
 import type { PostToolDecision } from '@deepseek-ai/dsh-tools'
-import { appendFileSync, mkdirSync } from 'node:fs'
-import { dirname } from 'node:path'
+import { isModelFacing, perSession, resultText, withText } from '../../shared/result.ts'
+import { statsWriter } from '../../shared/stats.ts'
 import { MinHashIndex } from './core.ts'
 
 export const name = 'token-opt-dedup-minhash'
@@ -31,35 +31,24 @@ export function apply(ctx: Context, config: Config): void {
     if (!Number.isInteger(value) || value < 1) throw new Error(`dedup-minhash: ${key} must be a positive integer (got ${value})`)
   }
   if (numHashes % rows !== 0) throw new Error(`dedup-minhash: numHashes ${numHashes} must be a multiple of rows ${rows}`)
-  mkdirSync(dirname(config.statsFile), { recursive: true })
+  const stat = statsWriter('dedup-minhash', config.statsFile)
 
-  const sessions = new Map<string, MinHashIndex>()
+  const indexOf = perSession('dedup-minhash', () => new MinHashIndex({ numHashes, rows, minRunLines, minSavedChars }))
 
   ctx.on('tools/post-execute', async (exec, result, next): Promise<PostToolDecision> => {
     const decision = await next()
-    if (decision.kind !== 'accept' || Object.hasOwn(decision, 'value') || exec.parent !== undefined || result.isError) return decision
-    const content = decision.content ?? result.content
-    if (content.length === 0 || !content.every(block => block.type === 'text')) return decision
-    const text = content.map(block => block.type === 'text' ? block.text : '').join('')
-    if (text.length < minChars) return decision
-
-    const sessionId = exec.agent?.session.header.id
-    if (sessionId === undefined) throw new Error(`dedup-minhash: no session id for ${exec.name} ${exec.callId}`)
-    let index = sessions.get(sessionId)
-    if (index === undefined) {
-      index = new MinHashIndex({ numHashes, rows, minRunLines, minSavedChars })
-      sessions.set(sessionId, index)
-    }
+    if (!isModelFacing(exec, result, decision)) return decision
+    const text = resultText(result, decision)
+    if (text === undefined || text.length < minChars) return decision
 
     const start = performance.now()
-    const check = index.check(text, { callId: exec.callId, toolName: exec.name })
+    const check = indexOf(exec).check(text, { callId: exec.callId, toolName: exec.name })
     const micros = Math.round((performance.now() - start) * 1000)
-    appendFileSync(config.statsFile, JSON.stringify({
-      plugin: 'dedup-minhash', event: check.text === undefined ? 'keep' : 'rewrite', callId: exec.callId, tool: exec.name, chars: text.length,
+    stat({
+      event: check.text === undefined ? 'keep' : 'rewrite', callId: exec.callId, tool: exec.name, chars: text.length,
       candidates: check.candidates, verified: check.verified, falseCandidates: check.falseCandidates,
       runsReplaced: check.runsReplaced, savedChars: check.savedChars, micros,
-    }) + '\n')
-    if (check.text === undefined) return decision
-    return { kind: 'accept', content: [{ type: 'text', text: check.text }], ...decision.additionalContexts === undefined ? {} : { additionalContexts: decision.additionalContexts } }
+    })
+    return check.text === undefined ? decision : withText(decision, check.text)
   })
 }

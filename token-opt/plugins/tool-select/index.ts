@@ -7,7 +7,8 @@ import type { ToolDefinition } from '@deepseek-ai/dsh-tools'
 import type {} from '@deepseek-ai/dsh-tools'
 import { appendFileSync, mkdirSync } from 'node:fs'
 import { dirname, isAbsolute } from 'node:path'
-import { buildIndex, findToolsDescription, sectionsToDrop, select, ToolSelection, validateConfig } from './core.ts'
+import { sectionsToDrop } from '../tool-allowlist/core.ts'
+import { buildIndex, findToolsDescription, select, ToolSelection, validateConfig } from './core.ts'
 import type { SelectConfig } from './core.ts'
 
 export const name = 'token-opt-tool-select'
@@ -35,7 +36,7 @@ export function apply(ctx: Context, config: PluginConfig): void {
   validateConfig(settings)
   mkdirSync(dirname(statsFile), { recursive: true })
   const stat = (record: Record<string, unknown>): void => appendFileSync(statsFile, `${JSON.stringify({ plugin: 'tool-select', ...record })}\n`)
-  const states = new Map<Agent, AgentState>()
+  const states = new WeakMap<Agent, AgentState>()
   let findToolsRegistered = false
 
   const restrictOmitted = (agent: Agent, state: AgentState): void => {

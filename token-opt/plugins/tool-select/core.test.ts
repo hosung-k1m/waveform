@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { buildIndex, findToolsDescription, search, searchLsh, sectionsToDrop, select, ToolSelection, tokenize } from './core.ts'
+import { buildIndex, findToolsDescription, search, searchLsh, select, ToolSelection, tokenize } from './core.ts'
 import type { SelectConfig, ToolInfo } from './core.ts'
 
 // The 17 tool definitions of the headless profile's first request, as the mock model server recorded them.
@@ -117,13 +117,5 @@ describe('find_tools selection', () => {
 
   it('describes the omitted tools compactly', () => {
     expect(findToolsDescription(['a', 'b'])).toContain('Omitted: a, b.')
-  })
-})
-
-describe('sectionsToDrop', () => {
-  const registered = new Set(['bash', 'read', 'job_list', 'job_output', 'job_kill', 'get_goal', 'web_fetch'])
-  it('drops a section only when none of its registered tools is offered', () => {
-    expect(sectionsToDrop(registered, new Set(['bash', 'job_list']))).toEqual(['tool:goal', 'tool:web_fetch', 'tool:read'])
-    expect(sectionsToDrop(registered, registered)).toEqual([])
   })
 })

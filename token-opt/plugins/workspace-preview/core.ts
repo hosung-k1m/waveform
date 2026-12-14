@@ -1,12 +1,14 @@
 // workspace-preview's logic as pure functions, free of dsh's context so it can be tested and replayed offline.
+import { absolutePath, bool, positiveInt, readConfig } from '../../shared/config.ts'
+import { renderFile } from '../../shared/read-format.ts'
 
 export interface Config {
   readonly maxDepth: number
   readonly maxEntries: number
   readonly maxFileBytes: number
   readonly maxTotalBytes: number
-  /** Print each inlined file's path relative to the working directory instead of absolute; absent means absolute. */
-  readonly relativePaths?: boolean
+  /** Print each inlined file's path relative to the working directory instead of absolute. */
+  readonly relativePaths: boolean
   readonly statsFile: string
 }
 
@@ -30,25 +32,52 @@ export interface Inlined {
   readonly bytes: number
 }
 
-/** dsh's `read` tool caps a line at this many characters (READ_MAX_LINE_LENGTH). */
-const MAX_LINE_LENGTH = 2000
-
 /** Validate the plugin's config; throws on a bad value. */
 export function parseConfig(config: unknown): Config {
-  const raw = (config ?? {}) as Record<string, unknown>
-  for (const key of ['maxDepth', 'maxEntries', 'maxFileBytes', 'maxTotalBytes'] as const) {
-    const value = raw[key]
-    if (typeof value !== 'number' || !Number.isInteger(value) || value < 1) {
-      throw new Error(`workspace-preview: ${key} must be a positive integer, got ${JSON.stringify(value)}`)
+  return readConfig<Config>('workspace-preview', config, {
+    maxDepth: positiveInt(),
+    maxEntries: positiveInt(),
+    maxFileBytes: positiveInt(),
+    maxTotalBytes: positiveInt(),
+    relativePaths: bool(false),
+    statsFile: absolutePath(),
+  })
+}
+
+/** One directory child as the filesystem lists it; `target` is what to list or read next. */
+export interface Listed<T> {
+  readonly name: string
+  readonly type: Entry['type']
+  readonly size?: number
+  readonly target: T
+}
+
+/**
+ * Depth-first walk in the lister's name order, stopping at maxEntries; directories below maxDepth are not opened.
+ * `targets` maps each entry's path to what `listDir` returned for it.
+ */
+export async function walk<T>(
+  root: T,
+  listDir: (dir: T) => Promise<readonly Listed<T>[]>,
+  limits: Pick<Config, 'maxDepth' | 'maxEntries'>,
+): Promise<{ entries: Entry[]; targets: Map<string, T>; truncated: boolean }> {
+  const entries: Entry[] = []
+  const targets = new Map<string, T>()
+  let truncated = false
+  async function visit(dir: T, prefix: string, depth: number): Promise<void> {
+    for (const child of await listDir(dir)) {
+      if (entries.length >= limits.maxEntries) { truncated = true; return }
+      const path = `${prefix}${child.name}`
+      entries.push({ path, type: child.type, ...child.size === undefined ? {} : { size: child.size } })
+      targets.set(path, child.target)
+      if (child.type !== 'directory') continue
+      if (depth >= limits.maxDepth) truncated = true
+      else await visit(child.target, `${path}/`, depth + 1)
+      if (truncated && entries.length >= limits.maxEntries) return
     }
   }
-  if (raw.relativePaths !== undefined && typeof raw.relativePaths !== 'boolean') {
-    throw new Error(`workspace-preview: relativePaths must be a boolean, got ${JSON.stringify(raw.relativePaths)}`)
-  }
-  if (typeof raw.statsFile !== 'string' || !raw.statsFile.startsWith('/')) {
-    throw new Error(`workspace-preview: statsFile must be an absolute path, got ${JSON.stringify(raw.statsFile)}`)
-  }
-  return raw as unknown as Config
+  await visit(root, '', 1)
+  return { entries, targets, truncated }
 }
 
 /** The bytes as text, or undefined when they hold a NUL byte or are not valid UTF-8 (a binary file). */
@@ -92,20 +121,6 @@ export async function inlineFiles(
   return { files, skipped, bytes }
 }
 
-/** The text as dsh's `read` tool shows a whole file: `<path>`/`<type>`/`<content>` envelope, `N: text` lines, footer. */
-export function renderFile(displayPath: string, text: string): string {
-  const lines = text.split('\n')
-  if (lines.at(-1) === '') lines.pop()
-  const numbered = lines.map((line, index) => {
-    const stripped = line.endsWith('\r') ? line.slice(0, -1) : line
-    const bounded = stripped.length > MAX_LINE_LENGTH ? `${stripped.slice(0, MAX_LINE_LENGTH)}... (line truncated to ${MAX_LINE_LENGTH} chars)` : stripped
-    return `${index + 1}: ${bounded}`
-  })
-  const footer = `(End of file - total ${lines.length} lines)`
-  const body = numbered.length > 0 ? `${numbered.join('\n')}\n\n${footer}` : footer
-  return `<path>${displayPath}</path>\n<type>file</type>\n<content>\n${body}\n</content>`
-}
-
 /** One listing line per entry: relative path, then the byte size for a file. */
 export function renderListing(entries: readonly Entry[], truncated: boolean): string {
   const lines = entries.map(entry => entry.type === 'directory' ? `${entry.path}/` : entry.size === undefined ? entry.path : `${entry.path} (${entry.size} bytes)`)
@@ -136,21 +151,11 @@ export function renderPreview(
   return parts.join('\n')
 }
 
-/** The injection as a user message carrying an existing dsh source kind (`skill-invocation`, as skill-preload does). */
+/** The injection as a user message, with a source kind of its own: its text holds the run's paths, so it is not a skill. */
 export function injectionFor(text: string) {
   return {
     role: 'user' as const,
     content: [{ type: 'text' as const, text }] as const,
-    source: { kind: 'skill-invocation' as const, name: 'workspace-preview', form: 'instructions' as const },
+    source: { kind: 'workspace-preview' as const, form: 'instructions' as const },
   }
-}
-
-/** The step's messages with the injections after them; the messages themselves are never altered. */
-export function withInjections<T>(messages: readonly T[], injections: readonly T[]): T[] {
-  return [...messages, ...injections]
-}
-
-/** One JSON line of the stats file. */
-export function statsLine(fields: Record<string, unknown>): string {
-  return `${JSON.stringify({ plugin: 'workspace-preview', ...fields })}\n`
 }

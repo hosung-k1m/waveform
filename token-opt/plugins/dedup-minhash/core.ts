@@ -61,11 +61,13 @@ export function runReference(start: number, length: number, sourceStart: number,
 
 /** One session's earlier results and their LSH buckets. */
 export class MinHashIndex {
+  private readonly options: MinHashOptions
   private readonly factory: MinHashFactory
   private readonly bands: number
   private readonly buckets = new Map<string, Stored[]>()
 
-  constructor(private readonly options: MinHashOptions) {
+  constructor(options: MinHashOptions) {
+    this.options = options
     if (options.numHashes % options.rows !== 0) throw new Error(`numHashes ${options.numHashes} is not a multiple of rows ${options.rows}`)
     this.bands = options.numHashes / options.rows
     this.factory = new MinHashFactory(options.numHashes, MAX_VALUE)

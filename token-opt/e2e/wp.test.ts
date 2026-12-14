@@ -4,6 +4,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { renderFile } from '../shared/read-format.ts'
 import { runScenario, type RunSummary } from './run.ts'
 
 const scenario = resolve(import.meta.dirname, 'scenarios', 'skill-bash-answer.json')
@@ -137,9 +138,8 @@ describe('prefix-order', () => {
     for (const body of bodies(run).slice(1)) expect(JSON.stringify(body.messages).startsWith(firstMessages)).toBe(true)
     const skill = text(conversation(bodies(run)[0]!)[1]!)
     expect(skill).toContain('Base directory for this skill: ~/.agents/skills/sum-data')
-    const lines = stats(orderFile)
-    expect(lines[0]).toMatchObject({ plugin: 'prefix-order', event: 'step', applied: 'ordered', moved: true, baseDirectoriesRewritten: 1 })
-    expect(lines.slice(1).every(line => line.applied === 'persisted')).toBe(true)
+    // Only its decision is logged, once.
+    expect(stats(orderFile)).toEqual([{ plugin: 'prefix-order', event: 'ordered', order: expect.any(Array), moved: true, baseDirectoriesRewritten: 1 }])
     console.log(`prefix-order: request 1 order ${first.join(' < ')}`)
   }, 120_000)
 })
@@ -161,7 +161,36 @@ describe('path-relativize and workspace-preview relativePaths', () => {
     expect(last).toContain('<path>data.txt</path>')
     expect(stats(file).filter(line => line.event === 'rewritten')).toHaveLength(2)
     const [line] = stats(file)
-    expect(line!.charsAfter as number).toBeLessThan(line!.charsBefore as number)
+    expect(line!.newChars as number).toBeLessThan(line!.chars as number)
+  }, 120_000)
+})
+
+describe('workspace-preview', () => {
+  const readScenario = resolve(import.meta.dirname, 'scenarios', 'read-twice.json')
+  it('sends a plain user message whose text is exactly the rendered preview, whatever its source kind', async () => {
+    const file = statsFile()
+    const run = await runScenario({
+      scenario: readScenario,
+      patch: patch([{ id: 'token-opt-workspace-preview', config: { maxDepth: 2, maxEntries: 20, maxFileBytes: 4096, maxTotalBytes: 8192, relativePaths: true, statsFile: file } }]),
+    })
+    expect(run.completed, run.stderr).toBe(true)
+    const data = (JSON.parse(readFileSync(readScenario, 'utf8')) as { files: Record<string, string> }).files['data.txt']!
+    const expected = [
+      '<workspace_preview>',
+      "These are the working directory's files as they were when the session started.",
+      '',
+      '<listing>',
+      `data.txt (${data.length} bytes)`,
+      '</listing>',
+      '',
+      renderFile('data.txt', data),
+      '</workspace_preview>',
+    ].join('\n')
+    // The same golden text, byte for byte, as when the injection carried the `skill-invocation` source kind.
+    const previews = conversation(bodies(run)[0]!).filter(m => text(m).includes('<workspace_preview>'))
+    expect(previews).toHaveLength(1)
+    expect(previews[0]).toEqual({ role: 'user', content: expected })
+    expect(stats(file)).toMatchObject([{ event: 'injected', files: 1, chars: expected.length }])
   }, 120_000)
 })
 

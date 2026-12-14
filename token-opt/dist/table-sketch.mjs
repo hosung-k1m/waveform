@@ -3244,8 +3244,8 @@ var require_exportable = __commonJS({
       }
       return function(obj) {
         var json = { type };
-        fields.forEach(function(field) {
-          json[field] = cloneField(obj[field]);
+        fields.forEach(function(field2) {
+          json[field2] = cloneField(obj[field2]);
         });
         return json;
       };
@@ -3319,11 +3319,11 @@ var require_exportable = __commonJS({
             type: Reflect.getMetadata(METADATA_CLASSNAME, target.prototype)
           };
           var fields = Reflect.getMetadata(METADATA_FIELDS, target.prototype);
-          fields.forEach(function(field) {
-            json[field.name] = field.exporter(_this[field.name]);
+          fields.forEach(function(field2) {
+            json[field2.name] = field2.exporter(_this[field2.name]);
           });
-          otherFields.forEach(function(field) {
-            json[field] = cloneField(_this[field]);
+          otherFields.forEach(function(field2) {
+            json[field2] = cloneField(_this[field2]);
           });
           return json;
         };
@@ -3343,19 +3343,19 @@ var require_exportable = __commonJS({
             return { name: name2, importer: function(v) {
               return v;
             } };
-          }).concat(fields).forEach(function(field) {
-            if (!(field.name in json)) {
+          }).concat(fields).forEach(function(field2) {
+            if (!(field2.name in json)) {
               throw new Error(
-                'Invalid import: required field "'.concat(field, '" not found in JSON export "').concat(json, '"')
+                'Invalid import: required field "'.concat(field2, '" not found in JSON export "').concat(json, '"')
                 // eslint-disable-line @typescript-eslint/restrict-template-expressions
               );
             }
-            if (parameters.has(field.name)) {
-              constructorArgs[parameters.get(field.name)] = field.importer(json[field.name]);
+            if (parameters.has(field2.name)) {
+              constructorArgs[parameters.get(field2.name)] = field2.importer(json[field2.name]);
             } else {
               copyFields.push({
-                name: field.name,
-                value: field.importer(json[field.name])
+                name: field2.name,
+                value: field2.importer(json[field2.name])
               });
             }
           });
@@ -9732,40 +9732,87 @@ var require_api = __commonJS({
   }
 });
 
-// plugins/table-sketch/index.ts
+// shared/result.ts
+function isModelFacing(exec, result, decision) {
+  return decision.kind === "accept" && !Object.hasOwn(decision, "value") && exec.parent === void 0 && !result.isError;
+}
+function resultText(result, decision) {
+  const content = decision.content ?? result.content;
+  if (content.length === 0 || !content.every((block) => block.type === "text")) return void 0;
+  return content.map((block) => block.type === "text" ? block.text : "").join("");
+}
+function withText(decision, text) {
+  return { kind: "accept", content: [{ type: "text", text }], ...decision.additionalContexts === void 0 ? {} : { additionalContexts: decision.additionalContexts } };
+}
+function perSession(plugin, make) {
+  const states = /* @__PURE__ */ new WeakMap();
+  return (exec) => {
+    const session = exec.agent?.session;
+    if (session === void 0) throw new Error(`${plugin}: no session for ${exec.name} ${exec.callId}`);
+    let state = states.get(session);
+    if (state === void 0) {
+      state = make(session);
+      states.set(session, state);
+    }
+    return state;
+  };
+}
+
+// shared/stats.ts
 import { appendFileSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
+function statsWriter(plugin, statsFile) {
+  mkdirSync(dirname(statsFile), { recursive: true });
+  return (fields) => appendFileSync(statsFile, `${JSON.stringify({ plugin, ...fields })}
+`);
+}
 
 // plugins/table-sketch/core.ts
 var import_bloom_filters = __toESM(require_api(), 1);
-var KEYS = ["statsFile", "minRows", "headRows", "topK", "topErrorRate", "topAccuracy"];
+
+// shared/config.ts
+function field(check, def) {
+  return def.length === 0 ? { check } : { check, default: def[0] };
+}
+function reject(plugin, key, expected, value) {
+  throw new Error(`${plugin}: ${key} must be ${expected}, got ${JSON.stringify(value)}`);
+}
+var absolutePath = () => field((plugin, key, value) => typeof value === "string" && value.startsWith("/") ? value : reject(plugin, key, "an absolute path", value), []);
+var positiveInt = (...def) => field((plugin, key, value) => Number.isInteger(value) && value >= 1 ? value : reject(plugin, key, "a positive integer", value), def);
+var fraction = (options, ...def) => field((plugin, key, value) => typeof value === "number" && value > 0 && (options.closed === true ? value <= 1 : value < 1) ? value : reject(plugin, key, options.closed === true ? "in (0, 1]" : "in (0, 1)", value), def);
+function readConfig(plugin, raw, spec) {
+  if (raw !== void 0 && (typeof raw !== "object" || raw === null || Array.isArray(raw))) throw new Error(`${plugin}: config must be an object, got ${JSON.stringify(raw)}`);
+  const record = raw ?? {};
+  const unknown = Object.keys(record).filter((key) => !Object.hasOwn(spec, key));
+  if (unknown.length > 0) throw new Error(`${plugin}: unknown config keys ${JSON.stringify(unknown)}`);
+  const config = {};
+  for (const [key, entry] of Object.entries(spec)) {
+    const value = record[key];
+    config[key] = value === void 0 && "default" in entry ? entry.default : entry.check(plugin, key, value);
+  }
+  return config;
+}
+
+// shared/read-format.ts
+var READ_ENVELOPE = /^(<path>[^\n]*<\/path>\n<type>file<\/type>\n<content>\n)([\s\S]*?)(\n<\/content>)$/;
+
+// plugins/table-sketch/core.ts
 function parseConfig(config) {
-  const record = config ?? {};
-  const unknown = Object.keys(record).filter((key) => !KEYS.includes(key));
-  if (unknown.length > 0) throw new Error(`table-sketch: unknown config keys ${JSON.stringify(unknown)}`);
-  const { statsFile, minRows = 60, headRows = 10, topK = 3, topErrorRate = 1e-3, topAccuracy = 0.99 } = record;
-  if (typeof statsFile !== "string" || !statsFile.startsWith("/")) throw new Error(`table-sketch: statsFile must be an absolute path (got ${JSON.stringify(statsFile)})`);
-  for (const [key, value] of Object.entries({ minRows, headRows, topK })) {
-    if (!Number.isInteger(value) || value < 1) throw new Error(`table-sketch: ${key} must be a positive integer (got ${JSON.stringify(value)})`);
-  }
-  if (headRows >= minRows) throw new Error(`table-sketch: headRows must be less than minRows (got ${String(headRows)} and ${String(minRows)})`);
-  for (const [key, value] of Object.entries({ topErrorRate, topAccuracy })) {
-    if (typeof value !== "number" || !(value > 0 && value < 1)) throw new Error(`table-sketch: ${key} must be in (0, 1) (got ${JSON.stringify(value)})`);
-  }
-  return {
-    statsFile,
-    minRows,
-    headRows,
-    topK,
-    topErrorRate,
-    topAccuracy
-  };
+  const parsed = readConfig("table-sketch", config, {
+    statsFile: absolutePath(),
+    minRows: positiveInt(60),
+    headRows: positiveInt(10),
+    topK: positiveInt(3),
+    topErrorRate: fraction({}, 1e-3),
+    topAccuracy: fraction({}, 0.99)
+  });
+  if (parsed.headRows >= parsed.minRows) throw new Error(`table-sketch: headRows must be less than minRows (got ${parsed.headRows} and ${parsed.minRows})`);
+  return parsed;
 }
 function isSketchableRead(args, path, written) {
   const record = args ?? {};
   return record.offset === void 0 && record.limit === void 0 && !written.has(path);
 }
-var READ_ENVELOPE = /^(<path>[^\n]*<\/path>\n<type>file<\/type>\n<content>\n)([\s\S]*?)(\n<\/content>)$/;
 var READ_FOOTER = /(?:^|\n\n)\((?:Output capped|Showing lines|End of file)[^\n]*\)$/;
 var NUMBERED_LINE = /^(\d+): ([\s\S]*)$/;
 var TRUNCATED_LINE = /\.\.\. \(line truncated to \d+ chars\)$/;
@@ -9815,21 +9862,17 @@ ${footer[0].replace(/^\n\n/, "")}`;
   const text = `${head}${[...kept.map((line) => line.line), "", ...summary, notShown].join("\n")}${footerText}${tail}`;
   return { text, rows: rows.length, columns: names.length };
 }
-function statsLine(fields) {
-  return `${JSON.stringify({ plugin: "table-sketch", ...fields })}
-`;
-}
 
 // plugins/table-sketch/index.ts
 var name = "token-opt-table-sketch";
 var inject = ["tools", "fs", "workingDirectory"];
 function apply(ctx, rawConfig) {
   const config = parseConfig(rawConfig);
-  mkdirSync(dirname(config.statsFile), { recursive: true });
-  const written = /* @__PURE__ */ new Map();
+  const stat = statsWriter("table-sketch", config.statsFile);
+  const writtenOf = perSession("table-sketch", () => /* @__PURE__ */ new Set());
   ctx.on("tools/post-execute", async (exec, result, next) => {
     const decision = await next();
-    if (decision.kind !== "accept" || Object.hasOwn(decision, "value") || exec.parent !== void 0 || result.isError) return decision;
+    if (!isModelFacing(exec, result, decision)) return decision;
     if (exec.name !== "write" && exec.name !== "read") return decision;
     const agent = exec.agent;
     if (agent === void 0) throw new Error(`table-sketch: no agent for ${exec.name} ${exec.callId}`);
@@ -9837,33 +9880,29 @@ function apply(ctx, rawConfig) {
     if (typeof filePath !== "string") throw new Error(`table-sketch: ${exec.name} ${exec.callId} has no file_path`);
     const cwd = await ctx.workingDirectory.ensure(agent, exec.signal);
     const path = ctx.fs.processPath(await ctx.fs.resolve(filePath, { cwd, signal: exec.signal }));
-    let paths = written.get(agent.session.header.id);
-    if (paths === void 0) {
-      paths = /* @__PURE__ */ new Set();
-      written.set(agent.session.header.id, paths);
-    }
+    const written = writtenOf(exec);
     if (exec.name === "write") {
-      paths.add(path);
+      written.add(path);
       return decision;
     }
-    const content = decision.content ?? result.content;
-    if (content.length === 0 || !content.every((block) => block.type === "text") || !isSketchableRead(exec.arguments, path, paths)) return decision;
-    const text = content.map((block) => block.type === "text" ? block.text : "").join("");
+    const text = resultText(result, decision);
+    if (text === void 0 || !isSketchableRead(exec.arguments, path, written)) return decision;
     const start = performance.now();
     const sketch = sketchTable(text, config);
     const micros = Math.round((performance.now() - start) * 1e3);
     const replaced = sketch !== void 0 && sketch.text.length < text.length;
-    appendFileSync(config.statsFile, statsLine({
+    stat({
+      event: replaced ? "sketched" : "kept",
       callId: exec.callId,
+      tool: exec.name,
       path,
       chars: text.length,
       newChars: replaced ? sketch.text.length : text.length,
       rows: sketch?.rows ?? 0,
       columns: sketch?.columns ?? 0,
       micros
-    }));
-    if (!replaced) return decision;
-    return { kind: "accept", content: [{ type: "text", text: sketch.text }], ...decision.additionalContexts === void 0 ? {} : { additionalContexts: decision.additionalContexts } };
+    });
+    return replaced ? withText(decision, sketch.text) : decision;
   });
 }
 export {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { capOutput, parseConfig, statsLine } from './core.ts'
+import { capOutput, parseConfig } from './core.ts'
 import type { Config } from './core.ts'
 
 const config: Config = { statsFile: '/tmp/x.jsonl', maxChars: 200, headLines: 3, tailLines: 2, sampleLines: 4 }
@@ -77,11 +77,5 @@ describe('capOutput', () => {
     const result = capOutput([...lines(30), note].join('\n'), config)!
     expect(result.text.split('\n')).toContain(note)
     expect(result.hasFullOutput).toBe(false)
-  })
-})
-
-describe('statsLine', () => {
-  it('is one JSON line that names the plugin', () => {
-    expect(statsLine({ callId: 'c' })).toBe('{"plugin":"output-cap","callId":"c"}\n')
   })
 })

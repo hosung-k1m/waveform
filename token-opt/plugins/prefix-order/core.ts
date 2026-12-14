@@ -2,6 +2,7 @@
 // byte-identical to an earlier request's, so what is the same in every run (the run hints, the skill content) goes
 // first, and what differs per run (the task, the runtime context with the working directory, the workspace preview)
 // after it.
+import { absolutePath, readConfig } from '../../shared/config.ts'
 
 export interface Config {
   readonly statsFile: string
@@ -20,24 +21,17 @@ const KINDS = ['hints', 'skill', 'rest'] as const
 
 /** Validate the plugin's config; throws on a bad value. */
 export function parseConfig(config: unknown): Config {
-  const record = (config ?? {}) as Record<string, unknown>
-  const unknown = Object.keys(record).filter(key => key !== 'statsFile')
-  if (unknown.length > 0) throw new Error(`prefix-order: unknown config keys ${JSON.stringify(unknown)}`)
-  const { statsFile } = record
-  if (typeof statsFile !== 'string' || !statsFile.startsWith('/')) {
-    throw new Error(`prefix-order: statsFile must be an absolute path, got ${JSON.stringify(statsFile)}`)
-  }
-  return { statsFile }
+  return readConfig<Config>('prefix-order', config, { statsFile: absolutePath() })
 }
 
 /**
  * The run-hints plugin's messages have source kind `run-hints`; skill-preload's have `skill-invocation` with the
- * skill's name. workspace-preview borrows `skill-invocation` too, under the name `workspace-preview`, and its text
- * holds the run's absolute paths, so it is not a skill here.
+ * skill's name. Everything else, workspace-preview's `workspace-preview` included (its text holds the run's absolute
+ * paths), goes behind them.
  */
 export function classify(message: Message): Kind {
   if (message.source.kind === 'run-hints') return 'hints'
-  if (message.source.kind === 'skill-invocation' && message.source.name !== 'workspace-preview') return 'skill'
+  if (message.source.kind === 'skill-invocation') return 'skill'
   return 'rest'
 }
 
@@ -81,9 +75,4 @@ export function stabilizeMessage<T extends Message>(message: T, home: string): {
     return { ...block, text: result.text }
   })
   return rewritten ? { message: { ...message, content }, rewritten } : { message, rewritten }
-}
-
-/** One JSON line of the stats file. */
-export function statsLine(fields: Record<string, unknown>): string {
-  return `${JSON.stringify({ plugin: 'prefix-order', ...fields })}\n`
 }

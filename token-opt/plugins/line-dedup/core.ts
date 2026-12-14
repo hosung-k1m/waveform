@@ -2,33 +2,34 @@
 // already been sent; a new tool result has each maximal run of already-sent lines replaced by one marker line. A line
 // too short to be checked (a brace, a blank line) that sits between two already-sent lines stays inside the run.
 import { BloomFilter } from 'bloom-filters'
+import { absolutePath, bool, fraction, positiveInt, readConfig } from '../../shared/config.ts'
+import { LINE_NUMBER_PREFIX, splitRead } from '../../shared/read-format.ts'
 
 export interface Config {
   readonly statsFile: string
-  readonly bloomBits: number
-  readonly hashes: number
+  /** Distinct lines the filter is sized for; remembering more throws. */
+  readonly capacity: number
+  /** The Bloom filter's false-positive rate at `capacity` lines. */
+  readonly errorRate: number
+  /** Keep an exact shadow set of the lines, solely to count the filter's false positives in the stats. */
+  readonly countFalsePositives: boolean
   /** Lines with fewer normalized characters are neither checked nor remembered. */
   readonly minLineChars: number
   /** A run of seen lines collapses only when its normalized characters total at least this many. */
   readonly minRunChars: number
 }
 
-const KEYS = ['statsFile', 'bloomBits', 'hashes', 'minLineChars', 'minRunChars']
-
 /** Validate the plugin's config and apply defaults; throws on a bad value. */
 export function parseConfig(config: unknown): Config {
-  const record = (config ?? {}) as Record<string, unknown>
-  const unknown = Object.keys(record).filter(key => !KEYS.includes(key))
-  if (unknown.length > 0) throw new Error(`line-dedup: unknown config keys ${JSON.stringify(unknown)}`)
-  const { statsFile, bloomBits = 65536, hashes = 7, minLineChars = 16, minRunChars = 32 } = record
-  if (typeof statsFile !== 'string' || !statsFile.startsWith('/')) throw new Error(`line-dedup: statsFile must be an absolute path (got ${JSON.stringify(statsFile)})`)
-  for (const [key, value] of Object.entries({ bloomBits, hashes, minLineChars, minRunChars })) {
-    if (!Number.isInteger(value) || (value as number) < 1) throw new Error(`line-dedup: ${key} must be a positive integer (got ${JSON.stringify(value)})`)
-  }
-  return { statsFile, bloomBits: bloomBits as number, hashes: hashes as number, minLineChars: minLineChars as number, minRunChars: minRunChars as number }
+  return readConfig<Config>('line-dedup', config, {
+    statsFile: absolutePath(),
+    capacity: positiveInt(20000),
+    errorRate: fraction({}, 1e-6),
+    countFalsePositives: bool(true),
+    minLineChars: positiveInt(16),
+    minRunChars: positiveInt(32),
+  })
 }
-
-const LINE_NUMBER_PREFIX = /^\d+: /
 
 /** A line as compared: without a `read` tool line-number prefix (`N: `) and without surrounding whitespace. */
 export function normalizeLine(line: string): string {
@@ -43,44 +44,48 @@ export interface CollapseResult {
   collapsedLines: number
   /** Lines the Bloom filter reported present. */
   bloomPositives: number
-  /** Bloom positives for lines the shadow exact set had not seen. */
-  falsePositives: number
+  /** Bloom positives for lines never added (collapsed all the same: the filter decides); undefined unless countFalsePositives. */
+  falsePositives: number | undefined
 }
-
-/** The `read` result envelope: head up to `<content>`, the body, and `</content>`. */
-const READ_ENVELOPE = /^(<path>[^\n]*<\/path>\n<type>file<\/type>\n<content>\n)([\s\S]*?)(\n<\/content>)$/
 
 /** One session's filter of lines already sent to the model. */
 export class LineDedup {
+  private readonly config: Config
   private readonly bloom: BloomFilter
   // Shadow of the Bloom filter, used only to tell its false positives from real repeats.
-  private readonly exact = new Set<string>()
+  private readonly exact: Set<string> | undefined
+  private remembered = 0
 
-  constructor(private readonly config: Config) {
-    this.bloom = new BloomFilter(config.bloomBits, config.hashes)
+  constructor(config: Config) {
+    this.config = config
+    this.bloom = BloomFilter.create(config.capacity, config.errorRate)
+    this.exact = config.countFalsePositives ? new Set() : undefined
   }
 
   /** Remember the lines of text the model has been sent. Idempotent. */
   seed(text: string): void {
     for (const line of text.split('\n')) {
       const normalized = normalizeLine(line)
-      if (normalized.length < this.config.minLineChars) continue
-      this.bloom.add(normalized)
-      this.exact.add(normalized)
+      if (normalized.length >= this.config.minLineChars) this.remember(normalized)
     }
+  }
+
+  /** Add a line to the filter; throws when that would be more distinct lines than the filter is sized for. */
+  private remember(normalized: string): void {
+    if (!this.bloom.has(normalized)) {
+      if (++this.remembered > this.config.capacity) {
+        throw new Error(`line-dedup: more than ${this.config.capacity} distinct lines to remember; raise capacity (the filter holds that many at error rate ${this.config.errorRate})`)
+      }
+      this.bloom.add(normalized)
+    }
+    this.exact?.add(normalized)
   }
 
   /** Collapse the runs of already-sent lines in a new tool result, remembering its lines. */
   collapse(text: string): CollapseResult {
     // A `read` result is checked on its numbered file lines only; its path header and footer stay as they are.
-    const envelope = READ_ENVELOPE.exec(text)
-    const [head, body, tail] = envelope === null ? ['', text, ''] : envelope.slice(1) as [string, string, string]
-    const bodyLines = body.split('\n')
-    let count = 0
-    if (envelope !== null) while (count < bodyLines.length && LINE_NUMBER_PREFIX.test(bodyLines[count] as string)) count++
-    const region = envelope === null ? bodyLines : bodyLines.slice(0, count)
-    const rest = envelope === null ? [] : bodyLines.slice(count)
-    const numbers = envelope === null ? undefined : region.map(line => Number.parseInt(line, 10))
+    const { head, lines: region, rest, tail, isRead } = splitRead(text)
+    const numbers = isRead ? region.map(line => Number.parseInt(line, 10)) : undefined
 
     let bloomPositives = 0
     let falsePositives = 0
@@ -91,10 +96,9 @@ export class LineDedup {
       const present = this.bloom.has(normalized)
       if (present) {
         bloomPositives++
-        if (!this.exact.has(normalized)) falsePositives++
+        if (this.exact !== undefined && !this.exact.has(normalized)) falsePositives++
       }
-      this.bloom.add(normalized)
-      this.exact.add(normalized)
+      this.remember(normalized)
       return present
     })
 
@@ -125,7 +129,7 @@ export class LineDedup {
       i = end
     }
     const result = collapsedLines === 0 ? text : head + [...out, ...rest].join('\n') + tail
-    return { text: result, newChars: result.length, collapsedLines, bloomPositives, falsePositives }
+    return { text: result, newChars: result.length, collapsedLines, bloomPositives, falsePositives: this.exact === undefined ? undefined : falsePositives }
   }
 }
 
@@ -145,9 +149,4 @@ function stringLeaves(value: unknown): string[] {
   if (Array.isArray(value)) return value.flatMap(stringLeaves)
   if (typeof value === 'object' && value !== null) return Object.values(value).flatMap(stringLeaves)
   return []
-}
-
-/** One JSON line of the stats file. */
-export function statsLine(fields: Record<string, unknown>): string {
-  return `${JSON.stringify({ plugin: 'line-dedup', ...fields })}\n`
 }

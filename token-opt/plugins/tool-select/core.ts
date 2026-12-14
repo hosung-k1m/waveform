@@ -236,24 +236,3 @@ export function findToolsDescription(omitted: readonly string[]): string {
     ? 'Enable omitted tools. None are omitted now.'
     : `Some tools are not offered. Omitted: ${omitted.join(', ')}. Call find_tools with names and/or a query to enable them from your next step.`
 }
-
-/** Guidance sections that belong to a group of tools, keyed by the section name the tool plugin registers. */
-export const SECTION_TOOLS: Readonly<Record<string, readonly string[]>> = {
-  'tool:jobs': ['job_list', 'job_output', 'job_kill'],
-  'tool:goal': ['create_goal', 'update_goal', 'get_goal'],
-  'tool:web_fetch': ['web_fetch'],
-  'tool:web_search': ['web_search'],
-  'tool:grep': ['grep'],
-  'tool:glob': ['glob'],
-  'tool:read': ['read'],
-  'tool:write': ['write'],
-  'tool:edit': ['edit'],
-  'tool:bash': ['bash'],
-}
-
-/** Sections to drop: those with registered tools of which none is offered. */
-export function sectionsToDrop(registered: ReadonlySet<string>, offered: ReadonlySet<string>): string[] {
-  return Object.entries(SECTION_TOOLS)
-    .filter(([, tools]) => tools.some(tool => registered.has(tool)) && !tools.some(tool => offered.has(tool)))
-    .map(([section]) => section)
-}

@@ -2,8 +2,8 @@
 // reference to that call. Hooks tools/post-execute.
 import type { Context } from '@deepseek-ai/cordis'
 import type { PostToolDecision } from '@deepseek-ai/dsh-tools'
-import { appendFileSync, mkdirSync } from 'node:fs'
-import { dirname } from 'node:path'
+import { isModelFacing, perSession, resultText, withText } from '../../shared/result.ts'
+import { statsWriter } from '../../shared/stats.ts'
 import { ExactIndex, referenceText } from './core.ts'
 import type { IndexKind } from './core.ts'
 
@@ -29,36 +29,23 @@ export function apply(ctx: Context, config: Config): void {
   if (!Number.isInteger(minChars) || minChars < 1) throw new Error(`dedup-exact: minChars must be a positive integer (got ${minChars})`)
   if (!Number.isInteger(bloomCapacity) || bloomCapacity < 1) throw new Error(`dedup-exact: bloomCapacity must be a positive integer (got ${bloomCapacity})`)
   if (!(bloomErrorRate > 0 && bloomErrorRate < 1)) throw new Error(`dedup-exact: bloomErrorRate must be in (0, 1) (got ${bloomErrorRate})`)
-  mkdirSync(dirname(config.statsFile), { recursive: true })
+  const stat = statsWriter('dedup-exact', config.statsFile)
 
-  const sessions = new Map<string, ExactIndex>()
+  const indexOf = perSession('dedup-exact', () => new ExactIndex({ index: config.index, bloomCapacity, bloomErrorRate }))
 
   ctx.on('tools/post-execute', async (exec, result, next): Promise<PostToolDecision> => {
     const decision = await next()
-    // Only a successful, model-facing result; nested PTC calls never reach the model directly.
-    if (decision.kind !== 'accept' || Object.hasOwn(decision, 'value') || exec.parent !== undefined || result.isError) return decision
-    const content = decision.content ?? result.content
-    if (content.length === 0 || !content.every(block => block.type === 'text')) return decision
-    const text = content.map(block => block.type === 'text' ? block.text : '').join('')
-    if (text.length < minChars) return decision
-
-    const sessionId = exec.agent?.session.header.id
-    if (sessionId === undefined) throw new Error(`dedup-exact: no session id for ${exec.name} ${exec.callId}`)
-    let index = sessions.get(sessionId)
-    if (index === undefined) {
-      index = new ExactIndex({ index: config.index, bloomCapacity, bloomErrorRate })
-      sessions.set(sessionId, index)
-    }
+    if (!isModelFacing(exec, result, decision)) return decision
+    const text = resultText(result, decision)
+    if (text === undefined || text.length < minChars) return decision
 
     const start = performance.now()
-    const check = index.check(text, { callId: exec.callId, toolName: exec.name })
+    const check = indexOf(exec).check(text, { callId: exec.callId, toolName: exec.name })
     const micros = Math.round((performance.now() - start) * 1000)
     const reference = check.ref === undefined ? undefined : referenceText(check.ref)
     const savedChars = reference === undefined ? 0 : Math.max(0, text.length - reference.length)
-    appendFileSync(config.statsFile, JSON.stringify({
-      plugin: 'dedup-exact', event: check.decision, callId: exec.callId, tool: exec.name, chars: text.length, savedChars, micros,
-    }) + '\n')
+    stat({ event: check.decision, callId: exec.callId, tool: exec.name, chars: text.length, savedChars, micros })
     if (reference === undefined || savedChars === 0) return decision
-    return { kind: 'accept', content: [{ type: 'text', text: reference }], ...decision.additionalContexts === undefined ? {} : { additionalContexts: decision.additionalContexts } }
+    return withText(decision, reference)
   })
 }

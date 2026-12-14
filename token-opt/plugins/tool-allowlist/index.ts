@@ -5,8 +5,7 @@ import type { Context } from '@deepseek-ai/cordis'
 import type { Agent, PreStepDecision } from '@deepseek-ai/dsh-agent'
 import type {} from '@deepseek-ai/dsh-system-prompt'
 import type {} from '@deepseek-ai/dsh-tools'
-import { appendFileSync, mkdirSync } from 'node:fs'
-import { dirname } from 'node:path'
+import { statsWriter } from '../../shared/stats.ts'
 import { parseConfig, plan } from './core.ts'
 import type { Plan } from './core.ts'
 
@@ -15,9 +14,9 @@ export const inject = ['tools', 'systemPrompt']
 
 export function apply(ctx: Context, rawConfig: unknown): void {
   const config = parseConfig(rawConfig)
-  mkdirSync(dirname(config.statsFile), { recursive: true })
-  const plans = new Map<Agent, Plan>()
-  const failures = new Map<Agent, Error>()
+  const stat = statsWriter('tool-allowlist', config.statsFile)
+  const plans = new WeakMap<Agent, Plan>()
+  const failures = new WeakMap<Agent, Error>()
 
   ctx.on('agent/inbox/inserted', ({ agent }) => {
     if (plans.has(agent)) return
@@ -32,7 +31,7 @@ export function apply(ctx: Context, rawConfig: unknown): void {
     }
     plans.set(agent, decided)
     if (decided.denied.length > 0) agent.ctx.tools.restrict({ deny: decided.denied })
-    appendFileSync(config.statsFile, `${JSON.stringify({ plugin: 'tool-allowlist', event: 'allowlist', allowed: decided.allowed, denied: decided.denied, droppedSections: decided.droppedSections })}\n`)
+    stat({ event: 'allowlist', allowed: decided.allowed, denied: decided.denied, droppedSections: decided.droppedSections })
   })
 
   ctx.on('agent/pre-step', ({ agent }, next): Promise<PreStepDecision> => {

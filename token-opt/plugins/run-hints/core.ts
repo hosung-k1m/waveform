@@ -1,4 +1,5 @@
 // run-hints' logic as pure functions, free of dsh's context.
+import { absolutePath, readConfig, stringList } from '../../shared/config.ts'
 
 export interface Config {
   readonly hints: readonly string[]
@@ -14,17 +15,10 @@ export interface HintsInjection {
 
 /** Validate the plugin's config; throws on a bad value. */
 export function parseConfig(config: unknown): Config {
-  const record = (config ?? {}) as Record<string, unknown>
-  const unknown = Object.keys(record).filter(key => key !== 'hints' && key !== 'statsFile')
-  if (unknown.length > 0) throw new Error(`run-hints: unknown config keys ${JSON.stringify(unknown)}`)
-  const { hints, statsFile } = record
-  if (!Array.isArray(hints) || hints.length === 0 || hints.some(hint => typeof hint !== 'string' || hint.trim() === '' || hint.includes('\n'))) {
-    throw new Error(`run-hints: hints must be a non-empty array of non-empty single-line strings, got ${JSON.stringify(hints)}`)
-  }
-  if (typeof statsFile !== 'string' || !statsFile.startsWith('/')) {
-    throw new Error(`run-hints: statsFile must be an absolute path, got ${JSON.stringify(statsFile)}`)
-  }
-  return { hints: hints as string[], statsFile }
+  return readConfig<Config>('run-hints', config, {
+    hints: stringList('non-empty single-line strings', hint => hint.trim() !== '' && !hint.includes('\n')),
+    statsFile: absolutePath(),
+  })
 }
 
 /** The hints as one user message, one hint per line. */

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { blockTexts, LineDedup, normalizeLine, parseConfig, statsLine } from './core.ts'
+import { blockTexts, LineDedup, normalizeLine, parseConfig } from './core.ts'
 import type { Config } from './core.ts'
 
-const config: Config = { statsFile: '/tmp/x.jsonl', bloomBits: 65536, hashes: 7, minLineChars: 16, minRunChars: 32 }
+const config: Config = { statsFile: '/tmp/x.jsonl', capacity: 20000, errorRate: 1e-6, countFalsePositives: true, minLineChars: 16, minRunChars: 32 }
 const make = (overrides: Partial<Config> = {}) => new LineDedup({ ...config, ...overrides })
 const sentence = (n: number) => `this is sentence number ${n} of the file`
 const read = (first: number, lines: string[], footer = '(End of file - total 99 lines)') =>
@@ -10,13 +10,15 @@ const read = (first: number, lines: string[], footer = '(End of file - total 99 
 
 describe('parseConfig', () => {
   it('applies the defaults', () => {
-    expect(parseConfig({ statsFile: '/s.jsonl' })).toEqual({ statsFile: '/s.jsonl', bloomBits: 65536, hashes: 7, minLineChars: 16, minRunChars: 32 })
+    expect(parseConfig({ statsFile: '/s.jsonl' })).toEqual({ statsFile: '/s.jsonl', capacity: 20000, errorRate: 1e-6, countFalsePositives: true, minLineChars: 16, minRunChars: 32 })
   })
-  it('rejects a relative statsFile, an unknown key and a non-positive integer', () => {
+  it('rejects a relative statsFile, an unknown key, the old bloomBits and hashes keys, and a bad value', () => {
     expect(() => parseConfig({ statsFile: 's.jsonl' })).toThrow('statsFile must be an absolute path')
     expect(() => parseConfig({ statsFile: '/s', nope: 1 })).toThrow('unknown config keys ["nope"]')
-    expect(() => parseConfig({ statsFile: '/s', hashes: 0 })).toThrow('hashes must be a positive integer')
-    expect(() => parseConfig({ statsFile: '/s', bloomBits: 1.5 })).toThrow('bloomBits must be a positive integer')
+    expect(() => parseConfig({ statsFile: '/s', bloomBits: 65536, hashes: 7 })).toThrow('unknown config keys ["bloomBits","hashes"]')
+    expect(() => parseConfig({ statsFile: '/s', capacity: 0 })).toThrow('capacity must be a positive integer')
+    expect(() => parseConfig({ statsFile: '/s', errorRate: 0 })).toThrow('errorRate must be in (0, 1)')
+    expect(() => parseConfig({ statsFile: '/s', countFalsePositives: 'no' })).toThrow('countFalsePositives must be a boolean')
   })
 })
 
@@ -123,18 +125,42 @@ describe('LineDedup.collapse', () => {
     expect(result.text.endsWith('\n\n(End of file - total 99 lines)\n</content>')).toBe(true)
   })
 
-  it('counts false positives with a deliberately tiny filter', () => {
-    const dedup = make({ bloomBits: 8, hashes: 2 })
-    const lines = Array.from({ length: 200 }, (_, i) => `distinct line number ${i} with padding`)
-    const result = dedup.collapse(lines.join('\n'))
-    expect(result.bloomPositives).toBeGreaterThan(100)
-    expect(result.falsePositives).toBe(result.bloomPositives)
+  it('counts a forced false positive and collapses it all the same', () => {
+    // capacity 4 at error rate 0.999 sizes the filter to a single bit: once one line is in, every line "is present".
+    const dedup = make({ capacity: 4, errorRate: 0.999 })
+    dedup.seed(sentence(1))
+    const result = dedup.collapse(`${sentence(2)}\n${sentence(3)}`)
+    expect(result).toMatchObject({ text: '[2 lines already shown earlier in this conversation]', collapsedLines: 2, bloomPositives: 2, falsePositives: 2 })
   })
 
-  it('has no false positives with the default filter on a modest stream', () => {
+  it('counts no false positives with the default filter on a modest stream', () => {
     const dedup = make()
     const result = dedup.collapse(Array.from({ length: 200 }, (_, i) => `distinct line number ${i} with padding`).join('\n'))
     expect(result.falsePositives).toBe(0)
+    expect(result.bloomPositives).toBe(0)
+  })
+
+  it('does not count false positives, and keeps no shadow set, when countFalsePositives is off', () => {
+    const dedup = make({ capacity: 4, errorRate: 0.999, countFalsePositives: false })
+    dedup.seed(sentence(1))
+    const result = dedup.collapse(`${sentence(2)}\n${sentence(3)}`)
+    expect(result).toMatchObject({ collapsedLines: 2, bloomPositives: 2, falsePositives: undefined })
+  })
+
+  it('is sized by capacity and error rate: a real repeat is found among thousands of lines', () => {
+    const dedup = make()
+    const lines = Array.from({ length: 5000 }, (_, i) => `distinct line number ${i} with padding`)
+    dedup.seed(lines.join('\n'))
+    const result = dedup.collapse(lines.slice(4000, 4010).join('\n'))
+    expect(result).toMatchObject({ collapsedLines: 10, bloomPositives: 10, falsePositives: 0 })
+  })
+
+  it('throws instead of silently degrading when more than capacity distinct lines are remembered', () => {
+    const dedup = make({ capacity: 3 })
+    dedup.seed([1, 2, 3].map(sentence).join('\n'))
+    dedup.seed(sentence(2))
+    expect(() => dedup.seed(sentence(4))).toThrow('line-dedup: more than 3 distinct lines to remember; raise capacity')
+    expect(() => make({ capacity: 2 }).collapse([1, 2, 3].map(sentence).join('\n'))).toThrow('more than 2 distinct lines')
   })
 })
 
@@ -144,11 +170,5 @@ describe('blockTexts', () => {
     expect(blockTexts({ type: 'tool-call', arguments: '{"file_path":"/x","content":"l1\\nl2","n":3}' })).toEqual(['/x', 'l1\nl2'])
     expect(blockTexts({ type: 'tool-call', arguments: 'not json' })).toEqual(['not json'])
     expect(blockTexts({ type: 'reasoning', text: 'hidden' })).toEqual([])
-  })
-})
-
-describe('statsLine', () => {
-  it('is one JSON line that names the plugin', () => {
-    expect(statsLine({ callId: 'c' })).toBe('{"plugin":"line-dedup","callId":"c"}\n')
   })
 })

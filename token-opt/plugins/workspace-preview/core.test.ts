@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { decodeText, injectionFor, inlineFiles, parseConfig, renderFile, renderListing, renderPreview, statsLine, withInjections } from './core.ts'
-import type { Entry } from './core.ts'
+import { decodeText, injectionFor, inlineFiles, parseConfig, renderListing, renderPreview, walk } from './core.ts'
+import type { Entry, Listed } from './core.ts'
 
 const file = (path: string, size: number): Entry => ({ path, type: 'file', size })
 const bytes = (text: string) => new TextEncoder().encode(text)
@@ -8,7 +8,8 @@ const limits = { maxFileBytes: 100, maxTotalBytes: 150 }
 
 describe('parseConfig', () => {
   const ok = { maxDepth: 2, maxEntries: 50, maxFileBytes: 4096, maxTotalBytes: 16384, statsFile: '/tmp/s.jsonl' }
-  it('accepts a complete config', () => expect(parseConfig(ok)).toEqual(ok))
+  it('accepts a complete config and defaults relativePaths to false', () => expect(parseConfig(ok)).toEqual({ ...ok, relativePaths: false }))
+  it('rejects an unknown key', () => expect(() => parseConfig({ ...ok, depth: 2 })).toThrow('unknown config keys ["depth"]'))
   it.each(['maxDepth', 'maxEntries', 'maxFileBytes', 'maxTotalBytes'])('rejects a missing or bad %s', key => {
     expect(() => parseConfig({ ...ok, [key]: undefined })).toThrow(`${key} must be a positive integer`)
     expect(() => parseConfig({ ...ok, [key]: 0 })).toThrow(`${key} must be a positive integer`)
@@ -24,21 +25,6 @@ describe('decodeText', () => {
   it('decodes UTF-8', () => expect(decodeText(bytes('héllo'))).toBe('héllo'))
   it('rejects a NUL byte', () => expect(decodeText(new Uint8Array([97, 0, 98]))).toBeUndefined())
   it('rejects invalid UTF-8', () => expect(decodeText(new Uint8Array([0xff, 0xfe, 0x41]))).toBeUndefined())
-})
-
-describe('renderFile', () => {
-  it('matches the read tool envelope', () => {
-    expect(renderFile('/w/a.txt', 'x\ny\n')).toBe('<path>/w/a.txt</path>\n<type>file</type>\n<content>\n1: x\n2: y\n\n(End of file - total 2 lines)\n</content>')
-  })
-  it('counts a last line without a newline and strips carriage returns', () => {
-    expect(renderFile('/w/a', 'x\r\ny')).toContain('1: x\n2: y\n\n(End of file - total 2 lines)')
-  })
-  it('renders an empty file as the footer only', () => {
-    expect(renderFile('/w/e', '')).toBe('<path>/w/e</path>\n<type>file</type>\n<content>\n(End of file - total 0 lines)\n</content>')
-  })
-  it('truncates a very long line like read', () => {
-    expect(renderFile('/w/l', 'a'.repeat(2001))).toContain(`1: ${'a'.repeat(2000)}... (line truncated to 2000 chars)`)
-  })
 })
 
 describe('inlineFiles', () => {
@@ -83,18 +69,49 @@ describe('renderPreview', () => {
   })
 })
 
-describe('injectionFor and withInjections', () => {
-  it('uses an existing user-message source kind', () => {
-    expect(injectionFor('t')).toEqual({ role: 'user', content: [{ type: 'text', text: 't' }], source: { kind: 'skill-invocation', name: 'workspace-preview', form: 'instructions' } })
-  })
-  it('appends after the messages and leaves them untouched', () => {
-    const prompt = Object.freeze({ role: 'user' })
-    const out = withInjections<object>(Object.freeze([prompt]), [injectionFor('t')])
-    expect(out[0]).toBe(prompt)
-    expect(out).toHaveLength(2)
+describe('injectionFor', () => {
+  it('has a source kind of its own, not a skill invocation', () => {
+    expect(injectionFor('t')).toEqual({ role: 'user', content: [{ type: 'text', text: 't' }], source: { kind: 'workspace-preview', form: 'instructions' } })
   })
 })
 
-describe('statsLine', () => {
-  it('is one JSON line tagged with the plugin', () => expect(statsLine({ event: 'injected' })).toBe('{"plugin":"workspace-preview","event":"injected"}\n'))
+describe('walk', () => {
+  // A tree: a.txt, sub/{b.txt, deep/{c.txt}}, z.txt
+  const tree: Record<string, Listed<string>[]> = {
+    '': [{ name: 'a.txt', type: 'file', size: 1, target: 'a.txt' }, { name: 'sub', type: 'directory', target: 'sub' }, { name: 'z.txt', type: 'file', size: 3, target: 'z.txt' }],
+    sub: [{ name: 'b.txt', type: 'file', size: 2, target: 'sub/b.txt' }, { name: 'deep', type: 'directory', target: 'sub/deep' }],
+    'sub/deep': [{ name: 'c.txt', type: 'file', size: 4, target: 'sub/deep/c.txt' }],
+  }
+  const opened: string[] = []
+  const listDir = async (dir: string): Promise<Listed<string>[]> => { opened.push(dir); return tree[dir] ?? [] }
+
+  it('lists depth first in the lister order and maps each path to its target', async () => {
+    opened.length = 0
+    const out = await walk('', listDir, { maxDepth: 3, maxEntries: 20 })
+    expect(out.entries.map(e => e.path)).toEqual(['a.txt', 'sub', 'sub/b.txt', 'sub/deep', 'sub/deep/c.txt', 'z.txt'])
+    expect(out.entries[0]).toEqual({ path: 'a.txt', type: 'file', size: 1 })
+    expect(out.entries[1]).toEqual({ path: 'sub', type: 'directory' })
+    expect(out.targets.get('sub/deep/c.txt')).toBe('sub/deep/c.txt')
+    expect(out.truncated).toBe(false)
+  })
+
+  it('does not open a directory below maxDepth and reports the truncation', async () => {
+    opened.length = 0
+    const out = await walk('', listDir, { maxDepth: 2, maxEntries: 20 })
+    expect(out.entries.map(e => e.path)).toEqual(['a.txt', 'sub', 'sub/b.txt', 'sub/deep', 'z.txt'])
+    expect(opened).toEqual(['', 'sub'])
+    expect(out.truncated).toBe(true)
+  })
+
+  it('stops at maxEntries and reports the truncation', async () => {
+    const out = await walk('', listDir, { maxDepth: 3, maxEntries: 3 })
+    expect(out.entries.map(e => e.path)).toEqual(['a.txt', 'sub', 'sub/b.txt'])
+    expect(out.truncated).toBe(true)
+  })
+
+  it('is not truncated when the tree fits exactly', async () => {
+    const out = await walk('', listDir, { maxDepth: 3, maxEntries: 6 })
+    expect(out.entries).toHaveLength(6)
+    expect(out.truncated).toBe(false)
+  })
 })

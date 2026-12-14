@@ -1,4 +1,5 @@
 // skill-preload's logic as pure functions, free of dsh's context so the offline estimator can replay it.
+import { absolutePath, bool, nonNegativeInt, readConfig } from '../../shared/config.ts'
 
 /** What the catalog tells about one skill: its name and whether the model may load it. */
 export interface CatalogSkill {
@@ -21,17 +22,7 @@ export interface Config {
 
 /** Validate the plugin's config; throws on a bad value. */
 export function parseConfig(config: unknown): Config {
-  const { maxSkills, dropCatalog, statsFile } = (config ?? {}) as Record<string, unknown>
-  if (typeof maxSkills !== 'number' || !Number.isInteger(maxSkills) || maxSkills < 0) {
-    throw new Error(`skill-preload: maxSkills must be a non-negative integer, got ${JSON.stringify(maxSkills)}`)
-  }
-  if (typeof dropCatalog !== 'boolean') {
-    throw new Error(`skill-preload: dropCatalog must be a boolean, got ${JSON.stringify(dropCatalog)}`)
-  }
-  if (typeof statsFile !== 'string' || !statsFile.startsWith('/')) {
-    throw new Error(`skill-preload: statsFile must be an absolute path, got ${JSON.stringify(statsFile)}`)
-  }
-  return { maxSkills, dropCatalog, statsFile }
+  return readConfig<Config>('skill-preload', config, { maxSkills: nonNegativeInt(), dropCatalog: bool(), statsFile: absolutePath() })
 }
 
 /** The names to preload, or undefined when the catalog holds more than maxSkills skills. */
@@ -60,9 +51,4 @@ export function repeatedSkillCall(call: { name: string; arguments: string }, pre
 /** The messages without dsh's skill-catalog messages (source kind `skill-catalog`). */
 export function withoutCatalog<T extends { readonly source: { readonly kind: string } }>(messages: readonly T[]): T[] {
   return messages.filter(message => message.source.kind !== 'skill-catalog')
-}
-
-/** One JSON line of the stats file. */
-export function statsLine(fields: Record<string, unknown>): string {
-  return `${JSON.stringify({ plugin: 'skill-preload', ...fields })}\n`
 }

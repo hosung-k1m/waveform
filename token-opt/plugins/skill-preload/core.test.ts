@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { injectionFor, parseConfig, repeatedSkillCall, selectPreload, statsLine, withInjections, withoutCatalog } from './core.ts'
+import { injectionFor, parseConfig, repeatedSkillCall, selectPreload, withInjections, withoutCatalog } from './core.ts'
 
 const skill = (name: string, modelInvocable = true) => ({ name, modelInvocable })
 
@@ -64,13 +64,6 @@ describe('repeatedSkillCall', () => {
   it('ignores other skills and other tools', () => {
     expect(repeatedSkillCall({ name: 'skill', arguments: '{"name":"y"}' }, preloaded)).toBeUndefined()
     expect(repeatedSkillCall({ name: 'read', arguments: '{"name":"x"}' }, preloaded)).toBeUndefined()
-  })
-})
-
-describe('statsLine', () => {
-  it('is one JSON line tagged with the plugin', () => {
-    expect(JSON.parse(statsLine({ event: 'preloaded', chars: 5 }))).toEqual({ plugin: 'skill-preload', event: 'preloaded', chars: 5 })
-    expect(statsLine({}).endsWith('\n')).toBe(true)
   })
 })
 

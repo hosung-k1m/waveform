@@ -1,6 +1,6 @@
 // Integration tests for line-dedup's ordering against table-sketch and minhash-collapse, output-cap, minhash-collapse
 // and schema-trim's fill of a dropped required parameter: the release dsh against the mock model.
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -46,21 +46,43 @@ describe('line-dedup composes with table-sketch whatever the patch order', () =>
 })
 
 describe('output-cap', () => {
-  it('caps a long bash result, seeds a sample from its text and saves the full output where the model can read it', async () => {
+  it('caps a long bash result, seeds a sample from its text and saves the full output through the spill store, not in the working directory', async () => {
     const file = statsFile()
-    const run = await runScenario({ scenario: scenario('big-bash'), patch: patch([{ id: 'token-opt-output-cap', config: { statsFile: file } }]) })
-    expect(run.completed, run.stderr).toBe(true)
-    const [capped, count] = toolResults(run) as [string, string]
-    const lines = capped.split('\n')
-    expect(lines.slice(0, 40)).toEqual(Array.from({ length: 40 }, (_, i) => `log line ${i + 1} with some padding text`))
-    expect(lines.filter(line => /^\d+: log line \d+ with/.test(line))).toHaveLength(20)
-    expect(lines.some(line => /^\[\.\.\. \d+ lines omitted \.\.\.\]$/.test(line))).toBe(true)
-    expect(lines.at(-1)).toMatch(/^\[full output saved to \.output-cap\/.+\.txt; grep or read it for the omitted lines\]$/)
-    // The saved file holds all 300 lines of output plus the empty last line.
-    expect(count.trim()).toBe('300')
-    const [line] = stats(file)
-    expect(line).toMatchObject({ plugin: 'output-cap', lines: 301, keptLines: 40 + 20 + 20 })
-    expect(line!.newChars as number).toBeLessThan(line!.chars as number)
+    const root = mkdtempSync(join(tmpdir(), 'dsh-e2e-spill-'))
+    // The scenario's second step counts the lines of whatever the spill store saved under `root`.
+    const scenarioFile = join(root, 'big-bash.json')
+    const scripted = JSON.parse(readFileSync(scenario('big-bash'), 'utf8')) as { steps: { tools?: { arguments: { command: string } }[] }[] }
+    scripted.steps[1]!.tools![0]!.arguments.command = `find ${root}/store -type f -exec cat {} + | wc -l`
+    writeFileSync(scenarioFile, JSON.stringify(scripted))
+    const patchFile = join(root, 'patch.yml')
+    writeFileSync(patchFile, `- id: spill-local\n  config:\n    root: ${JSON.stringify(join(root, 'store'))}\n`
+      + `- insert:\n    - id: token-opt-output-cap\n      name: '$DSH_FORK/token-opt/dist/output-cap.mjs'\n      config: ${JSON.stringify({ statsFile: file })}\n`)
+    const run = await runScenario({ scenario: scenarioFile, patch: patchFile, keepTemp: true })
+    try {
+      expect(run.completed, run.stderr).toBe(true)
+      const [capped, count] = toolResults(run) as [string, string]
+      const lines = capped.split('\n')
+      expect(lines.slice(0, 40)).toEqual(Array.from({ length: 40 }, (_, i) => `log line ${i + 1} with some padding text`))
+      expect(lines.filter(line => /^\d+: log line \d+ with/.test(line))).toHaveLength(20)
+      expect(lines.some(line => /^\[\.\.\. \d+ lines omitted \.\.\.\]$/.test(line))).toBe(true)
+      const note = /^\[full output saved to (.+); (Use read with offset\/limit, or grep this path to search within it\.)\]$/.exec(lines.at(-1)!)
+      expect(note, lines.at(-1)).not.toBeNull()
+      // The full output is retrievable from the locator, byte for byte, and was counted by the model's own bash call.
+      const locator = note![1]!
+      expect(locator.startsWith(join(root, 'store'))).toBe(true)
+      const full = Array.from({ length: 300 }, (_, i) => `log line ${i + 1} with some padding text`).join('\n') + '\n'
+      expect(readFileSync(locator, 'utf8')).toBe(full)
+      expect(count.trim()).toBe('300')
+      // Nothing was written into the working directory.
+      expect(readdirSync(run.workspace)).toEqual([])
+      expect(existsSync(join(run.workspace, '.output-cap'))).toBe(false)
+      const [line] = stats(file)
+      expect(line).toMatchObject({ plugin: 'output-cap', event: 'capped', lines: 301, keptLines: 40 + 20 + 20 })
+      expect(line!.newChars as number).toBeLessThan(line!.chars as number)
+    } finally {
+      rmSync(run.root, { recursive: true, force: true })
+      rmSync(root, { recursive: true, force: true })
+    }
   }, 120_000)
 })
 
@@ -75,7 +97,7 @@ describe('minhash-collapse', () => {
     expect(second).toContain('lines nearly identical to earlier output; differences omitted]')
     expect(second.length).toBeLessThan(first.length / 4)
     expect(stats(file)).toHaveLength(2)
-    expect(stats(file)[1]).toMatchObject({ plugin: 'minhash-collapse', chunks: 10, collapsedChunks: 10 })
+    expect(stats(file)[1]).toMatchObject({ plugin: 'minhash-collapse', event: 'collapsed', chunks: 10, collapsedChunks: 10 })
   }, 120_000)
 
   for (const order of ['dedup-first', 'collapse-first'] as const) {
@@ -93,7 +115,7 @@ describe('minhash-collapse', () => {
 })
 
 describe('schema-trim and the bash description', () => {
-  const trim = (): string => patch([{ id: 'token-opt-schema-trim', config: { dropParams: ['description'], statsFile: statsFile() } }])
+  const trim = (): string => patch([{ id: 'token-opt-schema-trim', config: { dropParams: { bash: ['description'] }, statsFile: statsFile() } }])
 
   it('fails a bash call without description when nothing fills it', async () => {
     const run = await runScenario({ scenario: scenario('bash-no-description') })

@@ -1,6 +1,24 @@
-// plugins/output-cap/index.ts
-import { appendFileSync, mkdirSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+// shared/result.ts
+function isModelFacing(exec, result, decision) {
+  return decision.kind === "accept" && !Object.hasOwn(decision, "value") && exec.parent === void 0 && !result.isError;
+}
+function resultText(result, decision) {
+  const content = decision.content ?? result.content;
+  if (content.length === 0 || !content.every((block) => block.type === "text")) return void 0;
+  return content.map((block) => block.type === "text" ? block.text : "").join("");
+}
+function withText(decision, text) {
+  return { kind: "accept", content: [{ type: "text", text }], ...decision.additionalContexts === void 0 ? {} : { additionalContexts: decision.additionalContexts } };
+}
+
+// shared/stats.ts
+import { appendFileSync, mkdirSync } from "node:fs";
+import { dirname } from "node:path";
+function statsWriter(plugin, statsFile) {
+  mkdirSync(dirname(statsFile), { recursive: true });
+  return (fields) => appendFileSync(statsFile, `${JSON.stringify({ plugin, ...fields })}
+`);
+}
 
 // plugins/output-cap/core.ts
 import { createHash } from "node:crypto";
@@ -184,18 +202,37 @@ function mersenne(seed) {
   return new MersenneTwister(out, 0);
 }
 
-// plugins/output-cap/core.ts
-var KEYS = ["statsFile", "maxChars", "headLines", "tailLines", "sampleLines"];
-function parseConfig(config) {
-  const record = config ?? {};
-  const unknown = Object.keys(record).filter((key) => !KEYS.includes(key));
-  if (unknown.length > 0) throw new Error(`output-cap: unknown config keys ${JSON.stringify(unknown)}`);
-  const { statsFile, maxChars = 8e3, headLines = 40, tailLines = 20, sampleLines = 20 } = record;
-  if (typeof statsFile !== "string" || !statsFile.startsWith("/")) throw new Error(`output-cap: statsFile must be an absolute path (got ${JSON.stringify(statsFile)})`);
-  for (const [key, value] of Object.entries({ maxChars, headLines, tailLines, sampleLines })) {
-    if (!Number.isInteger(value) || value < 1) throw new Error(`output-cap: ${key} must be a positive integer (got ${JSON.stringify(value)})`);
+// shared/config.ts
+function field(check, def) {
+  return def.length === 0 ? { check } : { check, default: def[0] };
+}
+function reject(plugin, key, expected, value) {
+  throw new Error(`${plugin}: ${key} must be ${expected}, got ${JSON.stringify(value)}`);
+}
+var absolutePath = () => field((plugin, key, value) => typeof value === "string" && value.startsWith("/") ? value : reject(plugin, key, "an absolute path", value), []);
+var positiveInt = (...def) => field((plugin, key, value) => Number.isInteger(value) && value >= 1 ? value : reject(plugin, key, "a positive integer", value), def);
+function readConfig(plugin, raw, spec) {
+  if (raw !== void 0 && (typeof raw !== "object" || raw === null || Array.isArray(raw))) throw new Error(`${plugin}: config must be an object, got ${JSON.stringify(raw)}`);
+  const record = raw ?? {};
+  const unknown = Object.keys(record).filter((key) => !Object.hasOwn(spec, key));
+  if (unknown.length > 0) throw new Error(`${plugin}: unknown config keys ${JSON.stringify(unknown)}`);
+  const config = {};
+  for (const [key, entry] of Object.entries(spec)) {
+    const value = record[key];
+    config[key] = value === void 0 && "default" in entry ? entry.default : entry.check(plugin, key, value);
   }
-  return { statsFile, maxChars, headLines, tailLines, sampleLines };
+  return config;
+}
+
+// plugins/output-cap/core.ts
+function parseConfig(config) {
+  return readConfig("output-cap", config, {
+    statsFile: absolutePath(),
+    maxChars: positiveInt(8e3),
+    headLines: positiveInt(40),
+    tailLines: positiveInt(20),
+    sampleLines: positiveInt(20)
+  });
 }
 var SPILL_NOTE = /^\[(?:output truncated|some output was dropped from memory); full output: (.*)\]$/;
 function sample(indices, size, seed) {
@@ -226,48 +263,37 @@ function capOutput(text, config) {
   const hasFullOutput = notes.some((index) => SPILL_NOTE.exec(lines[index])[1] !== "(unavailable)");
   return { text: out.join("\n"), lines: lines.length, keptLines: kept.length, hasFullOutput };
 }
-function statsLine(fields) {
-  return `${JSON.stringify({ plugin: "output-cap", ...fields })}
-`;
-}
 
 // plugins/output-cap/index.ts
 var name = "token-opt-output-cap";
-var inject = ["tools", "workingDirectory"];
-var DIRECTORY = ".output-cap";
+var inject = ["tools", "spillStore"];
 function apply(ctx, rawConfig) {
   const config = parseConfig(rawConfig);
-  mkdirSync(dirname(config.statsFile), { recursive: true });
+  const stat = statsWriter("output-cap", config.statsFile);
   ctx.on("tools/post-execute", async (exec, result, next) => {
     const decision = await next();
-    if (decision.kind !== "accept" || Object.hasOwn(decision, "value") || exec.parent !== void 0 || result.isError || exec.name !== "bash") return decision;
-    const content = decision.content ?? result.content;
-    if (content.length === 0 || !content.every((block) => block.type === "text")) return decision;
-    const text = content.map((block) => block.type === "text" ? block.text : "").join("");
+    if (!isModelFacing(exec, result, decision) || exec.name !== "bash") return decision;
+    const text = resultText(result, decision);
+    if (text === void 0) return decision;
     const start = performance.now();
     const capped = capOutput(text, config);
     if (capped === void 0) return decision;
     let newText = capped.text;
     if (!capped.hasFullOutput) {
-      const agent = exec.agent;
-      if (agent === void 0) throw new Error(`output-cap: no agent for ${exec.name} ${exec.callId}`);
-      const relative = join(DIRECTORY, `${exec.callId.replaceAll(/[^A-Za-z0-9._-]/g, "_")}.txt`);
-      const cwd = await ctx.workingDirectory.ensure(agent, exec.signal);
-      mkdirSync(join(cwd, DIRECTORY), { recursive: true });
-      writeFileSync(join(cwd, relative), text);
+      const session = exec.agent?.session;
+      if (session === void 0) throw new Error(`output-cap: no session for ${exec.name} ${exec.callId}`);
+      const saved = await ctx.spillStore.saveText({
+        owner: { sessionId: session.header.id },
+        source: { kind: "tool", toolName: exec.name, callId: exec.callId, label: "result" },
+        suggestedName: `${exec.name}.txt`,
+        content: text
+      });
       newText += `
-[full output saved to ${relative}; grep or read it for the omitted lines]`;
+[full output saved to ${saved.locator}; ${saved.retrievalHint}]`;
     }
     const micros = Math.round((performance.now() - start) * 1e3);
-    appendFileSync(config.statsFile, statsLine({
-      callId: exec.callId,
-      chars: text.length,
-      newChars: newText.length,
-      lines: capped.lines,
-      keptLines: capped.keptLines,
-      micros
-    }));
-    return { kind: "accept", content: [{ type: "text", text: newText }], ...decision.additionalContexts === void 0 ? {} : { additionalContexts: decision.additionalContexts } };
+    stat({ event: "capped", callId: exec.callId, chars: text.length, newChars: newText.length, lines: capped.lines, keptLines: capped.keptLines, micros });
+    return withText(decision, newText);
   });
 }
 export {

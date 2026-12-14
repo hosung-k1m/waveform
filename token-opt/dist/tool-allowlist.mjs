@@ -1,11 +1,51 @@
-// plugins/tool-allowlist/index.ts
+// shared/stats.ts
 import { appendFileSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
+function statsWriter(plugin, statsFile) {
+  mkdirSync(dirname(statsFile), { recursive: true });
+  return (fields) => appendFileSync(statsFile, `${JSON.stringify({ plugin, ...fields })}
+`);
+}
 
-// ../../dsh-experiment/token-opt/node_modules/.pnpm/pure-rand@8.4.2/node_modules/pure-rand/lib/esm/distribution/uniformInt.js
-var safeNumberMaxSafeInteger = Number.MAX_SAFE_INTEGER;
+// shared/config.ts
+function field(check, def) {
+  return def.length === 0 ? { check } : { check, default: def[0] };
+}
+function reject(plugin, key, expected, value) {
+  throw new Error(`${plugin}: ${key} must be ${expected}, got ${JSON.stringify(value)}`);
+}
+var absolutePath = () => field((plugin, key, value) => typeof value === "string" && value.startsWith("/") ? value : reject(plugin, key, "an absolute path", value), []);
+var stringList = (description, accept = (item) => item !== "") => field((plugin, key, value) => Array.isArray(value) && value.length > 0 && value.every((item) => typeof item === "string" && accept(item)) ? value : reject(plugin, key, `a non-empty array of ${description}`, value), []);
+function readConfig(plugin, raw, spec) {
+  if (raw !== void 0 && (typeof raw !== "object" || raw === null || Array.isArray(raw))) throw new Error(`${plugin}: config must be an object, got ${JSON.stringify(raw)}`);
+  const record = raw ?? {};
+  const unknown = Object.keys(record).filter((key) => !Object.hasOwn(spec, key));
+  if (unknown.length > 0) throw new Error(`${plugin}: unknown config keys ${JSON.stringify(unknown)}`);
+  const config = {};
+  for (const [key, entry] of Object.entries(spec)) {
+    const value = record[key];
+    config[key] = value === void 0 && "default" in entry ? entry.default : entry.check(plugin, key, value);
+  }
+  return config;
+}
 
-// plugins/tool-select/core.ts
+// plugins/tool-allowlist/core.ts
+function parseConfig(config) {
+  const parsed = readConfig("tool-allowlist", config, { allow: stringList("tool names"), statsFile: absolutePath() });
+  if (new Set(parsed.allow).size !== parsed.allow.length) throw new Error(`tool-allowlist: allow has duplicate names: ${JSON.stringify(parsed.allow)}`);
+  return parsed;
+}
+function plan(registered, allow) {
+  const known = new Set(registered);
+  const missing = allow.filter((name2) => !known.has(name2));
+  if (missing.length > 0) throw new Error(`tool-allowlist: allow names tools that are not registered: ${JSON.stringify(missing)}`);
+  const allowed = new Set(allow);
+  return {
+    allowed: [...allow],
+    denied: registered.filter((name2) => !allowed.has(name2)),
+    droppedSections: sectionsToDrop(known, allowed)
+  };
+}
 var SECTION_TOOLS = {
   "tool:jobs": ["job_list", "job_output", "job_kill"],
   "tool:goal": ["create_goal", "update_goal", "get_goal"],
@@ -22,41 +62,14 @@ function sectionsToDrop(registered, offered) {
   return Object.entries(SECTION_TOOLS).filter(([, tools]) => tools.some((tool) => registered.has(tool)) && !tools.some((tool) => offered.has(tool))).map(([section]) => section);
 }
 
-// plugins/tool-allowlist/core.ts
-function parseConfig(config) {
-  const record = config ?? {};
-  const unknown = Object.keys(record).filter((key) => key !== "allow" && key !== "statsFile");
-  if (unknown.length > 0) throw new Error(`tool-allowlist: unknown config keys ${JSON.stringify(unknown)}`);
-  const { allow, statsFile } = record;
-  if (!Array.isArray(allow) || allow.length === 0 || allow.some((name2) => typeof name2 !== "string" || name2 === "")) {
-    throw new Error(`tool-allowlist: allow must be a non-empty array of tool names, got ${JSON.stringify(allow)}`);
-  }
-  if (new Set(allow).size !== allow.length) throw new Error(`tool-allowlist: allow has duplicate names: ${JSON.stringify(allow)}`);
-  if (typeof statsFile !== "string" || !statsFile.startsWith("/")) {
-    throw new Error(`tool-allowlist: statsFile must be an absolute path, got ${JSON.stringify(statsFile)}`);
-  }
-  return { allow, statsFile };
-}
-function plan(registered, allow) {
-  const known = new Set(registered);
-  const missing = allow.filter((name2) => !known.has(name2));
-  if (missing.length > 0) throw new Error(`tool-allowlist: allow names tools that are not registered: ${JSON.stringify(missing)}`);
-  const allowed = new Set(allow);
-  return {
-    allowed: [...allow],
-    denied: registered.filter((name2) => !allowed.has(name2)),
-    droppedSections: sectionsToDrop(known, allowed)
-  };
-}
-
 // plugins/tool-allowlist/index.ts
 var name = "token-opt-tool-allowlist";
 var inject = ["tools", "systemPrompt"];
 function apply(ctx, rawConfig) {
   const config = parseConfig(rawConfig);
-  mkdirSync(dirname(config.statsFile), { recursive: true });
-  const plans = /* @__PURE__ */ new Map();
-  const failures = /* @__PURE__ */ new Map();
+  const stat = statsWriter("tool-allowlist", config.statsFile);
+  const plans = /* @__PURE__ */ new WeakMap();
+  const failures = /* @__PURE__ */ new WeakMap();
   ctx.on("agent/inbox/inserted", ({ agent }) => {
     if (plans.has(agent)) return;
     let decided;
@@ -69,8 +82,7 @@ function apply(ctx, rawConfig) {
     }
     plans.set(agent, decided);
     if (decided.denied.length > 0) agent.ctx.tools.restrict({ deny: decided.denied });
-    appendFileSync(config.statsFile, `${JSON.stringify({ plugin: "tool-allowlist", event: "allowlist", allowed: decided.allowed, denied: decided.denied, droppedSections: decided.droppedSections })}
-`);
+    stat({ event: "allowlist", allowed: decided.allowed, denied: decided.denied, droppedSections: decided.droppedSections });
   });
   ctx.on("agent/pre-step", ({ agent }, next) => {
     const failure = failures.get(agent);

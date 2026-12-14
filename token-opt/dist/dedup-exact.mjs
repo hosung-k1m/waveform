@@ -34,9 +34,9 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
   mod
 ));
 
-// node_modules/.pnpm/seedrandom@3.0.5/node_modules/seedrandom/lib/alea.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/seedrandom@3.0.5/node_modules/seedrandom/lib/alea.js
 var require_alea = __commonJS({
-  "node_modules/.pnpm/seedrandom@3.0.5/node_modules/seedrandom/lib/alea.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/seedrandom@3.0.5/node_modules/seedrandom/lib/alea.js"(exports, module) {
     (function(global2, module2, define2) {
       function Alea(seed) {
         var me = this, mash = Mash();
@@ -125,9 +125,9 @@ var require_alea = __commonJS({
   }
 });
 
-// node_modules/.pnpm/seedrandom@3.0.5/node_modules/seedrandom/lib/xor128.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/seedrandom@3.0.5/node_modules/seedrandom/lib/xor128.js
 var require_xor128 = __commonJS({
-  "node_modules/.pnpm/seedrandom@3.0.5/node_modules/seedrandom/lib/xor128.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/seedrandom@3.0.5/node_modules/seedrandom/lib/xor128.js"(exports, module) {
     (function(global2, module2, define2) {
       function XorGen(seed) {
         var me = this, strseed = "";
@@ -198,9 +198,9 @@ var require_xor128 = __commonJS({
   }
 });
 
-// node_modules/.pnpm/seedrandom@3.0.5/node_modules/seedrandom/lib/xorwow.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/seedrandom@3.0.5/node_modules/seedrandom/lib/xorwow.js
 var require_xorwow = __commonJS({
-  "node_modules/.pnpm/seedrandom@3.0.5/node_modules/seedrandom/lib/xorwow.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/seedrandom@3.0.5/node_modules/seedrandom/lib/xorwow.js"(exports, module) {
     (function(global2, module2, define2) {
       function XorGen(seed) {
         var me = this, strseed = "";
@@ -278,9 +278,9 @@ var require_xorwow = __commonJS({
   }
 });
 
-// node_modules/.pnpm/seedrandom@3.0.5/node_modules/seedrandom/lib/xorshift7.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/seedrandom@3.0.5/node_modules/seedrandom/lib/xorshift7.js
 var require_xorshift7 = __commonJS({
-  "node_modules/.pnpm/seedrandom@3.0.5/node_modules/seedrandom/lib/xorshift7.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/seedrandom@3.0.5/node_modules/seedrandom/lib/xorshift7.js"(exports, module) {
     (function(global2, module2, define2) {
       function XorGen(seed) {
         var me = this;
@@ -369,9 +369,9 @@ var require_xorshift7 = __commonJS({
   }
 });
 
-// node_modules/.pnpm/seedrandom@3.0.5/node_modules/seedrandom/lib/xor4096.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/seedrandom@3.0.5/node_modules/seedrandom/lib/xor4096.js
 var require_xor4096 = __commonJS({
-  "node_modules/.pnpm/seedrandom@3.0.5/node_modules/seedrandom/lib/xor4096.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/seedrandom@3.0.5/node_modules/seedrandom/lib/xor4096.js"(exports, module) {
     (function(global2, module2, define2) {
       function XorGen(seed) {
         var me = this;
@@ -478,9 +478,9 @@ var require_xor4096 = __commonJS({
   }
 });
 
-// node_modules/.pnpm/seedrandom@3.0.5/node_modules/seedrandom/lib/tychei.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/seedrandom@3.0.5/node_modules/seedrandom/lib/tychei.js
 var require_tychei = __commonJS({
-  "node_modules/.pnpm/seedrandom@3.0.5/node_modules/seedrandom/lib/tychei.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/seedrandom@3.0.5/node_modules/seedrandom/lib/tychei.js"(exports, module) {
     (function(global2, module2, define2) {
       function XorGen(seed) {
         var me = this, strseed = "";
@@ -557,9 +557,9 @@ var require_tychei = __commonJS({
   }
 });
 
-// node_modules/.pnpm/seedrandom@3.0.5/node_modules/seedrandom/seedrandom.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/seedrandom@3.0.5/node_modules/seedrandom/seedrandom.js
 var require_seedrandom = __commonJS({
-  "node_modules/.pnpm/seedrandom@3.0.5/node_modules/seedrandom/seedrandom.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/seedrandom@3.0.5/node_modules/seedrandom/seedrandom.js"(exports, module) {
     (function(global2, pool, math) {
       var width = 256, chunks = 6, digits = 52, rngname = "random", startdenom = math.pow(width, chunks), significance = math.pow(2, digits), overflow = significance * 2, mask = width - 1, nodecrypto;
       function seedrandom(seed, options, callback) {
@@ -705,9 +705,9 @@ var require_seedrandom = __commonJS({
   }
 });
 
-// node_modules/.pnpm/seedrandom@3.0.5/node_modules/seedrandom/index.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/seedrandom@3.0.5/node_modules/seedrandom/index.js
 var require_seedrandom2 = __commonJS({
-  "node_modules/.pnpm/seedrandom@3.0.5/node_modules/seedrandom/index.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/seedrandom@3.0.5/node_modules/seedrandom/index.js"(exports, module) {
     var alea = require_alea();
     var xor128 = require_xor128();
     var xorwow = require_xorwow();
@@ -725,9 +725,9 @@ var require_seedrandom2 = __commonJS({
   }
 });
 
-// node_modules/.pnpm/cuint@0.2.2/node_modules/cuint/lib/uint32.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/cuint@0.2.2/node_modules/cuint/lib/uint32.js
 var require_uint32 = __commonJS({
-  "node_modules/.pnpm/cuint@0.2.2/node_modules/cuint/lib/uint32.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/cuint@0.2.2/node_modules/cuint/lib/uint32.js"(exports, module) {
     (function(root) {
       var radixPowerCache = {
         36: UINT32(Math.pow(36, 5)),
@@ -945,9 +945,9 @@ var require_uint32 = __commonJS({
   }
 });
 
-// node_modules/.pnpm/cuint@0.2.2/node_modules/cuint/lib/uint64.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/cuint@0.2.2/node_modules/cuint/lib/uint64.js
 var require_uint64 = __commonJS({
-  "node_modules/.pnpm/cuint@0.2.2/node_modules/cuint/lib/uint64.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/cuint@0.2.2/node_modules/cuint/lib/uint64.js"(exports, module) {
     (function(root) {
       var radixPowerCache = {
         16: UINT64(Math.pow(16, 5)),
@@ -1310,17 +1310,17 @@ var require_uint64 = __commonJS({
   }
 });
 
-// node_modules/.pnpm/cuint@0.2.2/node_modules/cuint/index.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/cuint@0.2.2/node_modules/cuint/index.js
 var require_cuint = __commonJS({
-  "node_modules/.pnpm/cuint@0.2.2/node_modules/cuint/index.js"(exports) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/cuint@0.2.2/node_modules/cuint/index.js"(exports) {
     exports.UINT32 = require_uint32();
     exports.UINT64 = require_uint64();
   }
 });
 
-// node_modules/.pnpm/xxhashjs@0.2.2/node_modules/xxhashjs/lib/xxhash.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/xxhashjs@0.2.2/node_modules/xxhashjs/lib/xxhash.js
 var require_xxhash = __commonJS({
-  "node_modules/.pnpm/xxhashjs@0.2.2/node_modules/xxhashjs/lib/xxhash.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/xxhashjs@0.2.2/node_modules/xxhashjs/lib/xxhash.js"(exports, module) {
     var UINT32 = require_cuint().UINT32;
     UINT32.prototype.xxh_update = function(low, high) {
       var b00 = PRIME32_2._low;
@@ -1596,9 +1596,9 @@ var require_xxhash = __commonJS({
   }
 });
 
-// node_modules/.pnpm/xxhashjs@0.2.2/node_modules/xxhashjs/lib/xxhash64.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/xxhashjs@0.2.2/node_modules/xxhashjs/lib/xxhash64.js
 var require_xxhash64 = __commonJS({
-  "node_modules/.pnpm/xxhashjs@0.2.2/node_modules/xxhashjs/lib/xxhash64.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/xxhashjs@0.2.2/node_modules/xxhashjs/lib/xxhash64.js"(exports, module) {
     var UINT64 = require_cuint().UINT64;
     var PRIME64_1 = UINT64("11400714785074694791");
     var PRIME64_2 = UINT64("14029467366897019727");
@@ -1935,9 +1935,9 @@ var require_xxhash64 = __commonJS({
   }
 });
 
-// node_modules/.pnpm/xxhashjs@0.2.2/node_modules/xxhashjs/lib/index.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/xxhashjs@0.2.2/node_modules/xxhashjs/lib/index.js
 var require_lib = __commonJS({
-  "node_modules/.pnpm/xxhashjs@0.2.2/node_modules/xxhashjs/lib/index.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/xxhashjs@0.2.2/node_modules/xxhashjs/lib/index.js"(exports, module) {
     module.exports = {
       h32: require_xxhash(),
       h64: require_xxhash64()
@@ -1945,9 +1945,9 @@ var require_lib = __commonJS({
   }
 });
 
-// node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/utils.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/utils.js
 var require_utils = __commonJS({
-  "node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/utils.js"(exports) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/utils.js"(exports) {
     "use strict";
     var __values = exports && exports.__values || function(o) {
       var s = typeof Symbol === "function" && Symbol.iterator, m = s && o[s], i = 0;
@@ -2044,9 +2044,9 @@ var require_utils = __commonJS({
   }
 });
 
-// node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/hashing/hashing.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/hashing/hashing.js
 var require_hashing = __commonJS({
-  "node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/hashing/hashing.js"(exports) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/hashing/hashing.js"(exports) {
     "use strict";
     var __read = exports && exports.__read || function(o, n) {
       var m = typeof Symbol === "function" && o[Symbol.iterator];
@@ -2177,9 +2177,9 @@ var require_hashing = __commonJS({
   }
 });
 
-// node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/base-filter.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/base-filter.js
 var require_base_filter = __commonJS({
-  "node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/base-filter.js"(exports) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/base-filter.js"(exports) {
     "use strict";
     var __importDefault = exports && exports.__importDefault || function(mod) {
       return mod && mod.__esModule ? mod : { "default": mod };
@@ -2241,9 +2241,9 @@ var require_base_filter = __commonJS({
   }
 });
 
-// node_modules/.pnpm/base64-arraybuffer@1.0.2/node_modules/base64-arraybuffer/dist/base64-arraybuffer.umd.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/base64-arraybuffer@1.0.2/node_modules/base64-arraybuffer/dist/base64-arraybuffer.umd.js
 var require_base64_arraybuffer_umd = __commonJS({
-  "node_modules/.pnpm/base64-arraybuffer@1.0.2/node_modules/base64-arraybuffer/dist/base64-arraybuffer.umd.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/base64-arraybuffer@1.0.2/node_modules/base64-arraybuffer/dist/base64-arraybuffer.umd.js"(exports, module) {
     (function(global2, factory) {
       typeof exports === "object" && typeof module !== "undefined" ? factory(exports) : typeof define === "function" && define.amd ? define(["exports"], factory) : (global2 = typeof globalThis !== "undefined" ? globalThis : global2 || self, factory(global2["base64-arraybuffer"] = {}));
     })(exports, (function(exports2) {
@@ -2295,9 +2295,9 @@ var require_base64_arraybuffer_umd = __commonJS({
   }
 });
 
-// node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/bloom/bit-set.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/bloom/bit-set.js
 var require_bit_set = __commonJS({
-  "node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/bloom/bit-set.js"(exports) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/bloom/bit-set.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var base64_arraybuffer_1 = require_base64_arraybuffer_umd();
@@ -2389,9 +2389,9 @@ var require_bit_set = __commonJS({
   }
 });
 
-// node_modules/.pnpm/reflect-metadata@0.1.14/node_modules/reflect-metadata/Reflect.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/reflect-metadata@0.1.14/node_modules/reflect-metadata/Reflect.js
 var require_Reflect = __commonJS({
-  "node_modules/.pnpm/reflect-metadata@0.1.14/node_modules/reflect-metadata/Reflect.js"() {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/reflect-metadata@0.1.14/node_modules/reflect-metadata/Reflect.js"() {
     var Reflect2;
     (function(Reflect3) {
       (function(factory) {
@@ -3189,9 +3189,9 @@ var require_Reflect = __commonJS({
   }
 });
 
-// node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/exportable.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/exportable.js
 var require_exportable = __commonJS({
-  "node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/exportable.js"(exports) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/exportable.js"(exports) {
     "use strict";
     var __read = exports && exports.__read || function(o, n) {
       var m = typeof Symbol === "function" && o[Symbol.iterator];
@@ -3371,9 +3371,9 @@ var require_exportable = __commonJS({
   }
 });
 
-// node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/formulas.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/formulas.js
 var require_formulas = __commonJS({
-  "node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/formulas.js"(exports) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/formulas.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.optimalHashes = exports.optimalFilterSize = void 0;
@@ -3388,9 +3388,9 @@ var require_formulas = __commonJS({
   }
 });
 
-// node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/bloom/bloom-filter.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/bloom/bloom-filter.js
 var require_bloom_filter = __commonJS({
-  "node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/bloom/bloom-filter.js"(exports) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/bloom/bloom-filter.js"(exports) {
     "use strict";
     var __extends = exports && exports.__extends || /* @__PURE__ */ (function() {
       var extendStatics = function(d, b) {
@@ -3558,9 +3558,9 @@ var require_bloom_filter = __commonJS({
   }
 });
 
-// node_modules/.pnpm/long@5.3.2/node_modules/long/umd/index.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/long@5.3.2/node_modules/long/umd/index.js
 var require_umd = __commonJS({
-  "node_modules/.pnpm/long@5.3.2/node_modules/long/umd/index.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/long@5.3.2/node_modules/long/umd/index.js"(exports, module) {
     (function(global2, factory) {
       function preferDefault(exports2) {
         return exports2.default || exports2;
@@ -4536,9 +4536,9 @@ var require_umd = __commonJS({
   }
 });
 
-// node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/bloom/xor-filter.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/bloom/xor-filter.js
 var require_xor_filter = __commonJS({
-  "node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/bloom/xor-filter.js"(exports) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/bloom/xor-filter.js"(exports) {
     "use strict";
     var __extends = exports && exports.__extends || /* @__PURE__ */ (function() {
       var extendStatics = function(d, b) {
@@ -4840,9 +4840,9 @@ var require_xor_filter = __commonJS({
   }
 });
 
-// node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/bloom/counting-bloom-filter.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/bloom/counting-bloom-filter.js
 var require_counting_bloom_filter = __commonJS({
-  "node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/bloom/counting-bloom-filter.js"(exports) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/bloom/counting-bloom-filter.js"(exports) {
     "use strict";
     var __extends = exports && exports.__extends || /* @__PURE__ */ (function() {
       var extendStatics = function(d, b) {
@@ -5007,9 +5007,9 @@ var require_counting_bloom_filter = __commonJS({
   }
 });
 
-// node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/bloom/partitioned-bloom-filter.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/bloom/partitioned-bloom-filter.js
 var require_partitioned_bloom_filter = __commonJS({
-  "node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/bloom/partitioned-bloom-filter.js"(exports) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/bloom/partitioned-bloom-filter.js"(exports) {
     "use strict";
     var __extends = exports && exports.__extends || /* @__PURE__ */ (function() {
       var extendStatics = function(d, b) {
@@ -5221,9 +5221,9 @@ var require_partitioned_bloom_filter = __commonJS({
   }
 });
 
-// node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/sketch/count-min-sketch.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/sketch/count-min-sketch.js
 var require_count_min_sketch = __commonJS({
-  "node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/sketch/count-min-sketch.js"(exports) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/sketch/count-min-sketch.js"(exports) {
     "use strict";
     var __extends = exports && exports.__extends || /* @__PURE__ */ (function() {
       var extendStatics = function(d, b) {
@@ -5432,9 +5432,9 @@ var require_count_min_sketch = __commonJS({
   }
 });
 
-// node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/sketch/hyperloglog.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/sketch/hyperloglog.js
 var require_hyperloglog = __commonJS({
-  "node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/sketch/hyperloglog.js"(exports) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/sketch/hyperloglog.js"(exports) {
     "use strict";
     var __extends = exports && exports.__extends || /* @__PURE__ */ (function() {
       var extendStatics = function(d, b) {
@@ -5616,9 +5616,9 @@ var require_hyperloglog = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_listCacheClear.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_listCacheClear.js
 var require_listCacheClear = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_listCacheClear.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_listCacheClear.js"(exports, module) {
     function listCacheClear() {
       this.__data__ = [];
       this.size = 0;
@@ -5627,9 +5627,9 @@ var require_listCacheClear = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/eq.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/eq.js
 var require_eq = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/eq.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/eq.js"(exports, module) {
     function eq(value, other) {
       return value === other || value !== value && other !== other;
     }
@@ -5637,9 +5637,9 @@ var require_eq = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_assocIndexOf.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_assocIndexOf.js
 var require_assocIndexOf = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_assocIndexOf.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_assocIndexOf.js"(exports, module) {
     var eq = require_eq();
     function assocIndexOf(array, key) {
       var length = array.length;
@@ -5654,9 +5654,9 @@ var require_assocIndexOf = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_listCacheDelete.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_listCacheDelete.js
 var require_listCacheDelete = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_listCacheDelete.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_listCacheDelete.js"(exports, module) {
     var assocIndexOf = require_assocIndexOf();
     var arrayProto = Array.prototype;
     var splice = arrayProto.splice;
@@ -5678,9 +5678,9 @@ var require_listCacheDelete = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_listCacheGet.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_listCacheGet.js
 var require_listCacheGet = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_listCacheGet.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_listCacheGet.js"(exports, module) {
     var assocIndexOf = require_assocIndexOf();
     function listCacheGet(key) {
       var data = this.__data__, index = assocIndexOf(data, key);
@@ -5690,9 +5690,9 @@ var require_listCacheGet = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_listCacheHas.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_listCacheHas.js
 var require_listCacheHas = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_listCacheHas.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_listCacheHas.js"(exports, module) {
     var assocIndexOf = require_assocIndexOf();
     function listCacheHas(key) {
       return assocIndexOf(this.__data__, key) > -1;
@@ -5701,9 +5701,9 @@ var require_listCacheHas = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_listCacheSet.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_listCacheSet.js
 var require_listCacheSet = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_listCacheSet.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_listCacheSet.js"(exports, module) {
     var assocIndexOf = require_assocIndexOf();
     function listCacheSet(key, value) {
       var data = this.__data__, index = assocIndexOf(data, key);
@@ -5719,9 +5719,9 @@ var require_listCacheSet = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_ListCache.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_ListCache.js
 var require_ListCache = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_ListCache.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_ListCache.js"(exports, module) {
     var listCacheClear = require_listCacheClear();
     var listCacheDelete = require_listCacheDelete();
     var listCacheGet = require_listCacheGet();
@@ -5744,9 +5744,9 @@ var require_ListCache = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_stackClear.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_stackClear.js
 var require_stackClear = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_stackClear.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_stackClear.js"(exports, module) {
     var ListCache = require_ListCache();
     function stackClear() {
       this.__data__ = new ListCache();
@@ -5756,9 +5756,9 @@ var require_stackClear = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_stackDelete.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_stackDelete.js
 var require_stackDelete = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_stackDelete.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_stackDelete.js"(exports, module) {
     function stackDelete(key) {
       var data = this.__data__, result = data["delete"](key);
       this.size = data.size;
@@ -5768,9 +5768,9 @@ var require_stackDelete = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_stackGet.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_stackGet.js
 var require_stackGet = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_stackGet.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_stackGet.js"(exports, module) {
     function stackGet(key) {
       return this.__data__.get(key);
     }
@@ -5778,9 +5778,9 @@ var require_stackGet = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_stackHas.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_stackHas.js
 var require_stackHas = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_stackHas.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_stackHas.js"(exports, module) {
     function stackHas(key) {
       return this.__data__.has(key);
     }
@@ -5788,17 +5788,17 @@ var require_stackHas = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_freeGlobal.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_freeGlobal.js
 var require_freeGlobal = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_freeGlobal.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_freeGlobal.js"(exports, module) {
     var freeGlobal = typeof global == "object" && global && global.Object === Object && global;
     module.exports = freeGlobal;
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_root.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_root.js
 var require_root = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_root.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_root.js"(exports, module) {
     var freeGlobal = require_freeGlobal();
     var freeSelf = typeof self == "object" && self && self.Object === Object && self;
     var root = freeGlobal || freeSelf || Function("return this")();
@@ -5806,18 +5806,18 @@ var require_root = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_Symbol.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_Symbol.js
 var require_Symbol = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_Symbol.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_Symbol.js"(exports, module) {
     var root = require_root();
     var Symbol2 = root.Symbol;
     module.exports = Symbol2;
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_getRawTag.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_getRawTag.js
 var require_getRawTag = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_getRawTag.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_getRawTag.js"(exports, module) {
     var Symbol2 = require_Symbol();
     var objectProto = Object.prototype;
     var hasOwnProperty = objectProto.hasOwnProperty;
@@ -5844,9 +5844,9 @@ var require_getRawTag = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_objectToString.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_objectToString.js
 var require_objectToString = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_objectToString.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_objectToString.js"(exports, module) {
     var objectProto = Object.prototype;
     var nativeObjectToString = objectProto.toString;
     function objectToString(value) {
@@ -5856,9 +5856,9 @@ var require_objectToString = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseGetTag.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseGetTag.js
 var require_baseGetTag = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseGetTag.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseGetTag.js"(exports, module) {
     var Symbol2 = require_Symbol();
     var getRawTag = require_getRawTag();
     var objectToString = require_objectToString();
@@ -5875,9 +5875,9 @@ var require_baseGetTag = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/isObject.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/isObject.js
 var require_isObject = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/isObject.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/isObject.js"(exports, module) {
     function isObject(value) {
       var type = typeof value;
       return value != null && (type == "object" || type == "function");
@@ -5886,9 +5886,9 @@ var require_isObject = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/isFunction.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/isFunction.js
 var require_isFunction = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/isFunction.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/isFunction.js"(exports, module) {
     var baseGetTag = require_baseGetTag();
     var isObject = require_isObject();
     var asyncTag = "[object AsyncFunction]";
@@ -5906,18 +5906,18 @@ var require_isFunction = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_coreJsData.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_coreJsData.js
 var require_coreJsData = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_coreJsData.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_coreJsData.js"(exports, module) {
     var root = require_root();
     var coreJsData = root["__core-js_shared__"];
     module.exports = coreJsData;
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_isMasked.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_isMasked.js
 var require_isMasked = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_isMasked.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_isMasked.js"(exports, module) {
     var coreJsData = require_coreJsData();
     var maskSrcKey = (function() {
       var uid = /[^.]+$/.exec(coreJsData && coreJsData.keys && coreJsData.keys.IE_PROTO || "");
@@ -5930,9 +5930,9 @@ var require_isMasked = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_toSource.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_toSource.js
 var require_toSource = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_toSource.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_toSource.js"(exports, module) {
     var funcProto = Function.prototype;
     var funcToString = funcProto.toString;
     function toSource(func) {
@@ -5952,9 +5952,9 @@ var require_toSource = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseIsNative.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseIsNative.js
 var require_baseIsNative = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseIsNative.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseIsNative.js"(exports, module) {
     var isFunction = require_isFunction();
     var isMasked = require_isMasked();
     var isObject = require_isObject();
@@ -5979,9 +5979,9 @@ var require_baseIsNative = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_getValue.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_getValue.js
 var require_getValue = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_getValue.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_getValue.js"(exports, module) {
     function getValue(object, key) {
       return object == null ? void 0 : object[key];
     }
@@ -5989,9 +5989,9 @@ var require_getValue = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_getNative.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_getNative.js
 var require_getNative = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_getNative.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_getNative.js"(exports, module) {
     var baseIsNative = require_baseIsNative();
     var getValue = require_getValue();
     function getNative(object, key) {
@@ -6002,9 +6002,9 @@ var require_getNative = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_Map.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_Map.js
 var require_Map = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_Map.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_Map.js"(exports, module) {
     var getNative = require_getNative();
     var root = require_root();
     var Map2 = getNative(root, "Map");
@@ -6012,18 +6012,18 @@ var require_Map = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_nativeCreate.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_nativeCreate.js
 var require_nativeCreate = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_nativeCreate.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_nativeCreate.js"(exports, module) {
     var getNative = require_getNative();
     var nativeCreate = getNative(Object, "create");
     module.exports = nativeCreate;
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_hashClear.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_hashClear.js
 var require_hashClear = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_hashClear.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_hashClear.js"(exports, module) {
     var nativeCreate = require_nativeCreate();
     function hashClear() {
       this.__data__ = nativeCreate ? nativeCreate(null) : {};
@@ -6033,9 +6033,9 @@ var require_hashClear = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_hashDelete.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_hashDelete.js
 var require_hashDelete = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_hashDelete.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_hashDelete.js"(exports, module) {
     function hashDelete(key) {
       var result = this.has(key) && delete this.__data__[key];
       this.size -= result ? 1 : 0;
@@ -6045,9 +6045,9 @@ var require_hashDelete = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_hashGet.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_hashGet.js
 var require_hashGet = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_hashGet.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_hashGet.js"(exports, module) {
     var nativeCreate = require_nativeCreate();
     var HASH_UNDEFINED = "__lodash_hash_undefined__";
     var objectProto = Object.prototype;
@@ -6064,9 +6064,9 @@ var require_hashGet = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_hashHas.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_hashHas.js
 var require_hashHas = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_hashHas.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_hashHas.js"(exports, module) {
     var nativeCreate = require_nativeCreate();
     var objectProto = Object.prototype;
     var hasOwnProperty = objectProto.hasOwnProperty;
@@ -6078,9 +6078,9 @@ var require_hashHas = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_hashSet.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_hashSet.js
 var require_hashSet = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_hashSet.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_hashSet.js"(exports, module) {
     var nativeCreate = require_nativeCreate();
     var HASH_UNDEFINED = "__lodash_hash_undefined__";
     function hashSet(key, value) {
@@ -6093,9 +6093,9 @@ var require_hashSet = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_Hash.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_Hash.js
 var require_Hash = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_Hash.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_Hash.js"(exports, module) {
     var hashClear = require_hashClear();
     var hashDelete = require_hashDelete();
     var hashGet = require_hashGet();
@@ -6118,9 +6118,9 @@ var require_Hash = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_mapCacheClear.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_mapCacheClear.js
 var require_mapCacheClear = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_mapCacheClear.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_mapCacheClear.js"(exports, module) {
     var Hash = require_Hash();
     var ListCache = require_ListCache();
     var Map2 = require_Map();
@@ -6136,9 +6136,9 @@ var require_mapCacheClear = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_isKeyable.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_isKeyable.js
 var require_isKeyable = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_isKeyable.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_isKeyable.js"(exports, module) {
     function isKeyable(value) {
       var type = typeof value;
       return type == "string" || type == "number" || type == "symbol" || type == "boolean" ? value !== "__proto__" : value === null;
@@ -6147,9 +6147,9 @@ var require_isKeyable = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_getMapData.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_getMapData.js
 var require_getMapData = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_getMapData.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_getMapData.js"(exports, module) {
     var isKeyable = require_isKeyable();
     function getMapData(map, key) {
       var data = map.__data__;
@@ -6159,9 +6159,9 @@ var require_getMapData = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_mapCacheDelete.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_mapCacheDelete.js
 var require_mapCacheDelete = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_mapCacheDelete.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_mapCacheDelete.js"(exports, module) {
     var getMapData = require_getMapData();
     function mapCacheDelete(key) {
       var result = getMapData(this, key)["delete"](key);
@@ -6172,9 +6172,9 @@ var require_mapCacheDelete = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_mapCacheGet.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_mapCacheGet.js
 var require_mapCacheGet = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_mapCacheGet.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_mapCacheGet.js"(exports, module) {
     var getMapData = require_getMapData();
     function mapCacheGet(key) {
       return getMapData(this, key).get(key);
@@ -6183,9 +6183,9 @@ var require_mapCacheGet = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_mapCacheHas.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_mapCacheHas.js
 var require_mapCacheHas = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_mapCacheHas.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_mapCacheHas.js"(exports, module) {
     var getMapData = require_getMapData();
     function mapCacheHas(key) {
       return getMapData(this, key).has(key);
@@ -6194,9 +6194,9 @@ var require_mapCacheHas = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_mapCacheSet.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_mapCacheSet.js
 var require_mapCacheSet = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_mapCacheSet.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_mapCacheSet.js"(exports, module) {
     var getMapData = require_getMapData();
     function mapCacheSet(key, value) {
       var data = getMapData(this, key), size = data.size;
@@ -6208,9 +6208,9 @@ var require_mapCacheSet = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_MapCache.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_MapCache.js
 var require_MapCache = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_MapCache.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_MapCache.js"(exports, module) {
     var mapCacheClear = require_mapCacheClear();
     var mapCacheDelete = require_mapCacheDelete();
     var mapCacheGet = require_mapCacheGet();
@@ -6233,9 +6233,9 @@ var require_MapCache = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_stackSet.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_stackSet.js
 var require_stackSet = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_stackSet.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_stackSet.js"(exports, module) {
     var ListCache = require_ListCache();
     var Map2 = require_Map();
     var MapCache = require_MapCache();
@@ -6259,9 +6259,9 @@ var require_stackSet = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_Stack.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_Stack.js
 var require_Stack = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_Stack.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_Stack.js"(exports, module) {
     var ListCache = require_ListCache();
     var stackClear = require_stackClear();
     var stackDelete = require_stackDelete();
@@ -6281,9 +6281,9 @@ var require_Stack = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_setCacheAdd.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_setCacheAdd.js
 var require_setCacheAdd = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_setCacheAdd.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_setCacheAdd.js"(exports, module) {
     var HASH_UNDEFINED = "__lodash_hash_undefined__";
     function setCacheAdd(value) {
       this.__data__.set(value, HASH_UNDEFINED);
@@ -6293,9 +6293,9 @@ var require_setCacheAdd = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_setCacheHas.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_setCacheHas.js
 var require_setCacheHas = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_setCacheHas.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_setCacheHas.js"(exports, module) {
     function setCacheHas(value) {
       return this.__data__.has(value);
     }
@@ -6303,9 +6303,9 @@ var require_setCacheHas = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_SetCache.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_SetCache.js
 var require_SetCache = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_SetCache.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_SetCache.js"(exports, module) {
     var MapCache = require_MapCache();
     var setCacheAdd = require_setCacheAdd();
     var setCacheHas = require_setCacheHas();
@@ -6322,9 +6322,9 @@ var require_SetCache = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_arraySome.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_arraySome.js
 var require_arraySome = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_arraySome.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_arraySome.js"(exports, module) {
     function arraySome(array, predicate) {
       var index = -1, length = array == null ? 0 : array.length;
       while (++index < length) {
@@ -6338,9 +6338,9 @@ var require_arraySome = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_cacheHas.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_cacheHas.js
 var require_cacheHas = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_cacheHas.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_cacheHas.js"(exports, module) {
     function cacheHas(cache, key) {
       return cache.has(key);
     }
@@ -6348,9 +6348,9 @@ var require_cacheHas = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_equalArrays.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_equalArrays.js
 var require_equalArrays = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_equalArrays.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_equalArrays.js"(exports, module) {
     var SetCache = require_SetCache();
     var arraySome = require_arraySome();
     var cacheHas = require_cacheHas();
@@ -6403,18 +6403,18 @@ var require_equalArrays = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_Uint8Array.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_Uint8Array.js
 var require_Uint8Array = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_Uint8Array.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_Uint8Array.js"(exports, module) {
     var root = require_root();
     var Uint8Array2 = root.Uint8Array;
     module.exports = Uint8Array2;
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_mapToArray.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_mapToArray.js
 var require_mapToArray = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_mapToArray.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_mapToArray.js"(exports, module) {
     function mapToArray(map) {
       var index = -1, result = Array(map.size);
       map.forEach(function(value, key) {
@@ -6426,9 +6426,9 @@ var require_mapToArray = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_setToArray.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_setToArray.js
 var require_setToArray = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_setToArray.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_setToArray.js"(exports, module) {
     function setToArray(set) {
       var index = -1, result = Array(set.size);
       set.forEach(function(value) {
@@ -6440,9 +6440,9 @@ var require_setToArray = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_equalByTag.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_equalByTag.js
 var require_equalByTag = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_equalByTag.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_equalByTag.js"(exports, module) {
     var Symbol2 = require_Symbol();
     var Uint8Array2 = require_Uint8Array();
     var eq = require_eq();
@@ -6514,9 +6514,9 @@ var require_equalByTag = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_arrayPush.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_arrayPush.js
 var require_arrayPush = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_arrayPush.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_arrayPush.js"(exports, module) {
     function arrayPush(array, values) {
       var index = -1, length = values.length, offset = array.length;
       while (++index < length) {
@@ -6528,17 +6528,17 @@ var require_arrayPush = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/isArray.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/isArray.js
 var require_isArray = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/isArray.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/isArray.js"(exports, module) {
     var isArray = Array.isArray;
     module.exports = isArray;
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseGetAllKeys.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseGetAllKeys.js
 var require_baseGetAllKeys = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseGetAllKeys.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseGetAllKeys.js"(exports, module) {
     var arrayPush = require_arrayPush();
     var isArray = require_isArray();
     function baseGetAllKeys(object, keysFunc, symbolsFunc) {
@@ -6549,9 +6549,9 @@ var require_baseGetAllKeys = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_arrayFilter.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_arrayFilter.js
 var require_arrayFilter = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_arrayFilter.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_arrayFilter.js"(exports, module) {
     function arrayFilter(array, predicate) {
       var index = -1, length = array == null ? 0 : array.length, resIndex = 0, result = [];
       while (++index < length) {
@@ -6566,9 +6566,9 @@ var require_arrayFilter = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/stubArray.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/stubArray.js
 var require_stubArray = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/stubArray.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/stubArray.js"(exports, module) {
     function stubArray() {
       return [];
     }
@@ -6576,9 +6576,9 @@ var require_stubArray = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_getSymbols.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_getSymbols.js
 var require_getSymbols = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_getSymbols.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_getSymbols.js"(exports, module) {
     var arrayFilter = require_arrayFilter();
     var stubArray = require_stubArray();
     var objectProto = Object.prototype;
@@ -6597,9 +6597,9 @@ var require_getSymbols = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseTimes.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseTimes.js
 var require_baseTimes = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseTimes.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseTimes.js"(exports, module) {
     function baseTimes(n, iteratee) {
       var index = -1, result = Array(n);
       while (++index < n) {
@@ -6611,9 +6611,9 @@ var require_baseTimes = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/isObjectLike.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/isObjectLike.js
 var require_isObjectLike = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/isObjectLike.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/isObjectLike.js"(exports, module) {
     function isObjectLike(value) {
       return value != null && typeof value == "object";
     }
@@ -6621,9 +6621,9 @@ var require_isObjectLike = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseIsArguments.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseIsArguments.js
 var require_baseIsArguments = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseIsArguments.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseIsArguments.js"(exports, module) {
     var baseGetTag = require_baseGetTag();
     var isObjectLike = require_isObjectLike();
     var argsTag = "[object Arguments]";
@@ -6634,9 +6634,9 @@ var require_baseIsArguments = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/isArguments.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/isArguments.js
 var require_isArguments = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/isArguments.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/isArguments.js"(exports, module) {
     var baseIsArguments = require_baseIsArguments();
     var isObjectLike = require_isObjectLike();
     var objectProto = Object.prototype;
@@ -6651,9 +6651,9 @@ var require_isArguments = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/stubFalse.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/stubFalse.js
 var require_stubFalse = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/stubFalse.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/stubFalse.js"(exports, module) {
     function stubFalse() {
       return false;
     }
@@ -6661,9 +6661,9 @@ var require_stubFalse = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/isBuffer.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/isBuffer.js
 var require_isBuffer = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/isBuffer.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/isBuffer.js"(exports, module) {
     var root = require_root();
     var stubFalse = require_stubFalse();
     var freeExports = typeof exports == "object" && exports && !exports.nodeType && exports;
@@ -6676,9 +6676,9 @@ var require_isBuffer = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_isIndex.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_isIndex.js
 var require_isIndex = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_isIndex.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_isIndex.js"(exports, module) {
     var MAX_SAFE_INTEGER = 9007199254740991;
     var reIsUint = /^(?:0|[1-9]\d*)$/;
     function isIndex(value, length) {
@@ -6690,9 +6690,9 @@ var require_isIndex = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/isLength.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/isLength.js
 var require_isLength = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/isLength.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/isLength.js"(exports, module) {
     var MAX_SAFE_INTEGER = 9007199254740991;
     function isLength(value) {
       return typeof value == "number" && value > -1 && value % 1 == 0 && value <= MAX_SAFE_INTEGER;
@@ -6701,9 +6701,9 @@ var require_isLength = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseIsTypedArray.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseIsTypedArray.js
 var require_baseIsTypedArray = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseIsTypedArray.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseIsTypedArray.js"(exports, module) {
     var baseGetTag = require_baseGetTag();
     var isLength = require_isLength();
     var isObjectLike = require_isObjectLike();
@@ -6741,9 +6741,9 @@ var require_baseIsTypedArray = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseUnary.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseUnary.js
 var require_baseUnary = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseUnary.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseUnary.js"(exports, module) {
     function baseUnary(func) {
       return function(value) {
         return func(value);
@@ -6753,9 +6753,9 @@ var require_baseUnary = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_nodeUtil.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_nodeUtil.js
 var require_nodeUtil = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_nodeUtil.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_nodeUtil.js"(exports, module) {
     var freeGlobal = require_freeGlobal();
     var freeExports = typeof exports == "object" && exports && !exports.nodeType && exports;
     var freeModule = freeExports && typeof module == "object" && module && !module.nodeType && module;
@@ -6775,9 +6775,9 @@ var require_nodeUtil = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/isTypedArray.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/isTypedArray.js
 var require_isTypedArray = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/isTypedArray.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/isTypedArray.js"(exports, module) {
     var baseIsTypedArray = require_baseIsTypedArray();
     var baseUnary = require_baseUnary();
     var nodeUtil = require_nodeUtil();
@@ -6787,9 +6787,9 @@ var require_isTypedArray = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_arrayLikeKeys.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_arrayLikeKeys.js
 var require_arrayLikeKeys = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_arrayLikeKeys.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_arrayLikeKeys.js"(exports, module) {
     var baseTimes = require_baseTimes();
     var isArguments = require_isArguments();
     var isArray = require_isArray();
@@ -6815,9 +6815,9 @@ var require_arrayLikeKeys = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_isPrototype.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_isPrototype.js
 var require_isPrototype = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_isPrototype.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_isPrototype.js"(exports, module) {
     var objectProto = Object.prototype;
     function isPrototype(value) {
       var Ctor = value && value.constructor, proto = typeof Ctor == "function" && Ctor.prototype || objectProto;
@@ -6827,9 +6827,9 @@ var require_isPrototype = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_overArg.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_overArg.js
 var require_overArg = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_overArg.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_overArg.js"(exports, module) {
     function overArg(func, transform) {
       return function(arg) {
         return func(transform(arg));
@@ -6839,18 +6839,18 @@ var require_overArg = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_nativeKeys.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_nativeKeys.js
 var require_nativeKeys = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_nativeKeys.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_nativeKeys.js"(exports, module) {
     var overArg = require_overArg();
     var nativeKeys = overArg(Object.keys, Object);
     module.exports = nativeKeys;
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseKeys.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseKeys.js
 var require_baseKeys = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseKeys.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseKeys.js"(exports, module) {
     var isPrototype = require_isPrototype();
     var nativeKeys = require_nativeKeys();
     var objectProto = Object.prototype;
@@ -6871,9 +6871,9 @@ var require_baseKeys = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/isArrayLike.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/isArrayLike.js
 var require_isArrayLike = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/isArrayLike.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/isArrayLike.js"(exports, module) {
     var isFunction = require_isFunction();
     var isLength = require_isLength();
     function isArrayLike(value) {
@@ -6883,9 +6883,9 @@ var require_isArrayLike = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/keys.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/keys.js
 var require_keys = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/keys.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/keys.js"(exports, module) {
     var arrayLikeKeys = require_arrayLikeKeys();
     var baseKeys = require_baseKeys();
     var isArrayLike = require_isArrayLike();
@@ -6896,9 +6896,9 @@ var require_keys = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_getAllKeys.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_getAllKeys.js
 var require_getAllKeys = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_getAllKeys.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_getAllKeys.js"(exports, module) {
     var baseGetAllKeys = require_baseGetAllKeys();
     var getSymbols = require_getSymbols();
     var keys = require_keys();
@@ -6909,9 +6909,9 @@ var require_getAllKeys = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_equalObjects.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_equalObjects.js
 var require_equalObjects = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_equalObjects.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_equalObjects.js"(exports, module) {
     var getAllKeys = require_getAllKeys();
     var COMPARE_PARTIAL_FLAG = 1;
     var objectProto = Object.prototype;
@@ -6963,9 +6963,9 @@ var require_equalObjects = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_DataView.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_DataView.js
 var require_DataView = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_DataView.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_DataView.js"(exports, module) {
     var getNative = require_getNative();
     var root = require_root();
     var DataView = getNative(root, "DataView");
@@ -6973,9 +6973,9 @@ var require_DataView = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_Promise.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_Promise.js
 var require_Promise = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_Promise.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_Promise.js"(exports, module) {
     var getNative = require_getNative();
     var root = require_root();
     var Promise2 = getNative(root, "Promise");
@@ -6983,9 +6983,9 @@ var require_Promise = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_Set.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_Set.js
 var require_Set = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_Set.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_Set.js"(exports, module) {
     var getNative = require_getNative();
     var root = require_root();
     var Set2 = getNative(root, "Set");
@@ -6993,9 +6993,9 @@ var require_Set = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_WeakMap.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_WeakMap.js
 var require_WeakMap = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_WeakMap.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_WeakMap.js"(exports, module) {
     var getNative = require_getNative();
     var root = require_root();
     var WeakMap2 = getNative(root, "WeakMap");
@@ -7003,9 +7003,9 @@ var require_WeakMap = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_getTag.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_getTag.js
 var require_getTag = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_getTag.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_getTag.js"(exports, module) {
     var DataView = require_DataView();
     var Map2 = require_Map();
     var Promise2 = require_Promise();
@@ -7049,9 +7049,9 @@ var require_getTag = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseIsEqualDeep.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseIsEqualDeep.js
 var require_baseIsEqualDeep = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseIsEqualDeep.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseIsEqualDeep.js"(exports, module) {
     var Stack = require_Stack();
     var equalArrays = require_equalArrays();
     var equalByTag = require_equalByTag();
@@ -7100,9 +7100,9 @@ var require_baseIsEqualDeep = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseIsEqual.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseIsEqual.js
 var require_baseIsEqual = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseIsEqual.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseIsEqual.js"(exports, module) {
     var baseIsEqualDeep = require_baseIsEqualDeep();
     var isObjectLike = require_isObjectLike();
     function baseIsEqual(value, other, bitmask, customizer, stack) {
@@ -7118,9 +7118,9 @@ var require_baseIsEqual = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseIsMatch.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseIsMatch.js
 var require_baseIsMatch = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseIsMatch.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseIsMatch.js"(exports, module) {
     var Stack = require_Stack();
     var baseIsEqual = require_baseIsEqual();
     var COMPARE_PARTIAL_FLAG = 1;
@@ -7160,9 +7160,9 @@ var require_baseIsMatch = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_isStrictComparable.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_isStrictComparable.js
 var require_isStrictComparable = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_isStrictComparable.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_isStrictComparable.js"(exports, module) {
     var isObject = require_isObject();
     function isStrictComparable(value) {
       return value === value && !isObject(value);
@@ -7171,9 +7171,9 @@ var require_isStrictComparable = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_getMatchData.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_getMatchData.js
 var require_getMatchData = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_getMatchData.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_getMatchData.js"(exports, module) {
     var isStrictComparable = require_isStrictComparable();
     var keys = require_keys();
     function getMatchData(object) {
@@ -7188,9 +7188,9 @@ var require_getMatchData = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_matchesStrictComparable.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_matchesStrictComparable.js
 var require_matchesStrictComparable = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_matchesStrictComparable.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_matchesStrictComparable.js"(exports, module) {
     function matchesStrictComparable(key, srcValue) {
       return function(object) {
         if (object == null) {
@@ -7203,9 +7203,9 @@ var require_matchesStrictComparable = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseMatches.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseMatches.js
 var require_baseMatches = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseMatches.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseMatches.js"(exports, module) {
     var baseIsMatch = require_baseIsMatch();
     var getMatchData = require_getMatchData();
     var matchesStrictComparable = require_matchesStrictComparable();
@@ -7222,9 +7222,9 @@ var require_baseMatches = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/isSymbol.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/isSymbol.js
 var require_isSymbol = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/isSymbol.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/isSymbol.js"(exports, module) {
     var baseGetTag = require_baseGetTag();
     var isObjectLike = require_isObjectLike();
     var symbolTag = "[object Symbol]";
@@ -7235,9 +7235,9 @@ var require_isSymbol = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_isKey.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_isKey.js
 var require_isKey = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_isKey.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_isKey.js"(exports, module) {
     var isArray = require_isArray();
     var isSymbol = require_isSymbol();
     var reIsDeepProp = /\.|\[(?:[^[\]]*|(["'])(?:(?!\1)[^\\]|\\.)*?\1)\]/;
@@ -7256,9 +7256,9 @@ var require_isKey = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/memoize.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/memoize.js
 var require_memoize = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/memoize.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/memoize.js"(exports, module) {
     var MapCache = require_MapCache();
     var FUNC_ERROR_TEXT = "Expected a function";
     function memoize(func, resolver) {
@@ -7282,9 +7282,9 @@ var require_memoize = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_memoizeCapped.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_memoizeCapped.js
 var require_memoizeCapped = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_memoizeCapped.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_memoizeCapped.js"(exports, module) {
     var memoize = require_memoize();
     var MAX_MEMOIZE_SIZE = 500;
     function memoizeCapped(func) {
@@ -7301,9 +7301,9 @@ var require_memoizeCapped = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_stringToPath.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_stringToPath.js
 var require_stringToPath = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_stringToPath.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_stringToPath.js"(exports, module) {
     var memoizeCapped = require_memoizeCapped();
     var rePropName = /[^.[\]]+|\[(?:(-?\d+(?:\.\d+)?)|(["'])((?:(?!\2)[^\\]|\\.)*?)\2)\]|(?=(?:\.|\[\])(?:\.|\[\]|$))/g;
     var reEscapeChar = /\\(\\)?/g;
@@ -7321,9 +7321,9 @@ var require_stringToPath = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_arrayMap.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_arrayMap.js
 var require_arrayMap = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_arrayMap.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_arrayMap.js"(exports, module) {
     function arrayMap(array, iteratee) {
       var index = -1, length = array == null ? 0 : array.length, result = Array(length);
       while (++index < length) {
@@ -7335,9 +7335,9 @@ var require_arrayMap = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseToString.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseToString.js
 var require_baseToString = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseToString.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseToString.js"(exports, module) {
     var Symbol2 = require_Symbol();
     var arrayMap = require_arrayMap();
     var isArray = require_isArray();
@@ -7362,9 +7362,9 @@ var require_baseToString = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/toString.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/toString.js
 var require_toString = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/toString.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/toString.js"(exports, module) {
     var baseToString = require_baseToString();
     function toString(value) {
       return value == null ? "" : baseToString(value);
@@ -7373,9 +7373,9 @@ var require_toString = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_castPath.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_castPath.js
 var require_castPath = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_castPath.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_castPath.js"(exports, module) {
     var isArray = require_isArray();
     var isKey = require_isKey();
     var stringToPath = require_stringToPath();
@@ -7390,9 +7390,9 @@ var require_castPath = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_toKey.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_toKey.js
 var require_toKey = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_toKey.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_toKey.js"(exports, module) {
     var isSymbol = require_isSymbol();
     var INFINITY = 1 / 0;
     function toKey(value) {
@@ -7406,9 +7406,9 @@ var require_toKey = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseGet.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseGet.js
 var require_baseGet = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseGet.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseGet.js"(exports, module) {
     var castPath = require_castPath();
     var toKey = require_toKey();
     function baseGet(object, path) {
@@ -7423,9 +7423,9 @@ var require_baseGet = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/get.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/get.js
 var require_get = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/get.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/get.js"(exports, module) {
     var baseGet = require_baseGet();
     function get(object, path, defaultValue) {
       var result = object == null ? void 0 : baseGet(object, path);
@@ -7435,9 +7435,9 @@ var require_get = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseHasIn.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseHasIn.js
 var require_baseHasIn = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseHasIn.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseHasIn.js"(exports, module) {
     function baseHasIn(object, key) {
       return object != null && key in Object(object);
     }
@@ -7445,9 +7445,9 @@ var require_baseHasIn = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_hasPath.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_hasPath.js
 var require_hasPath = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_hasPath.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_hasPath.js"(exports, module) {
     var castPath = require_castPath();
     var isArguments = require_isArguments();
     var isArray = require_isArray();
@@ -7474,9 +7474,9 @@ var require_hasPath = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/hasIn.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/hasIn.js
 var require_hasIn = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/hasIn.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/hasIn.js"(exports, module) {
     var baseHasIn = require_baseHasIn();
     var hasPath = require_hasPath();
     function hasIn(object, path) {
@@ -7486,9 +7486,9 @@ var require_hasIn = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseMatchesProperty.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseMatchesProperty.js
 var require_baseMatchesProperty = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseMatchesProperty.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseMatchesProperty.js"(exports, module) {
     var baseIsEqual = require_baseIsEqual();
     var get = require_get();
     var hasIn = require_hasIn();
@@ -7511,9 +7511,9 @@ var require_baseMatchesProperty = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/identity.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/identity.js
 var require_identity = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/identity.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/identity.js"(exports, module) {
     function identity(value) {
       return value;
     }
@@ -7521,9 +7521,9 @@ var require_identity = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseProperty.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseProperty.js
 var require_baseProperty = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseProperty.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseProperty.js"(exports, module) {
     function baseProperty(key) {
       return function(object) {
         return object == null ? void 0 : object[key];
@@ -7533,9 +7533,9 @@ var require_baseProperty = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_basePropertyDeep.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_basePropertyDeep.js
 var require_basePropertyDeep = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_basePropertyDeep.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_basePropertyDeep.js"(exports, module) {
     var baseGet = require_baseGet();
     function basePropertyDeep(path) {
       return function(object) {
@@ -7546,9 +7546,9 @@ var require_basePropertyDeep = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/property.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/property.js
 var require_property = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/property.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/property.js"(exports, module) {
     var baseProperty = require_baseProperty();
     var basePropertyDeep = require_basePropertyDeep();
     var isKey = require_isKey();
@@ -7560,9 +7560,9 @@ var require_property = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseIteratee.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseIteratee.js
 var require_baseIteratee = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseIteratee.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseIteratee.js"(exports, module) {
     var baseMatches = require_baseMatches();
     var baseMatchesProperty = require_baseMatchesProperty();
     var identity = require_identity();
@@ -7584,9 +7584,9 @@ var require_baseIteratee = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseSortedIndexBy.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseSortedIndexBy.js
 var require_baseSortedIndexBy = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseSortedIndexBy.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseSortedIndexBy.js"(exports, module) {
     var isSymbol = require_isSymbol();
     var MAX_ARRAY_LENGTH = 4294967295;
     var MAX_ARRAY_INDEX = MAX_ARRAY_LENGTH - 1;
@@ -7626,9 +7626,9 @@ var require_baseSortedIndexBy = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/sortedIndexBy.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/sortedIndexBy.js
 var require_sortedIndexBy = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/sortedIndexBy.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/sortedIndexBy.js"(exports, module) {
     var baseIteratee = require_baseIteratee();
     var baseSortedIndexBy = require_baseSortedIndexBy();
     function sortedIndexBy(array, value, iteratee) {
@@ -7638,9 +7638,9 @@ var require_sortedIndexBy = __commonJS({
   }
 });
 
-// node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/sketch/topk.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/sketch/topk.js
 var require_topk = __commonJS({
-  "node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/sketch/topk.js"(exports) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/sketch/topk.js"(exports) {
     "use strict";
     var __extends = exports && exports.__extends || /* @__PURE__ */ (function() {
       var extendStatics = function(d, b) {
@@ -7945,9 +7945,9 @@ var require_topk = __commonJS({
   }
 });
 
-// node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/sketch/min-hash.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/sketch/min-hash.js
 var require_min_hash = __commonJS({
-  "node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/sketch/min-hash.js"(exports) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/sketch/min-hash.js"(exports) {
     "use strict";
     var __extends = exports && exports.__extends || /* @__PURE__ */ (function() {
       var extendStatics = function(d, b) {
@@ -8089,9 +8089,9 @@ var require_min_hash = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseRandom.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseRandom.js
 var require_baseRandom = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseRandom.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseRandom.js"(exports, module) {
     var nativeFloor = Math.floor;
     var nativeRandom = Math.random;
     function baseRandom(lower, upper) {
@@ -8101,9 +8101,9 @@ var require_baseRandom = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_isIterateeCall.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_isIterateeCall.js
 var require_isIterateeCall = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_isIterateeCall.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_isIterateeCall.js"(exports, module) {
     var eq = require_eq();
     var isArrayLike = require_isArrayLike();
     var isIndex = require_isIndex();
@@ -8122,9 +8122,9 @@ var require_isIterateeCall = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_trimmedEndIndex.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_trimmedEndIndex.js
 var require_trimmedEndIndex = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_trimmedEndIndex.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_trimmedEndIndex.js"(exports, module) {
     var reWhitespace = /\s/;
     function trimmedEndIndex(string) {
       var index = string.length;
@@ -8136,9 +8136,9 @@ var require_trimmedEndIndex = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseTrim.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseTrim.js
 var require_baseTrim = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseTrim.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseTrim.js"(exports, module) {
     var trimmedEndIndex = require_trimmedEndIndex();
     var reTrimStart = /^\s+/;
     function baseTrim(string) {
@@ -8148,9 +8148,9 @@ var require_baseTrim = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/toNumber.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/toNumber.js
 var require_toNumber = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/toNumber.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/toNumber.js"(exports, module) {
     var baseTrim = require_baseTrim();
     var isObject = require_isObject();
     var isSymbol = require_isSymbol();
@@ -8181,9 +8181,9 @@ var require_toNumber = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/toFinite.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/toFinite.js
 var require_toFinite = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/toFinite.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/toFinite.js"(exports, module) {
     var toNumber = require_toNumber();
     var INFINITY = 1 / 0;
     var MAX_INTEGER = 17976931348623157e292;
@@ -8202,9 +8202,9 @@ var require_toFinite = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/random.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/random.js
 var require_random = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/random.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/random.js"(exports, module) {
     var baseRandom = require_baseRandom();
     var isIterateeCall = require_isIterateeCall();
     var toFinite = require_toFinite();
@@ -8251,9 +8251,9 @@ var require_random = __commonJS({
   }
 });
 
-// node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/sketch/min-hash-factory.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/sketch/min-hash-factory.js
 var require_min_hash_factory = __commonJS({
-  "node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/sketch/min-hash-factory.js"(exports) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/sketch/min-hash-factory.js"(exports) {
     "use strict";
     var __importDefault = exports && exports.__importDefault || function(mod) {
       return mod && mod.__esModule ? mod : { "default": mod };
@@ -8309,9 +8309,9 @@ var require_min_hash_factory = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseFindIndex.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseFindIndex.js
 var require_baseFindIndex = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseFindIndex.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseFindIndex.js"(exports, module) {
     function baseFindIndex(array, predicate, fromIndex, fromRight) {
       var length = array.length, index = fromIndex + (fromRight ? 1 : -1);
       while (fromRight ? index-- : ++index < length) {
@@ -8325,9 +8325,9 @@ var require_baseFindIndex = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseIsNaN.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseIsNaN.js
 var require_baseIsNaN = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseIsNaN.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseIsNaN.js"(exports, module) {
     function baseIsNaN(value) {
       return value !== value;
     }
@@ -8335,9 +8335,9 @@ var require_baseIsNaN = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_strictIndexOf.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_strictIndexOf.js
 var require_strictIndexOf = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_strictIndexOf.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_strictIndexOf.js"(exports, module) {
     function strictIndexOf(array, value, fromIndex) {
       var index = fromIndex - 1, length = array.length;
       while (++index < length) {
@@ -8351,9 +8351,9 @@ var require_strictIndexOf = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseIndexOf.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseIndexOf.js
 var require_baseIndexOf = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseIndexOf.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_baseIndexOf.js"(exports, module) {
     var baseFindIndex = require_baseFindIndex();
     var baseIsNaN = require_baseIsNaN();
     var strictIndexOf = require_strictIndexOf();
@@ -8364,9 +8364,9 @@ var require_baseIndexOf = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/toInteger.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/toInteger.js
 var require_toInteger = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/toInteger.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/toInteger.js"(exports, module) {
     var toFinite = require_toFinite();
     function toInteger(value) {
       var result = toFinite(value), remainder = result % 1;
@@ -8376,9 +8376,9 @@ var require_toInteger = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/indexOf.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/indexOf.js
 var require_indexOf = __commonJS({
-  "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/indexOf.js"(exports, module) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/indexOf.js"(exports, module) {
     var baseIndexOf = require_baseIndexOf();
     var toInteger = require_toInteger();
     var nativeMax = Math.max;
@@ -8397,9 +8397,9 @@ var require_indexOf = __commonJS({
   }
 });
 
-// node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/cuckoo/bucket.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/cuckoo/bucket.js
 var require_bucket = __commonJS({
-  "node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/cuckoo/bucket.js"(exports) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/cuckoo/bucket.js"(exports) {
     "use strict";
     var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
@@ -8560,9 +8560,9 @@ var require_bucket = __commonJS({
   }
 });
 
-// node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/cuckoo/cuckoo-filter.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/cuckoo/cuckoo-filter.js
 var require_cuckoo_filter = __commonJS({
-  "node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/cuckoo/cuckoo-filter.js"(exports) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/cuckoo/cuckoo-filter.js"(exports) {
     "use strict";
     var __extends = exports && exports.__extends || /* @__PURE__ */ (function() {
       var extendStatics = function(d, b) {
@@ -8855,9 +8855,9 @@ var require_cuckoo_filter = __commonJS({
   }
 });
 
-// node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/iblt/cell.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/iblt/cell.js
 var require_cell = __commonJS({
-  "node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/iblt/cell.js"(exports) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/iblt/cell.js"(exports) {
     "use strict";
     var __extends = exports && exports.__extends || /* @__PURE__ */ (function() {
       var extendStatics = function(d, b) {
@@ -9008,9 +9008,9 @@ var require_cell = __commonJS({
   }
 });
 
-// node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/iblt/invertible-bloom-lookup-tables.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/iblt/invertible-bloom-lookup-tables.js
 var require_invertible_bloom_lookup_tables = __commonJS({
-  "node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/iblt/invertible-bloom-lookup-tables.js"(exports) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/iblt/invertible-bloom-lookup-tables.js"(exports) {
     "use strict";
     var __extends = exports && exports.__extends || /* @__PURE__ */ (function() {
       var extendStatics = function(d, b) {
@@ -9399,9 +9399,9 @@ var require_invertible_bloom_lookup_tables = __commonJS({
   }
 });
 
-// node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/hashing/deprecated_hashing.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/hashing/deprecated_hashing.js
 var require_deprecated_hashing = __commonJS({
-  "node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/hashing/deprecated_hashing.js"(exports) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/hashing/deprecated_hashing.js"(exports) {
     "use strict";
     var __extends = exports && exports.__extends || /* @__PURE__ */ (function() {
       var extendStatics = function(d, b) {
@@ -9473,9 +9473,9 @@ var require_deprecated_hashing = __commonJS({
   }
 });
 
-// node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/bloom/scalable-bloom-filter.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/bloom/scalable-bloom-filter.js
 var require_scalable_bloom_filter = __commonJS({
-  "node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/bloom/scalable-bloom-filter.js"(exports) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/bloom/scalable-bloom-filter.js"(exports) {
     "use strict";
     var __extends = exports && exports.__extends || /* @__PURE__ */ (function() {
       var extendStatics = function(d, b) {
@@ -9652,9 +9652,9 @@ var require_scalable_bloom_filter = __commonJS({
   }
 });
 
-// node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/api.js
+// ../../dsh-experiment/token-opt/node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/api.js
 var require_api = __commonJS({
-  "node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/api.js"(exports) {
+  "../../dsh-experiment/token-opt/node_modules/.pnpm/bloom-filters@3.0.4/node_modules/bloom-filters/dist/api.js"(exports) {
     "use strict";
     var __importDefault = exports && exports.__importDefault || function(mod) {
       return mod && mod.__esModule ? mod : { "default": mod };
@@ -9732,9 +9732,40 @@ var require_api = __commonJS({
   }
 });
 
-// plugins/dedup-exact/index.ts
+// shared/result.ts
+function isModelFacing(exec, result, decision) {
+  return decision.kind === "accept" && !Object.hasOwn(decision, "value") && exec.parent === void 0 && !result.isError;
+}
+function resultText(result, decision) {
+  const content = decision.content ?? result.content;
+  if (content.length === 0 || !content.every((block) => block.type === "text")) return void 0;
+  return content.map((block) => block.type === "text" ? block.text : "").join("");
+}
+function withText(decision, text) {
+  return { kind: "accept", content: [{ type: "text", text }], ...decision.additionalContexts === void 0 ? {} : { additionalContexts: decision.additionalContexts } };
+}
+function perSession(plugin, make) {
+  const states = /* @__PURE__ */ new WeakMap();
+  return (exec) => {
+    const session = exec.agent?.session;
+    if (session === void 0) throw new Error(`${plugin}: no session for ${exec.name} ${exec.callId}`);
+    let state = states.get(session);
+    if (state === void 0) {
+      state = make(session);
+      states.set(session, state);
+    }
+    return state;
+  };
+}
+
+// shared/stats.ts
 import { appendFileSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
+function statsWriter(plugin, statsFile) {
+  mkdirSync(dirname(statsFile), { recursive: true });
+  return (fields) => appendFileSync(statsFile, `${JSON.stringify({ plugin, ...fields })}
+`);
+}
 
 // plugins/dedup-exact/core.ts
 var import_bloom_filters = __toESM(require_api(), 1);
@@ -9777,38 +9808,21 @@ function apply(ctx, config) {
   if (!Number.isInteger(minChars) || minChars < 1) throw new Error(`dedup-exact: minChars must be a positive integer (got ${minChars})`);
   if (!Number.isInteger(bloomCapacity) || bloomCapacity < 1) throw new Error(`dedup-exact: bloomCapacity must be a positive integer (got ${bloomCapacity})`);
   if (!(bloomErrorRate > 0 && bloomErrorRate < 1)) throw new Error(`dedup-exact: bloomErrorRate must be in (0, 1) (got ${bloomErrorRate})`);
-  mkdirSync(dirname(config.statsFile), { recursive: true });
-  const sessions = /* @__PURE__ */ new Map();
+  const stat = statsWriter("dedup-exact", config.statsFile);
+  const indexOf = perSession("dedup-exact", () => new ExactIndex({ index: config.index, bloomCapacity, bloomErrorRate }));
   ctx.on("tools/post-execute", async (exec, result, next) => {
     const decision = await next();
-    if (decision.kind !== "accept" || Object.hasOwn(decision, "value") || exec.parent !== void 0 || result.isError) return decision;
-    const content = decision.content ?? result.content;
-    if (content.length === 0 || !content.every((block) => block.type === "text")) return decision;
-    const text = content.map((block) => block.type === "text" ? block.text : "").join("");
-    if (text.length < minChars) return decision;
-    const sessionId = exec.agent?.session.header.id;
-    if (sessionId === void 0) throw new Error(`dedup-exact: no session id for ${exec.name} ${exec.callId}`);
-    let index = sessions.get(sessionId);
-    if (index === void 0) {
-      index = new ExactIndex({ index: config.index, bloomCapacity, bloomErrorRate });
-      sessions.set(sessionId, index);
-    }
+    if (!isModelFacing(exec, result, decision)) return decision;
+    const text = resultText(result, decision);
+    if (text === void 0 || text.length < minChars) return decision;
     const start = performance.now();
-    const check = index.check(text, { callId: exec.callId, toolName: exec.name });
+    const check = indexOf(exec).check(text, { callId: exec.callId, toolName: exec.name });
     const micros = Math.round((performance.now() - start) * 1e3);
     const reference = check.ref === void 0 ? void 0 : referenceText(check.ref);
     const savedChars = reference === void 0 ? 0 : Math.max(0, text.length - reference.length);
-    appendFileSync(config.statsFile, JSON.stringify({
-      plugin: "dedup-exact",
-      event: check.decision,
-      callId: exec.callId,
-      tool: exec.name,
-      chars: text.length,
-      savedChars,
-      micros
-    }) + "\n");
+    stat({ event: check.decision, callId: exec.callId, tool: exec.name, chars: text.length, savedChars, micros });
     if (reference === void 0 || savedChars === 0) return decision;
-    return { kind: "accept", content: [{ type: "text", text: reference }], ...decision.additionalContexts === void 0 ? {} : { additionalContexts: decision.additionalContexts } };
+    return withText(decision, reference);
   });
 }
 export {

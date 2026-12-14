@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { FILL_VALUE, fillDropped, trimSchema, validateDropParams } from './core.ts'
+import { FILL_VALUE, fillDropped, paramsFor, parseConfig, trimSchema } from './core.ts'
 import type { SchemaLike } from './core.ts'
 
 const drop = ['sandbox_permissions', 'justification']
@@ -20,18 +20,19 @@ const bash = (): SchemaLike => ({
 
 describe('trimSchema', () => {
   it('removes the properties and their required entries', () => {
-    const { schema, dropped, savedChars } = trimSchema(bash(), drop)
+    const { schema, dropped, chars, newChars } = trimSchema(bash(), drop)
     expect(schema.parameters).toEqual({ type: 'object', properties: { command: { type: 'string' } }, required: ['command'], additionalProperties: false })
     expect(dropped).toEqual(drop)
-    expect(savedChars).toBe(JSON.stringify(bash()).length - JSON.stringify(schema).length)
-    expect(savedChars).toBeGreaterThan(0)
+    expect(chars).toBe(JSON.stringify(bash()).length)
+    expect(newChars).toBe(JSON.stringify(schema).length)
+    expect(newChars).toBeLessThan(chars)
   })
 
   it('leaves a schema without them as the same object', () => {
     const plain: SchemaLike = { name: 'read', description: 'd', parameters: { type: 'object', properties: { path: { type: 'string' } } } }
     const result = trimSchema(plain, drop)
     expect(result.schema).toBe(plain)
-    expect(result).toMatchObject({ dropped: [], savedChars: 0 })
+    expect(result).toMatchObject({ dropped: [], chars: JSON.stringify(plain).length, newChars: JSON.stringify(plain).length })
   })
 
   it('does not mutate its input', () => {
@@ -55,9 +56,36 @@ describe('trimSchema', () => {
   })
 })
 
-describe('validateDropParams', () => {
-  it('rejects a missing, empty or non-string list', () => {
-    for (const bad of [undefined, [], [''], [1], 'justification']) expect(() => validateDropParams(bad)).toThrow(/dropParams/)
+describe('parseConfig', () => {
+  const ok = { dropParams: { '*': ['sandbox_permissions', 'justification'], bash: ['description'] }, statsFile: '/s.jsonl' }
+  it('accepts dropParams per tool', () => expect(parseConfig(ok)).toEqual(ok))
+  it.each([
+    [{ ...ok, dropParams: undefined }],
+    [{ ...ok, dropParams: {} }],
+    [{ ...ok, dropParams: ['description'] }],
+    [{ ...ok, dropParams: { bash: [] } }],
+    [{ ...ok, dropParams: { bash: [''] } }],
+    [{ ...ok, dropParams: { bash: 'description' } }],
+    [{ ...ok, statsFile: 'rel' }],
+    [{ ...ok, extra: 1 }],
+  ])('rejects %j', (config) => {
+    expect(() => parseConfig(config)).toThrow(/schema-trim: (dropParams|statsFile|unknown)/)
+  })
+})
+
+describe('paramsFor', () => {
+  const dropParams = { '*': ['sandbox_permissions', 'justification'], bash: ['description', 'justification'] }
+  it('joins the parameters for every tool with the tool\'s own, without duplicates', () => {
+    expect(paramsFor(dropParams, 'bash')).toEqual(['sandbox_permissions', 'justification', 'description'])
+    expect(paramsFor(dropParams, 'read')).toEqual(['sandbox_permissions', 'justification'])
+  })
+  it('has nothing for a tool when there is no `*` entry and no entry of its own', () => {
+    expect(paramsFor({ bash: ['description'] }, 'read')).toEqual([])
+  })
+  it('keeps a per-tool parameter off other tools', () => {
+    const read: SchemaLike = { name: 'read', description: 'd', parameters: { type: 'object', properties: { description: { type: 'string' } }, required: ['description'] } }
+    const trimmed = trimSchema(read, paramsFor({ bash: ['description'] }, 'read'))
+    expect(trimmed.schema).toBe(read)
   })
 })
 
