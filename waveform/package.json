@@ -1,0 +1,18 @@
+{
+  "name": "waveform",
+  "private": true,
+  "type": "module",
+  "description": "Token-saving plugins for dsh 0.2.2-rc.1, bundled into dist/<plugin>.mjs and loaded by path through dsh's --patch",
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "../node_modules/.bin/tsc -p tsconfig.json",
+    "test": "../node_modules/.bin/vitest run --config vitest.config.ts"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "dependencies": {
+    "bloom-filters": "^3.0.4",
+    "pure-rand": "^8.4.2"
+  }
+}
